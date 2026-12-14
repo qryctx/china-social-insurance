@@ -564,6 +564,9 @@ function topics(n: string, personal = false, count = 0, stop = "") {
   const funds = cards.filter(
     (c) => applies(fund, c) && c.topic === "住房公积金",
   );
+  const extraction = funds.find(
+    (c) => c.area === fund && c.title === "离职提取条件" && active(c),
+  );
   const canEstimate = funds.some((c) => c.area === fund && active(c));
   const timing =
     personal && canEstimate
@@ -687,6 +690,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
       "住房公积金",
       fund + " · 可核查提取或转移，本人余额不计补贴。",
       timing ||
+        extraction?.amount ||
         (["广州", "北京", "上海"].includes(fund)
           ? "非本市户籍离职未异地续缴，可核查封存满半年提取。"
           : fund === "深圳"
@@ -697,7 +701,9 @@ function topics(n: string, personal = false, count = 0, stop = "") {
         : "先查封存状态、户籍、异地续缴及贷款条件。",
       fund === "广州"
         ? "广州公积金微信 → 新增提取 → 非住房性消费提取。已有贷款请核对扣款。"
-        : "向缴存中心查提取条件，已有贷款按期还款。",
+        : extraction
+          ? extraction.apply + " " + links(extraction.refs)
+          : "向缴存中心查提取条件，已有贷款按期还款。",
       "rx19",
     ) +
     "</div>"
