@@ -81,8 +81,15 @@ try {
         document.querySelector("#numbers")?.textContent.includes(hint),
       [regions.find((c) => c.id === id).name, hint],
     );
-    if (id !== "520300")
+    if (id !== "520300") {
       assert.match(await page.innerText("#numbers"), /待核实/);
+      await page.selectOption("#zone .approved", "13");
+      assert.match(
+        await page.innerText("#numbers"),
+        id === "120000" ? /22,450/ : /24,336/,
+      );
+      await page.selectOption("#zone .approved", "");
+    }
     if (id === "659001")
       assert.doesNotMatch(
         await page.locator(".six").textContent(),

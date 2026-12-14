@@ -20,14 +20,15 @@ for (const c of [
     .flatMap((data) => Object.entries(data))
     .map(([title, r]) => ({ title, ...r })),
 ]) {
+  const end = c.rateEnd ?? c.end;
   if (
-    c.end &&
-    Date.parse(c.end + "T23:59:59+08:00") < Date.now() + 60 * 86400000 &&
+    end &&
+    Date.parse(end + "T23:59:59+08:00") < Date.now() + 60 * 86400000 &&
     c.status !== "已失效"
   )
     report.push({
       title: c.title,
-      end: c.end,
+      end,
       status: "有效期不足60天或已过期，请查续期文件",
     });
 }

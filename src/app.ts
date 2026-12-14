@@ -14,6 +14,7 @@ import {
   benefit,
   chooseTier,
   termHint,
+  termLimit,
   resolvePolicy,
   periods,
   supplement,
@@ -47,13 +48,21 @@ let query = "",
 const rawRule = (name: string) =>
   resolvePolicy(local[name], provincial[policyArea(byName.get(name)!)]);
 const zones = new Map<string, string>();
+// 与缴费月数绑定，个人核定结果只供本页测算，不能作为城市标准。
+const approvals = new Map<string, number>();
+const approvalKey = (name: string, m: number) => name + "/" + m;
 const bases = new Map<string, number>();
 function rule(name: string) {
   const r = chooseTier(rawRule(name), zones.get(name) || "");
   return r?.formula ? { ...r, average: bases.get(name) } : r;
 }
-function zonePicker(name: string, m: number) {
+function zonePicker(name: string, m: number, personal = false) {
   const r = rawRule(name);
+  const limit = termLimit(r, m);
+  if (personal && limit) {
+    const key = approvalKey(name, m);
+    return `<label>首次申领核定月数（选填）<select class="approved" data-key="${key}"><option value="">按经办核定结果选择</option>${Array.from({ length: limit }, (_, i) => `<option value="${i + 1}" ${approvals.get(key) === i + 1 ? "selected" : ""}>${i + 1} 个月</option>`).join("")}</select></label><small>缴费年限只确定上限（${limit} 个月）。请按待遇核定单填写，未核定请留空。</small>`;
+  }
   if (r?.formula)
     return `<label>${name} · 失业前12个月平均缴费基数（元）<input class="avg" type="number" inputmode="decimal" min="0.01" step="0.01" data-city="${name}" value="${bases.get(name) ?? ""}" placeholder="填写后计算" /></label>`;
   if (!r?.tiers) return "";
@@ -66,6 +75,13 @@ function zonePicker(name: string, m: number) {
   return `<label>${name}${r.wageOnly ? " · 仅选已核实的参保地最低工资档（非个人工资）" : "参保辖区"} <select class="tier" data-city="${name}"><option value="">请选择 ${range}</option>${options(Object.keys(r.tiers), zones.get(name))}</select></label>`;
 }
 function bindZones(fn: () => void) {
+  for (const el of main.querySelectorAll<HTMLSelectElement>("select.approved"))
+    el.onchange = () => {
+      const key = el.dataset.key!;
+      if (el.value) approvals.set(key, +el.value);
+      else approvals.delete(key);
+      fn();
+    };
   for (const el of main.querySelectorAll<HTMLInputElement>(".avg")) {
     el.onchange = () => {
       const name = el.dataset.city!;
@@ -419,7 +435,7 @@ function job() {
             ? "先核对未使用的缴费记录，跨省向转入地申请失业保险关系转移。"
             : "") +
           "</p>" +
-          (stop ? "" : zonePicker(n, count)) +
+          (stop ? "" : zonePicker(n, count, true)) +
           topics(n, true, count, stop);
         bindZones(show);
       };
@@ -582,7 +598,12 @@ function topics(n: string, personal = false, count = 0, stop = "") {
               : "基数超出范围，未计算。"
             : "请按当地缴费档次核定，暂不估算个人金额。"
           : "") + p.amount;
-  const b = benefit(r, count);
+  const b = benefit(
+    r,
+    count,
+    snapshot,
+    personal && !stop ? approvals.get(approvalKey(n, count)) : undefined,
+  );
   const duration = personal && !stop && b.duration ? b.duration + "个月" : "";
   const rateText =
     r?.formula && !r.average && !stop
@@ -593,7 +614,10 @@ function topics(n: string, personal = false, count = 0, stop = "") {
           ? "首月 " +
             money(b.rate) +
             (b.duration
-              ? "，可领 " + b.duration + " 个月，合计 " + money(b.total)
+              ? (r?.termCaps ? "，按所填核定期 " : "，可领 ") +
+                b.duration +
+                " 个月，合计 " +
+                money(b.total)
               : "，" + termHint(r, count))
           : "当地金额待核实" +
             (b.duration ? "，" + "可领 " + b.duration + " 个月" : "");
@@ -823,6 +847,7 @@ import {
   counts,
   applies as matchesArea,
   policyArea,
+  conditionalSummary,
 } from "./coverage";
 function pref(key: string, next?: string) {
   try {
@@ -1040,9 +1065,9 @@ function overview(n: string) {
       btn.setAttribute("aria-pressed", String(+btn.dataset.y! * 12 === m));
     const r = rule(n);
     if (!r?.formula || !get("zone").children.length)
-      get("zone").innerHTML = zonePicker(n, m);
+      get("zone").innerHTML = zonePicker(n, m, true);
     bindZones(() => update(m));
-    const b = benefit(r, m),
+    const b = benefit(r, m, snapshot, approvals.get(approvalKey(n, m))),
       short = m < 12;
     const yuan = (v: number | null) =>
       v == null
@@ -1060,7 +1085,7 @@ function overview(n: string) {
       " · 首次申领估算";
     get("numbers").innerHTML = short
       ? "<p>缴费不满一年，通常不符合首次申领条件。</p>"
-      : `<div class="metrics">${metric("首月失业金", yuan(b.rate))}${metric("领取期限", b.duration ? b.duration + " 个月" : termHint(r, m))}${metric("预计合计", yuan(b.total))}</div><p>领金期间由失业保险基金代缴职工医保${b.duration ? " " + b.duration + " 个月" : ""}。</p>`;
+      : `<div class="metrics">${metric("首月失业金", yuan(b.rate))}${metric(r?.termCaps && b.duration ? "所填核定期" : "领取期限", b.duration ? b.duration + " 个月" : termHint(r, m))}${metric("预计合计", yuan(b.total))}</div><p>领金期间由失业保险基金代缴职工医保${b.duration ? " " + b.duration + " 个月" : ""}。</p>`;
     get("formula").textContent =
       "按非本人意愿失业、已办理失业登记且有求职要求估算。跨省或曾申领请用完整测算。" +
       (r?.formula && r.average
@@ -1131,7 +1156,9 @@ function quickInfo(
       ["缴费不满一年", "通常不符合首次申领条件。"],
       ["请核对停保时间并办理续保", "未按领金资格估算代缴。"],
     ];
-  const period = b.duration ? "可领 " + b.duration + " 个月" : termHint(r, m);
+  const period = b.duration
+    ? (r?.termCaps ? "按所填核定期 " : "可领 ") + b.duration + " 个月"
+    : termHint(r, m);
   const cash = "首月 " + money(b.rate) + "，" + period;
   return [
     [cash, cash + "，合计 " + money(b.total)],
@@ -1146,7 +1173,7 @@ function quickInfo(
 function stats() {
   main.innerHTML = `<h1>政策覆盖</h1><p>内地 31 个省级地区 · ${snapshot} 数据快照</p>
 <div class="fields"><label>省份<select id="area">${options(["全国", ...provinceNames.values()])}</select></label><label>地区<select id="district"></select></label></div>
-<div id="totals"></div><p class="hint">失业金按首次缴满五年统计。医保衔接及其余四项按当地至少一条对应规则计数，部分核实、全国通用说明不计。各字段独立统计。另有 ${Object.values(local).filter((c) => c.tiers).length} 个地区须先选择参保辖区或档位，未纳入全国首月金额统计。</p>
+<div id="totals"></div><p class="hint">${conditionalSummary()}</p>
 <div class="buttons"><a href="./sources.csv" download>出处 CSV</a><a href="./history.csv" download>历史 CSV</a><a href="./coverage.csv" download>明细 CSV</a><a href="./gaps.csv" download>下载全国缺口 CSV</a><a href="#guide">全国通用规则</a><a href="https://github.com/qryctx/china-social-insurance/commits/main/data/">政策变更记录 ↗</a></div>`;
   function group() {
     const citiesHere = cities.filter(

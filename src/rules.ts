@@ -11,6 +11,8 @@ export type Rule = {
   average?: number;
   tiers?: Record<string, number[]>;
   excludeTerm?: boolean;
+  rateEnd?: string;
+  annualIncrease?: { afterYears: number; amount: number; below: number };
   wageOnly?: boolean;
   termCaps?: number[][];
   currentOnly?: boolean;
@@ -64,11 +66,11 @@ export function resolvePolicy(
   };
 }
 // 上限只供展示，不作为实发期或医保代缴期。
+export function termLimit(r: Rule | undefined, m: number) {
+  return r?.termCaps?.reduce((n, [min, limit]) => (m >= min ? limit : n), 0);
+}
 export function termHint(r: Rule | undefined, m: number) {
-  const cap = r?.termCaps?.reduce(
-    (n, [min, limit]) => (m >= min ? limit : n),
-    0,
-  );
+  const cap = termLimit(r, m);
   return cap ? "最长 " + cap + " 个月，实发待核" : "期限待核实";
 }
 export function termMonths(rule: Rule | undefined, m: number) {
@@ -99,10 +101,24 @@ export function chooseTier(rule: Rule | undefined, zone: string) {
     rates: Object.hasOwn(rule.tiers, zone) ? rule.tiers[zone] : undefined,
   };
 }
-export function benefit(rule: Rule | undefined, m: number, date = snapshot) {
+export function benefit(
+  rule: Rule | undefined,
+  m: number,
+  date = snapshot,
+  approved?: number,
+) {
   const blocked = rule?.status && rule.status !== "已核实";
+  const limit = termLimit(rule, m);
+  const supplied =
+    approved !== undefined &&
+    Number.isInteger(approved) &&
+    approved > 0 &&
+    approved <= limit &&
+    date === snapshot;
   const duration =
-    blocked || (rule?.end && date > rule.end) ? null : termMonths(rule, m);
+    blocked || (rule?.end && date > rule.end)
+      ? null
+      : (termMonths(rule, m) ?? (supplied ? approved : null));
   const old = rule?.history?.find(
     ([start, end]) => start <= date && date <= end,
   );
@@ -124,14 +140,20 @@ export function benefit(rule: Rule | undefined, m: number, date = snapshot) {
     (rule?.currentOnly
       ? date === rule.verified
       : rule?.start && date >= rule.start) &&
+    (!rule?.rateEnd || date <= rule.rateEnd) &&
     date <= (rule?.end || snapshot);
-  const rate =
+  let rate =
     old?.[2] ??
     (active && formulaRate !== null
       ? formulaRate
       : active && rates
         ? rates[Math.min(rates.length - 1, Math.floor(m / 60))]
         : null);
+  const step = rule?.annualIncrease;
+  if (step && rate != null && !old) {
+    rate += Math.max(0, Math.floor(m / 12) - step.afterYears) * step.amount;
+    if (rate >= step.below) rate = null;
+  }
   const total =
     duration && rate
       ? Math.min(12, duration) * rate +

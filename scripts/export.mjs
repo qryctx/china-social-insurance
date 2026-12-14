@@ -229,6 +229,7 @@ import {
   labels,
   counts,
   contact,
+  conditionalSummary,
 } from "../src/coverage.ts";
 const matrix = regions.map(inventory);
 const missing = matrix.flatMap((row, i) =>
@@ -255,7 +256,6 @@ writeFileSync(
       .join("\r\n"),
 );
 const totals = counts(matrix);
-const tierCount = Object.values(unemployment).filter((u) => u.tiers).length;
 const summary = `<!-- coverage -->
 ${snapshot} 快照 · 内地 31 个省级地区 · ${regions.length} 个查询入口
 
@@ -263,7 +263,7 @@ ${snapshot} 快照 · 内地 31 个省级地区 · ${regions.length} 个查询�
 |---|---:|---:|
 ${totals.map((n, i) => `| ${labels[i]} | ${n} | ${((100 * n) / regions.length).toFixed(1)}% |`).join("\n")}
 
-失业金按首次缴满五年统计。另有 ${tierCount} 个地区须选辖区或档位。其余险种按至少一项地方规则计，统筹区为普通地方职工参考。
+${conditionalSummary()}其余险种按至少一项地方规则计，统筹区为普通地方职工参考。
 <!-- /coverage -->`;
 const doc = readFileSync("README.md", "utf8");
 const updated = doc.replace(

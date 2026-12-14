@@ -1,4 +1,10 @@
-import { benefit, resolvePolicy, snapshot, type Rule } from "./rules.ts";
+import {
+  chooseTier,
+  benefit,
+  resolvePolicy,
+  snapshot,
+  type Rule,
+} from "./rules.ts";
 import { current } from "./exit.ts";
 import regions from "../data/regions/index.json" with { type: "json" };
 import cards from "../data/rights.json" with { type: "json" };
@@ -38,12 +44,42 @@ export function applies(c: (typeof regions)[number], area: string) {
     (area === "广东" && c.province === "广东省")
   );
 }
-export function inventory(c: (typeof regions)[number]) {
+function ruleFor(c: (typeof regions)[number]) {
   const n = c.name,
     p = policyArea(c),
     u = (local as unknown as Record<string, Rule>)[n],
     v = (provinces as unknown as Record<string, Rule>)[p];
-  const rule = resolvePolicy(u, v),
+  return { n, p, u, rule: resolvePolicy(u, v) };
+}
+// 仅当所有档位都能计算时计入。个人基数用公式下限探测，不作为实际待遇。
+export function conditionalSummary() {
+  let direct = 0,
+    district = 0,
+    wage = 0,
+    base = 0;
+  for (const c of regions) {
+    const { rule: r } = ruleFor(c);
+    if (benefit(r, 60).total != null) direct++;
+    else if (
+      r?.formula &&
+      benefit({ ...r, average: r.formula.min }, 60).total != null
+    )
+      base++;
+    else if (
+      r?.tiers &&
+      Object.keys(r.tiers).length &&
+      Object.keys(r.tiers).every(
+        (k) => benefit(chooseTier(r, k), 60).total != null,
+      )
+    ) {
+      if (r.wageOnly) wage++;
+      else district++;
+    }
+  }
+  return `首次缴满五年，${direct} 地可直接计算合计。另有 ${district} 地需选辖区或档位、${wage} 地需确认当地最低工资、${base} 地需输入个人缴费基数。补齐这些信息后共 ${direct + district + wage + base} 地可算，不含手填核定期限。`;
+}
+export function inventory(c: (typeof regions)[number]) {
+  const { n, p, u, rule } = ruleFor(c),
     b = benefit(rule, 60);
   const fields = [
     b.rate != null ? (u?.rates ? n : p) : "",

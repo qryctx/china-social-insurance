@@ -299,5 +299,222 @@
     "area": "贵州省",
     "start": "2025-01-01",
     "verified": "2026-12-14"
+  },
+  "tjReg5": {
+    "area": "天津市",
+    "article": "第十九条",
+    "agency": "天津市人大常委会",
+    "start": "2015-01-01",
+    "verified": "2026-12-14"
+  },
+  "tjCheck5": {
+    "area": "天津市",
+    "article": "津人社办发〔2021〕84号第一项",
+    "agency": "天津市人力资源和社会保障局",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "btCheck5": {
+    "area": "新疆生产建设兵团",
+    "article": "责任事项第2项，待遇核算",
+    "agency": "兵团办公厅",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "jobCheck5": {
+    "area": "全国",
+    "article": "网上申领及查询渠道",
+    "agency": null,
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "gxPay5": {
+    "area": "广西壮族自治区",
+    "article": "计发比例及缴费超过15年增幅",
+    "agency": null,
+    "start": "2020-05-01",
+    "verified": "2026-12-14"
+  },
+  "gxBase5": {
+    "area": "广西壮族自治区",
+    "article": "广西一类月最低工资",
+    "agency": null,
+    "start": "2025-07-01",
+    "verified": "2026-12-14"
+  },
+  "scPay5": {
+    "area": "四川省",
+    "article": "按当地最低工资90%计发",
+    "agency": null,
+    "start": "2023-04-01",
+    "verified": "2026-12-14"
+  },
+  "scBase5": {
+    "area": "四川省",
+    "article": "川府规〔2024〕4号第一项",
+    "agency": "四川省人民政府",
+    "start": "2025-01-01",
+    "verified": "2026-12-14"
+  },
+  "cdPay5": {
+    "area": "成都",
+    "article": "失业保险金分区标准 · PDF 第2页",
+    "agency": null,
+    "start": "2025-01-01",
+    "verified": "2026-12-14"
+  },
+  "lnBase5": {
+    "area": "辽宁省",
+    "article": "月最低工资分档",
+    "agency": null,
+    "start": "2025-12-01",
+    "verified": "2026-12-14"
+  },
+  "dlBase5": {
+    "area": "大连",
+    "article": "大人社规发〔2025〕5号",
+    "agency": null,
+    "start": "2025-12-01",
+    "verified": "2026-12-14"
+  },
+  "hnPay5": {
+    "area": "湖南省",
+    "article": "失业金标准与最低工资挂钩",
+    "agency": "湖南省人力资源和社会保障厅",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "hnStart5": {
+    "area": "湖南省",
+    "article": "省级三档月最低工资",
+    "agency": null,
+    "start": "2025-09-01",
+    "verified": "2026-12-14"
+  },
+  "zjPay5": {
+    "area": "浙江省",
+    "article": "条例第二十二条计发标准 · PDF 第1页",
+    "agency": "浙江省人力资源和社会保障厅",
+    "start": "2022-08-01",
+    "verified": "2026-12-14"
+  },
+  "zjBase5": {
+    "area": "浙江省",
+    "article": "月最低工资三档",
+    "agency": null,
+    "start": "2026-01-01",
+    "verified": "2026-12-14"
+  },
+  "nxBase5": {
+    "area": "宁夏回族自治区",
+    "article": "两档月最低工资",
+    "agency": null,
+    "start": "2025-10-01",
+    "verified": "2026-12-14"
+  },
+  "nxPay5": {
+    "area": "宁夏回族自治区",
+    "article": "只引用90%比例，旧金额不适用",
+    "agency": null,
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "jxBase5": {
+    "area": "江西省",
+    "article": "一至三类区域名单",
+    "agency": "江西省人民政府办公厅",
+    "start": "2025-12-01",
+    "verified": "2026-12-14"
+  },
+  "jxPay5": {
+    "area": "江西省",
+    "article": "赣人社发〔2025〕34号分档金额",
+    "agency": null,
+    "start": "2025-12-01",
+    "verified": "2026-12-14"
+  },
+  "snBase5": {
+    "area": "陕西省",
+    "article": "附件《陕西省最低工资标准适用范围》",
+    "agency": "陕西省人力资源和社会保障厅",
+    "start": "2026-01-01",
+    "verified": "2026-12-14"
+  },
+  "czMax5": {
+    "area": "常州",
+    "article": "常人社发〔2025〕121号",
+    "agency": null,
+    "start": "2026-01-01",
+    "verified": "2026-12-14"
+  },
+  "czMin5": {
+    "area": "常州",
+    "article": "失业金下限1665元",
+    "agency": null,
+    "start": "2026-07-01",
+    "verified": "2026-12-14"
+  },
+  "szMax5": {
+    "area": "苏州",
+    "article": "月最低工资上限参数",
+    "agency": null,
+    "start": "2026-01-01",
+    "verified": "2026-12-14"
+  },
+  "szMin5": {
+    "area": "苏州",
+    "article": "低保标准1261元/月",
+    "agency": null,
+    "start": "2026-07-01",
+    "verified": "2026-12-14"
+  },
+  "sc南充": {
+    "area": "南充",
+    "article": "月最低工资标准",
+    "agency": null,
+    "start": "2025-01-01",
+    "verified": "2026-12-14"
+  },
+  "sc达州": {
+    "area": "达州",
+    "article": "月最低工资标准",
+    "agency": null,
+    "start": "2025-01-01",
+    "verified": "2026-12-14"
+  },
+  "sc眉山": {
+    "area": "眉山",
+    "article": "月最低工资标准",
+    "agency": null,
+    "start": "2025-01-01",
+    "verified": "2026-12-14"
+  },
+  "sc乐山": {
+    "area": "乐山",
+    "article": "月最低工资标准",
+    "agency": null,
+    "start": "2025-01-01",
+    "verified": "2026-12-14"
+  },
+  "sc阿坝州": {
+    "area": "阿坝州",
+    "article": "月最低工资标准",
+    "agency": null,
+    "start": "2025-01-01",
+    "verified": "2026-12-14"
+  },
+  "sc广安": {
+    "area": "广安",
+    "article": "月最低工资标准",
+    "agency": null,
+    "start": "2025-01-01",
+    "verified": "2026-12-14"
+  },
+  "sc内江": {
+    "area": "内江",
+    "article": "月最低工资标准",
+    "agency": null,
+    "start": null,
+    "verified": "2026-12-14"
   }
 }
