@@ -222,7 +222,13 @@ function city(n: string) {
           r?.start ??
           "待核实")
         : "待核实",
-      月标准核实状态: v.rate ? "已核实 · " + snapshot : "待核实",
+      月标准核实状态: v.rate
+        ? (d < snapshot && r?.history?.some(([a, b]) => a <= d && b >= d)
+            ? "历史政策"
+            : "已核实") +
+          " · " +
+          (r?.verified || snapshot)
+        : "待核实",
     });
   }
   get("date").onchange = history;
@@ -609,7 +615,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
       refs,
       ...details.filter((c) => active(c)).map((c) => c.refs),
     ].join(" ");
-    return `<details class="benefit" ${personal ? "open" : ""}><summary><strong>${title}</strong><span>${what}</span></summary>${rows({ 金额及期限: amount, 申请条件: criteria, 办理方式: apply })}<details><summary>官方依据与细则</summary>${links(proof)}${more}${details.map((c) => `<details><summary>${c.title} · ${c.status === "已失效" ? "历史政策" : c.status}</summary><p>${c.who}。${c.amount}</p><p>${c.duration} · ${c.deadline}。${c.apply} ${c.processing || ""}</p><small>${c.area} · ${c.article} ${c.start || ""} ${c.end ? "至 " + c.end : ""} · 核实 ${c.verified || "待核实"}</small><div>${links(c.refs)}</div></details>`).join("")}</details></details>`;
+    return `<details class="benefit" ${personal ? "open" : ""}><summary><strong>${title}</strong><span>${what}</span></summary>${rows({ 金额及期限: amount, 申请条件: criteria, 办理方式: apply })}<details><summary>官方依据与细则</summary>${links(proof)}${more}${details.map((c) => `<details><summary>${c.title} · ${c.status === "已失效" || (c.end && c.end < snapshot) ? "历史政策" : c.status}</summary><p>${c.who}。${c.amount}</p><p>${c.duration} · ${c.deadline}。${c.apply} ${c.processing || ""}</p><small>${c.area} · ${c.article} ${c.start || ""} ${c.end ? "至 " + c.end : ""} · 核实 ${c.verified || "待核实"}</small><div>${links(c.refs)}</div></details>`).join("")}</details></details>`;
   };
   return (
     '<div class="six">' +
@@ -689,7 +695,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
     draw(
       "住房公积金",
       fund + " · 可核查提取或转移，本人余额不计补贴。",
-      timing ||
+      (timing ? timing + " " + (extraction?.amount || "") : "") ||
         extraction?.amount ||
         (["广州", "北京", "上海"].includes(fund)
           ? "非本市户籍离职未异地续缴，可核查封存满半年提取。"
@@ -774,7 +780,13 @@ const provinceLink = (code: string) =>
   isMetro(code) ? "#city/" + code + "0000" : "#province/" + code;
 const cityChoice = (c: (typeof cities)[number]) =>
   '<a href="' + jump(c.name) + '">' + c.name + "</a>";
-import { inventory, labels, counts, applies as matchesArea } from "./coverage";
+import {
+  contact,
+  inventory,
+  labels,
+  counts,
+  applies as matchesArea,
+} from "./coverage";
 function pref(key: string, next?: string) {
   try {
     const db = key === "months" ? sessionStorage : localStorage;
@@ -1076,7 +1088,7 @@ function quickInfo(b: ReturnType<typeof benefit>, m: number) {
 function stats() {
   main.innerHTML = `<h1>政策覆盖</h1><p>内地 31 个省级地区 · ${snapshot} 数据快照</p>
 <div class="fields"><label>省份<select id="area">${options(["全国", ...provinceNames.values()])}</select></label><label>地区<select id="district"></select></label></div>
-<div id="totals"></div><p class="hint">失业金按首次缴满五年统计。医保衔接及其余四项按当地至少一条对应规则计数，部分核实、全国通用说明不计。各字段独立统计。</p>
+<div id="totals"></div><p class="hint">失业金按首次缴满五年统计。医保衔接及其余四项按当地至少一条对应规则计数，部分核实、全国通用说明不计。各字段独立统计。另有 ${Object.values(local).filter((c) => c.tiers).length} 个地区须先选择参保辖区或档位，未纳入全国首月金额统计。</p>
 <div class="buttons"><a href="./gaps.csv" download>下载全国缺口 CSV</a><a href="#guide">全国通用规则</a><a href="https://github.com/qryctx/china-social-insurance/commits/main/data/">政策变更记录 ↗</a></div>`;
   function group() {
     const citiesHere = cities.filter(
@@ -1101,7 +1113,8 @@ function stats() {
             counts(data).map((n, i) => [
               labels[i],
               city
-                ? data[0][i].area || "待核实 · " + data[0][i].reason
+                ? data[0][i].area ||
+                  "待核实 · " + data[0][i].reason + " · 咨询" + contact[i]
                 : `${n} / ${data.length}　${((100 * n) / data.length).toFixed(1)}%`,
             ]),
           ),

@@ -5,6 +5,8 @@ import local from "../data/unemployment/index.json" with { type: "json" };
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import sources from "../data/sources/index.json" with { type: "json" };
+import feeds from "../data/sources/feeds.json" with { type: "json" };
+import medical from "../data/medical/index.json" with { type: "json" };
 const old = existsSync("previous.json")
   ? JSON.parse(readFileSync("previous.json", "utf8"))
   : {};
@@ -12,7 +14,7 @@ const next = { ...old },
   report = [];
 for (const c of [
   ...rights,
-  ...[local, provinces, bridge]
+  ...[local, provinces, bridge, medical]
     .flatMap((data) => Object.entries(data))
     .map(([title, r]) => ({ title, ...r })),
 ]) {
@@ -27,7 +29,17 @@ for (const c of [
       status: "有效期不足60天或已过期，请查续期文件",
     });
 }
-const urls = [...new Set(Object.values(sources).map((x) => x[1]))];
+const urls = [
+  ...new Set([
+    ...Object.values(feeds),
+    ...Object.values(sources).map((x) => x[1]),
+  ]),
+];
+const seen = new Set(urls);
+const documents = /\.(?:pdf|docx?|xlsx?|zip|ofd)(?:[?#]|$)/i;
+const titles =
+  /补贴|失业保险|医疗保险|住房公积金|医保|生育保险|工伤|养老保险|缴费基数|最低工资|灵活就业|参保缴费|社保缴费|缴费标准|缴存基数/;
+
 for (let i = 0; i < urls.length; i += 5)
   await Promise.all(
     urls.slice(i, i + 5).map(async (url) => {
@@ -38,6 +50,7 @@ for (let i = 0; i < urls.length; i += 5)
         if (!response.ok) throw Error("HTTP " + response.status);
         const body = new Uint8Array(await response.arrayBuffer());
         if (response.headers.get("content-type")?.includes("html")) {
+          if (documents.test(url)) throw Error("附件返回网页，请复核");
           const html = new TextDecoder()
             .decode(body)
             .replace(/<\/?(?:span|em|strong|b)\b[^>]*>/gi, "");
@@ -47,21 +60,55 @@ for (let i = 0; i < urls.length; i += 5)
             )
           )
             throw Error("页面不可读，需人工核查");
-          const hits = [
-            ...new Set(
-              [
-                ...html.matchAll(
-                  /<a\b[^>]*>([^<>]{0,110}(?:补贴|失业保险|医疗保险|住房公积金|劳动争议|经济补偿|医保|劳动合同)[^<>]{0,90})<\/a>/gi,
-                ),
-              ].map((m) => m[1].trim()),
-            ),
-          ];
+          const links = new Map();
+          for (const [, attrs, body] of html.matchAll(
+            /<a\b([^>]*)>([\s\S]{0,900}?)<\/a>/gi,
+          )) {
+            const label = body
+              .replace(/<[^>]*>/g, "")
+              .replace(/\s+/g, " ")
+              .trim();
+            const path = attrs.match(/\bhref\s*=\s*["']([^"']+)/i)?.[1];
+            if (!path) continue;
+            let dest;
+            try {
+              dest = new URL(
+                path.replaceAll("&amp;", "&"),
+                response.url || url,
+              );
+            } catch {
+              continue;
+            }
+            if (
+              !["http:", "https:"].includes(dest.protocol) ||
+              !dest.hostname.endsWith(".gov.cn")
+            )
+              continue;
+            const file = documents.test(dest.href);
+            if (
+              file &&
+              dest.hostname === new URL(url).hostname &&
+              !seen.has(dest.href) &&
+              !documents.test(url)
+            ) {
+              seen.add(dest.href);
+              urls.push(dest.href);
+            }
+            if (file || titles.test(label))
+              links.set((label || "附件") + " · " + dest.href, dest.href);
+          }
+          const hits = [...links.keys()];
           const k = "titles:" + url;
           if (old[k])
             for (const title of hits
               .filter((t) => !old[k].includes(t))
               .slice(0, 12))
-              report.push({ url, title, status: "新标题线索，请核原文" });
+              report.push({
+                url,
+                title,
+                target: links.get(title),
+                status: "新标题线索，请核原文",
+              });
           next[k] = hits;
         }
         const digest = createHash("sha256").update(body).digest("hex");

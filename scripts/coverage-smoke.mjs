@@ -1,0 +1,79 @@
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+import { benefit, resolvePolicy, chooseTier } from "../src/rules.ts";
+import { inventory, counts } from "../src/coverage.ts";
+const base = process.argv[2] || "http://localhost:4552/china-social-insurance/";
+const browser = await chromium.launch({ channel: "chrome" });
+try {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    colorScheme: "dark",
+  });
+  page.setDefaultTimeout(8000);
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(base + "#coverage");
+  await page.waitForSelector("#area");
+  const data = await page.evaluate(
+    async () => await (await fetch("./policies.json")).json(),
+  );
+  const { regions, unemployment, provinces } = data;
+  const totals = counts(regions.map(inventory));
+  assert.deepEqual(
+    await page
+      .locator("#totals .row span")
+      .evaluateAll((nodes) => nodes.map((n) => parseInt(n.textContent))),
+    totals,
+  );
+  for (const province of new Set(regions.map((r) => r.province))) {
+    await page.selectOption("#area", province);
+    assert.equal(
+      await page.locator("#district option").count(),
+      regions.filter((r) => r.province === province).length + 1,
+    );
+  }
+  await page.selectOption("#area", "辽宁省");
+  await page.selectOption("#district", "沈阳");
+  assert.match(await page.innerText("#totals"), /按区县分档/);
+  const dataGaps = await page.evaluate(
+    async () => await (await fetch("./gaps.csv")).text(),
+  );
+  assert.equal(
+    dataGaps.trim().split("\n").length - 1,
+    regions.length * totals.length - totals.reduce((a, b) => a + b),
+  );
+  let checked = 0;
+  for (const c of regions) {
+    const r = resolvePolicy(unemployment[c.name], provinces[c.province]);
+    if (!r?.tiers) continue;
+    await page.evaluate((id) => (location.hash = "city/" + id), c.id);
+    await page.waitForFunction(
+      (n) => document.querySelector(".tier")?.dataset.city === n,
+      c.name,
+    );
+    assert.match(await page.innerText("#numbers"), /待核实/);
+    for (const key of Object.keys(r.tiers)) {
+      await page.selectOption(".tier", { label: key });
+      const v = benefit(chooseTier(r, key), 60);
+      assert.equal(
+        await page.locator("#numbers b").first().textContent(),
+        "¥" + v.rate.toLocaleString("zh-CN"),
+      );
+      assert(
+        await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+      );
+      checked++;
+    }
+  }
+  assert.deepEqual(errors, []);
+  console.log(
+    "PASS",
+    regions.length,
+    "regions",
+    checked,
+    "tier selections",
+    totals,
+  );
+} finally {
+  await browser.close();
+}

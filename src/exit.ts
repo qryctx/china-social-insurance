@@ -52,7 +52,9 @@ export function fundTiming(
     messages.push(
       other === "是"
         ? "已异地续缴，不能按异地未续缴条件提取。"
-        : "封存满半年参考日 " +
+        : city === "上海"
+          ? "另须核实上海社保连续停缴满半年，不能仅按封存日推算。"
+          : "封存满半年参考日 " +
             d.toISOString().slice(0, 10) +
             "，须未异地续缴并经中心核定。",
     );

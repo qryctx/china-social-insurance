@@ -16,6 +16,17 @@ export const labels = [
   "工伤待遇",
   "公积金",
 ];
+export const contact = [
+  "失业保险经办机构",
+  "失业保险经办机构",
+  "失业保险经办机构",
+  "医保经办机构",
+  "参保单位及医保经办机构",
+  "社保和税务部门",
+  "医保经办机构",
+  "工伤保险经办机构",
+  "缴存地公积金中心",
+];
 export function applies(c: (typeof regions)[number], area: string) {
   return (
     area === c.name ||
@@ -38,9 +49,17 @@ export function inventory(c: (typeof regions)[number]) {
     c.pool || "",
   ];
   const reasons = [
-    "需核参保地档位或现行标准",
-    "需核实际计发月数，不能套用上限",
-    "缺少金额或期限",
+    rule?.tiers
+      ? "按区县分档，需选择参保辖区"
+      : n === "苏州"
+        ? "需个人缴费基数及当期上下限"
+        : "需核参保地档位或现行标准",
+    rule?.excludeTerm
+      ? "兵团期限须单独核对"
+      : n === "天津"
+        ? "已收录最长月数，实际期限需核定"
+        : "需核实际计发月数，不能套用上限",
+    rule?.tiers ? "需先确认参保辖区及期限" : "缺少金额或期限",
     "需核当地代缴或续保规则",
     "缺少统筹区对应文件",
   ];
