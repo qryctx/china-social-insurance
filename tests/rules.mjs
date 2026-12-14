@@ -74,6 +74,10 @@ test("地方标准和省级期限合并，跨档与未知值", () => {
   );
   assert.equal(benefit(provinces.山东省, 60).rate, null);
   assert.equal(benefit(provinces.云南省, 60).total, 26559);
+  assert.deepEqual(
+    [11, 12, 24, 36, 59, 60, 95, 96, 119, 120].map((m) => get("四川省", m)),
+    [0, 3, 6, 12, 12, 15, 15, 18, 18, 24],
+  );
   assert.equal(get("辽宁省", 108), 18);
   assert.equal(get("辽宁省", 120), 24);
 });
