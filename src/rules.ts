@@ -1,5 +1,8 @@
 export const snapshot = "2026-12-14";
 export type Rule = {
+  term?: (number | null)[] | string;
+  termSource?: string;
+  verified?: string;
   region?: string;
   start?: string | null;
   end?: string;
@@ -32,8 +35,35 @@ export function months(region: string | undefined, m: number) {
             : null;
   return total === null ? null : Math.min(24, total);
 }
+export function resolvePolicy(
+  city: Rule | undefined,
+  province: Rule | undefined,
+): Rule | undefined {
+  if (!province) return city;
+  if (!city) return province;
+  return {
+    ...province,
+    ...city,
+    refs: [...new Set((city.refs + " " + province.refs).split(" "))].join(" "),
+    note: [city.note, province.note].join(" "),
+  };
+}
+export function termMonths(rule: Rule | undefined, m: number) {
+  if (!rule?.term) return months(rule?.region, m);
+  if (m < 12) return 0;
+  const t = rule.term;
+  if (Array.isArray(t))
+    return t[Math.min(t.length, Math.floor(m / 12)) - 1] ?? null;
+  const z = t === "zhejiang";
+  if (!z && t !== "hainan") return null;
+  return Math.min(
+    24,
+    Math.floor((Math.min(m, 60) + (z ? 3 : 0)) / 6) +
+      Math.floor((Math.max(0, m - 60) + (z ? 4 : 0)) / 8),
+  );
+}
 export function benefit(rule: Rule | undefined, m: number, date = snapshot) {
-  const duration = months(rule?.region, m);
+  const duration = termMonths(rule, m);
   const old = rule?.history?.find(
     ([start, end]) => start <= date && date <= end,
   );

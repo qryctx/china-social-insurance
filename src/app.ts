@@ -6,6 +6,7 @@ import sources from "../data/sources/index.json";
 import common from "../data/sources/national.json";
 import {
   benefit,
+  resolvePolicy,
   months,
   periods,
   supplement,
@@ -37,7 +38,7 @@ let query = "",
   filter = "",
   focus = "广州";
 const rule = (name: string) =>
-  local[name] || provincial[byName.get(name)!.province];
+  resolvePolicy(local[name], provincial[byName.get(name)!.province]);
 const options = (list: string[], active = "") =>
   list
     .map((n) => `<option ${n === active ? "selected" : ""}>${n}</option>`)

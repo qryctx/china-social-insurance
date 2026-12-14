@@ -56,3 +56,24 @@ test("广东省全部地市计发及版本边界", () => {
   assert.equal(benefit(policies.汕头, 60, "2026-08-31").rate, null);
   assert.match(supplement("汕头", "2026-12-01", "广东"), /无普发/);
 });
+import provinces from "../data/unemployment/provinces.json" with { type: "json" };
+import { resolvePolicy } from "../src/rules.ts";
+test("地方标准和省级期限合并，跨档与未知值", () => {
+  const get = (n, m) => benefit(provinces[n], m).duration;
+  assert.deepEqual(
+    [11, 12, 14, 15, 59, 60, 63, 64, 180].map((m) => get("浙江省", m)),
+    [0, 2, 2, 3, 10, 10, 10, 11, 24],
+  );
+  assert.deepEqual(
+    [59, 60, 67, 68].map((m) => get("海南省", m)),
+    [9, 10, 10, 11],
+  );
+  assert.equal(
+    benefit(resolvePolicy(policies.威海, provinces.山东省), 60).total,
+    38880,
+  );
+  assert.equal(benefit(provinces.山东省, 60).rate, null);
+  assert.equal(benefit(provinces.云南省, 60).total, 26559);
+  assert.equal(get("辽宁省", 108), 18);
+  assert.equal(get("辽宁省", 120), 24);
+});

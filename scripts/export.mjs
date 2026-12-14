@@ -1,7 +1,7 @@
 import rights from "../data/rights.json" with { type: "json" };
 import { mkdirSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { benefit, snapshot } from "../src/rules.ts";
+import { benefit, snapshot, resolvePolicy } from "../src/rules.ts";
 import regions from "../data/regions/index.json" with { type: "json" };
 import unemployment from "../data/unemployment/index.json" with { type: "json" };
 import provinces from "../data/unemployment/provinces.json" with { type: "json" };
@@ -65,7 +65,7 @@ const rows = [
   ],
 ];
 for (const r of regions) {
-  const u = unemployment[r.name] || provinces[r.province],
+  const u = resolvePolicy(unemployment[r.name], provinces[r.province]),
     m = medical[r.name];
   const b = benefit(u, 60);
   rows.push([
@@ -125,3 +125,19 @@ writeFileSync(
       )
       .join("\r\n"),
 );
+
+for (const [name, p] of Object.entries(provinces)) {
+  assert(
+    regions.some((r) => r.province === name),
+    name,
+  );
+  if (!p.term) continue;
+  assert(sources[p.termSource]);
+  if (Array.isArray(p.term)) {
+    assert.equal(p.term.at(-1), 24);
+    for (const [i, t] of p.term.entries())
+      if (t != null) assert(t >= 1 && t <= (i < 4 ? 12 : i < 9 ? 18 : 24));
+  }
+}
+for (const p of Object.values(unemployment))
+  if (p.rates) assert(p.start && p.verified && p.rates.every((r) => r > 0));
