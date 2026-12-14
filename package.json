@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "astro": "^5.18.2",
+    "china-division": "^2.7.0",
+    "pinyin-pro": "^3.29.5",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  },
+  "name": "china-social-insurance",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/export.mjs && astro build",
+    "dev": "node scripts/export.mjs && astro dev",
+    "test": "node --test tests/*.mjs",
+    "check": "tsc --noEmit --target es2022 --moduleResolution bundler --module esnext --resolveJsonModule --skipLibCheck src/app.ts"
+  }
+}

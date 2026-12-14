@@ -1,0 +1,92 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { benefit, snapshot } from "../src/rules.ts";
+import regions from "../data/regions/index.json" with { type: "json" };
+import unemployment from "../data/unemployment/index.json" with { type: "json" };
+import provinces from "../data/unemployment/provinces.json" with { type: "json" };
+import medical from "../data/medical/index.json" with { type: "json" };
+import sources from "../data/sources/index.json" with { type: "json" };
+import common from "../data/sources/national.json" with { type: "json" };
+assert.equal(new Set(regions.map((r) => r.province)).size, 31);
+for (const key of ["name", "id"])
+  assert.equal(new Set(regions.map((r) => r[key])).size, 369);
+assert.equal(regions.filter((r) => r.batch < 3).length, 36);
+for (const n of Object.keys({ ...medical, ...unemployment }))
+  assert(
+    regions.some((r) => r.name === n),
+    n,
+  );
+for (const [title, url] of Object.values(sources)) {
+  assert(title);
+  assert(new URL(url).hostname.endsWith(".gov.cn"));
+}
+for (const obj of [
+  ...Object.values(unemployment),
+  ...Object.values(provinces),
+  ...Object.values(medical),
+  ...common.map((c) => ({ refs: c[2] })),
+])
+  for (const id of obj.refs.split(" ")) assert(sources[id], id);
+mkdirSync("public", { recursive: true });
+writeFileSync(
+  "public/policies.json",
+  JSON.stringify(
+    { snapshot, regions, unemployment, provinces, medical, sources, common },
+    null,
+    2,
+  ),
+);
+const rows = [
+  [
+    "区划索引",
+    "省级地区",
+    "地区",
+    "医保统筹区",
+    "失业金首月_缴费五年",
+    "期限_月",
+    "合计_元",
+    "当地说明",
+    "职工门诊",
+    "住院",
+    "居民医保",
+    "来源",
+    "核实日期",
+  ],
+];
+for (const r of regions) {
+  const u = unemployment[r.name] || provinces[r.province],
+    m = medical[r.name];
+  const b = benefit(u, 60);
+  rows.push([
+    r.id,
+    r.province,
+    r.name,
+    r.pool,
+    b.rate,
+    b.duration,
+    b.total,
+    u?.note,
+    m?.out,
+    m?.hospital,
+    m?.res,
+    [u?.refs, m?.refs]
+      .filter(Boolean)
+      .join(" ")
+      .split(" ")
+      .filter(Boolean)
+      .map((k) => sources[k][1])
+      .join(" "),
+    u || m ? snapshot : null,
+  ]);
+}
+writeFileSync(
+  "public/cities.csv",
+  "\ufeff" +
+    rows
+      .map((row) =>
+        row
+          .map((v) => '"' + String(v ?? "待核实").replaceAll('"', '""') + '"')
+          .join(","),
+      )
+      .join("\r\n"),
+);

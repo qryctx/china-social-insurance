@@ -1,0 +1,141 @@
+export const snapshot = "2026-12-14";
+export type Rule = {
+  region?: string;
+  start?: string | null;
+  end?: string;
+  note: string;
+  refs: string;
+  rates?: number[];
+  later?: number;
+  history?: [string, string, number, string][];
+};
+export function months(region: string | undefined, m: number) {
+  const y = Math.floor(m / 12);
+  if (!region) return null;
+  const total =
+    region === "广东"
+      ? y < 4
+        ? y
+        : 4 + Math.floor((m - 48) / 6)
+      : region === "上海"
+        ? y * 2
+        : region === "北京"
+          ? y < 5
+            ? y * 3
+            : 12 + y - 4
+          : region === "重庆"
+            ? y < 5
+              ? 3 * y
+              : y < 7
+                ? 15
+                : y + 9
+            : null;
+  return total === null ? null : Math.min(24, total);
+}
+export function benefit(rule: Rule | undefined, m: number, date = snapshot) {
+  const duration = months(rule?.region, m);
+  const old = rule?.history?.find(
+    ([start, end]) => start <= date && date <= end,
+  );
+  const rates = rule?.rates;
+  const active =
+    rule?.start && date >= rule.start && date <= (rule.end || snapshot);
+  const rate =
+    old?.[2] ??
+    (active && rates
+      ? rates[Math.min(rates.length - 1, Math.floor(m / 60))]
+      : null);
+  const total =
+    duration && rate
+      ? Math.min(12, duration) * rate +
+        Math.max(0, duration - 12) * (rule?.later ?? rate)
+      : null;
+  return { duration, rate: m < 12 ? null : rate, total };
+}
+export function supplement(city: string, date: string) {
+  if (city === "广州") {
+    if (date >= "2014-07-01" && date < "2025-01-12")
+      return "原平均缴费工资的15%，最多6个月";
+    if (date >= "2025-01-12" && date < "2025-03-01") return "过渡期需核定";
+  }
+  if (city === "深圳" && date < "2025-02-01") return "旧案需核定";
+  return date >= "2025-03-01" &&
+    date <= snapshot &&
+    ["广州", "深圳", "北京", "上海", "珠海", "佛山", "东莞"].includes(city)
+    ? "无普发月补贴"
+    : "待核实";
+}
+function serial(v: string) {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(v)) throw Error("请填完整起止年月");
+  const [y, m] = v.split("-").map(Number);
+  return y * 12 + m;
+}
+export function periods(rows: { city: string; start: string; end: string }[]) {
+  const sorted = rows
+    .map((r) => ({ city: r.city, a: serial(r.start), b: serial(r.end) }))
+    .sort((x, y) => x.a - y.a);
+  let count = 0;
+  for (const [i, row] of sorted.entries()) {
+    if (row.a > row.b) throw Error("结束月须晚于或等于开始月");
+    if (i && row.a <= sorted[i - 1].b)
+      throw Error("缴费月份重叠，请按实际缴费记录只保留一份");
+    count += row.b - row.a + 1;
+  }
+  return { count, last: sorted.at(-1)!.city };
+}
+export type Plan = [string, string[], number[], number, number | null];
+export type Medical = {
+  refs: string;
+  pay: string;
+  res: string;
+  out: string;
+  hospital: string;
+  extra?: string;
+  account?: string;
+  retire?: string;
+  birth?: string;
+  plans: Plan[];
+};
+export function claim(
+  city: string,
+  plan: Plan,
+  level: number,
+  total: number,
+  eligible: number,
+  paid: number,
+  deducted: number,
+  sub: number,
+  account: number,
+  used: number,
+  away: boolean,
+) {
+  if (away)
+    throw Error("异地备案、转诊及就医目录影响支付。请到参保地核定，暂不估算。");
+  if (
+    [total, eligible, paid, deducted, sub, account, used].some(
+      (n) => !Number.isFinite(n) || n < 0,
+    ) ||
+    eligible > total ||
+    deducted > plan[3] ||
+    sub > paid ||
+    paid > (plan[4] ?? Infinity) ||
+    account > eligible
+  )
+    throw Error("请检查金额、已抵起付线、年度已报及子限额");
+  const ratio = plan[2][level] / 100;
+  const net = Math.max(0, eligible - account - plan[3] + deducted);
+  let amount = net * ratio;
+  if (city === "北京") {
+    const first = Math.min(net, Math.max(0, 20000 - paid) / ratio);
+    amount = first * ratio + (net - first) * 0.6;
+  }
+  if (city === "上海" && plan[0] === "在职职工") {
+    const first = Math.min(net, Math.max(0, 670000 - used));
+    amount = first * ratio + (net - first) * 0.8;
+  }
+  if (city === "深圳" && plan[0] === "在职一档" && level > 0)
+    amount = Math.min(amount, Math.max(0, 5311.71 - sub));
+  const fund =
+    Math.round(Math.min(amount, (plan[4] ?? Infinity) - paid) * 100) / 100;
+  return { fund, personal: Math.round((total - fund) * 100) / 100 };
+}
