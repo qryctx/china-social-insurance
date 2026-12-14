@@ -1,3 +1,4 @@
+import rights from "../data/rights.json" with { type: "json" };
 import { mkdirSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { benefit, snapshot } from "../src/rules.ts";
@@ -21,6 +22,7 @@ for (const [title, url] of Object.values(sources)) {
   assert(new URL(url).hostname.endsWith(".gov.cn"));
 }
 for (const obj of [
+  ...rights.filter((c) => c.refs),
   ...Object.values(unemployment),
   ...Object.values(provinces),
   ...Object.values(medical),
@@ -31,7 +33,16 @@ mkdirSync("public", { recursive: true });
 writeFileSync(
   "public/policies.json",
   JSON.stringify(
-    { snapshot, regions, unemployment, provinces, medical, sources, common },
+    {
+      rights,
+      snapshot,
+      regions,
+      unemployment,
+      provinces,
+      medical,
+      sources,
+      common,
+    },
     null,
     2,
   ),
@@ -83,6 +94,30 @@ writeFileSync(
   "public/cities.csv",
   "\ufeff" +
     rows
+      .map((row) =>
+        row
+          .map((v) => '"' + String(v ?? "待核实").replaceAll('"', '""') + '"')
+          .join(","),
+      )
+      .join("\r\n"),
+);
+
+for (const c of rights) {
+  if (c.status === "已核实") assert(c.refs && c.verified && c.article);
+  if (c.start && c.end) assert(c.start <= c.end);
+}
+const report = rights.map((c) => ({
+  ...c,
+  urls: c.refs
+    .split(" ")
+    .filter(Boolean)
+    .map((k) => sources[k][1])
+    .join(" "),
+}));
+writeFileSync(
+  "public/rights.csv",
+  "\ufeff" +
+    [Object.keys(report[0]), ...report.map((r) => Object.values(r))]
       .map((row) =>
         row
           .map((v) => '"' + String(v ?? "待核实").replaceAll('"', '""') + '"')

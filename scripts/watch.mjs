@@ -1,3 +1,5 @@
+import rights from "../data/rights.json" with { type: "json" };
+import local from "../data/unemployment/index.json" with { type: "json" };
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import sources from "../data/sources/index.json" with { type: "json" };
@@ -6,6 +8,21 @@ const old = existsSync("previous.json")
   : {};
 const next = { ...old },
   report = [];
+for (const c of [
+  ...rights,
+  ...Object.entries(local).map(([title, r]) => ({ title, ...r })),
+]) {
+  if (
+    c.end &&
+    Date.parse(c.end + "T23:59:59+08:00") < Date.now() + 60 * 86400000 &&
+    c.status !== "已失效"
+  )
+    report.push({
+      title: c.title,
+      end: c.end,
+      status: "有效期不足60天或已过期，请查续期文件",
+    });
+}
 const urls = [...new Set(Object.values(sources).map((x) => x[1]))];
 for (let i = 0; i < urls.length; i += 5)
   await Promise.all(
@@ -15,9 +32,27 @@ for (let i = 0; i < urls.length; i += 5)
           signal: AbortSignal.timeout(16000),
         });
         if (!response.ok) throw Error("HTTP " + response.status);
-        const digest = createHash("sha256")
-          .update(new Uint8Array(await response.arrayBuffer()))
-          .digest("hex");
+        const body = new Uint8Array(await response.arrayBuffer());
+        if (response.headers.get("content-type")?.includes("html")) {
+          const html = new TextDecoder().decode(body);
+          const hits = [
+            ...new Set(
+              [
+                ...html.matchAll(
+                  /<a\b[^>]*>([^<>]{2,110}(?:补贴|失业保险|医疗保险|住房公积金|劳动争议)[^<>]{0,90})<\/a>/g,
+                ),
+              ].map((m) => m[1].trim()),
+            ),
+          ];
+          const k = "titles:" + url;
+          if (old[k])
+            for (const title of hits
+              .filter((t) => !old[k].includes(t))
+              .slice(0, 12))
+              report.push({ url, title, status: "新标题线索，请核原文" });
+          next[k] = hits;
+        }
+        const digest = createHash("sha256").update(body).digest("hex");
         if (old[url] && old[url] !== digest)
           report.push({ url, status: "页面变化，请复核" });
         next[url] = digest;
