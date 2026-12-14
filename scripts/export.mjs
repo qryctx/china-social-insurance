@@ -67,6 +67,7 @@ const rows = [
     "核实日期",
     "地方医保衔接",
     "地方医保衔接依据",
+    "参保辖区与首月金额_缴费五年",
   ],
 ];
 for (const r of regions) {
@@ -94,7 +95,20 @@ for (const r of regions) {
       .join(" "),
     u?.verified || m?.verified || null,
     (bridge[r.name] || bridge[r.province])?.note,
-    sources[(bridge[r.name] || bridge[r.province])?.refs]?.[1],
+    (bridge[r.name] || bridge[r.province])?.refs
+      .split(" ")
+      .map((k) => sources[k][1])
+      .join(" "),
+    u?.tiers
+      ? Object.keys(u.tiers)
+          .map(
+            (k) =>
+              k +
+              " " +
+              (benefit({ ...u, rates: u.tiers[k] }, 60).rate ?? "待核实"),
+          )
+          .join(" / ")
+      : "",
   ]);
 }
 writeFileSync(
@@ -147,7 +161,16 @@ for (const [name, p] of Object.entries(provinces)) {
   }
 }
 for (const p of Object.values(unemployment))
-  if (p.rates) assert(p.start && p.verified && p.rates.every((r) => r > 0));
+  if (p.tiers)
+    assert(
+      !p.rates &&
+        p.start &&
+        Object.values(p.tiers).every((v) => v.length && v.every((x) => x > 0)),
+    );
+  else if (p.rates)
+    assert(
+      (p.start || p.currentOnly) && p.verified && p.rates.every((r) => r > 0),
+    );
 
 for (const name of Object.keys(bridge))
   assert(

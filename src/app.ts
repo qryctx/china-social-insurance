@@ -10,6 +10,7 @@ import sources from "../data/sources/index.json";
 import common from "../data/sources/national.json";
 import {
   benefit,
+  chooseTier,
   resolvePolicy,
   periods,
   supplement,
@@ -40,8 +41,28 @@ let query = "",
   sort = "",
   filter = "",
   focus = "广州";
-const rule = (name: string) =>
+const rawRule = (name: string) =>
   resolvePolicy(local[name], provincial[byName.get(name)!.province]);
+const zones = new Map<string, string>();
+const rule = (name: string) => chooseTier(rawRule(name), zones.get(name) || "");
+function zonePicker(name: string, m: number) {
+  const r = rawRule(name);
+  if (!r?.tiers) return "";
+  const values = Object.keys(r.tiers)
+    .map((k) => benefit(chooseTier(r, k), m).rate)
+    .filter((v): v is number => v != null);
+  const range = values.length
+    ? Math.min(...values) + "–" + Math.max(...values) + " 元/月"
+    : "";
+  return `<label>${name}参保辖区 <select class="tier" data-city="${name}"><option value="">请选择 ${range}</option>${options(Object.keys(r.tiers), zones.get(name))}</select></label>`;
+}
+function bindZones(fn: () => void) {
+  for (const el of main.querySelectorAll<HTMLSelectElement>("select.tier"))
+    el.onchange = () => {
+      zones.set(el.dataset.city!, el.value);
+      fn();
+    };
+}
 const options = (list: string[], active = "") =>
   list
     .map((n) => `<option ${n === active ? "selected" : ""}>${n}</option>`)
@@ -231,7 +252,7 @@ function compare() {
         v = benefit(r, count),
         h = health[n];
       return [
-        `<a href="${jump(n)}">${n} ↗</a>`,
+        `<a href="${jump(n)}">${n} ↗</a>${zonePicker(n, count)}`,
         money(v.rate),
         supplement(n, snapshot, r?.region),
         v.duration ? v.duration + "个月" : "待核实",
@@ -261,6 +282,7 @@ function compare() {
         )
         .join("") +
       "</table>";
+    bindZones(draw);
   }
   function setup() {
     get("selectors").innerHTML = selected
@@ -360,7 +382,9 @@ function job() {
             ? "先核对未使用的缴费记录，跨省向转入地申请失业保险关系转移。"
             : "") +
           "</p>" +
+          (stop ? "" : zonePicker(n, count)) +
           topics(n, true, count, stop);
+        bindZones(show);
       };
       input("payCity").onchange = show;
       show();
@@ -581,7 +605,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
     draw(
       "失业保险",
       stop ? "本次未估算失业金。" : "按月领取现金，重新就业须停领。",
-      rateText,
+      (zones.get(n) && !stop ? zones.get(n) + " · " : "") + rateText,
       stop || "首次申领一般需缴满1年、非本人意愿失业，已登记且有求职要求。",
       isGz
         ? "<a href='https://si.12333.gov.cn/' target='_blank' rel='noopener'>国家社保平台 ↗</a> 或粤省事 → 社保就业 → 失业 → 失业保障。按月核对资格，审批通过次月15日前发放，节假日顺延。"
@@ -900,7 +924,7 @@ function overview(n: string) {
  <input id="slider" type="range" min="0" max="240" step="1"/>
  <div id="presets">${[1, 3, 5, 10].map((y) => `<button data-y="${y}">${y} 年</button>`).join("")}<button id="custom" aria-expanded="false">自定义</button></div>
  <div id="manual" hidden><label>年 <input type="number" id="years" min="0" max="60" inputmode="numeric"></label><label>月 <input type="number" id="months" min="0" max="11" inputmode="numeric"></label><small id="warn" role="alert"></small></div>
- <div id="report"><div class="summary"><div id="context"></div><div id="numbers" aria-live="polite"></div>
+ <div id="report"><div id="zone"></div><div class="summary"><div id="context"></div><div id="numbers" aria-live="polite"></div>
  <div class="bar controls"><a class="btn" href="#job/${c.id}">按实际缴费经历测算</a><button class="text" id="explain" aria-expanded="false">查看计算依据</button></div>
  <div id="basis" hidden><p id="formula"></p>${r?.note || "地方规则待核实。"}<div>${links((r?.refs || "law") + " jobMedical")}</div></div></div>
  <div class="bar heading"><h2>五险一金权益</h2><button id="all" class="text">全部展开</button></div>
@@ -941,13 +965,21 @@ function overview(n: string) {
     get("warn").textContent = "";
     for (const btn of main.querySelectorAll<HTMLButtonElement>("[data-y]"))
       btn.setAttribute("aria-pressed", String(+btn.dataset.y! * 12 === m));
+    const r = rule(n);
+    get("zone").innerHTML = zonePicker(n, m);
+    bindZones(() => update(m));
     const b = benefit(r, m),
       short = m < 12;
     const yuan = (v: number | null) =>
       v == null ? "待核实" : "¥" + v.toLocaleString("zh-CN");
     const metric = (label: string, v: string) =>
       `<div>${label}<b class="${v === "待核实" ? "pending" : ""}">${v}</b></div>`;
-    get("context").textContent = n + " · 累计缴费 " + time + " · 首次申领估算";
+    get("context").textContent =
+      n +
+      (zones.get(n) ? " · " + zones.get(n) : "") +
+      " · 累计缴费 " +
+      time +
+      " · 首次申领估算";
     get("numbers").innerHTML = short
       ? "<p>缴费不满一年，通常不符合首次申领条件。</p>"
       : `<div class="metrics">${metric("首月失业金", yuan(b.rate))}${metric("领取期限", b.duration ? b.duration + " 个月" : "待核实")}${metric("预计合计", yuan(b.total))}</div><p>领金期间由失业保险基金代缴职工医保${b.duration ? " " + b.duration + " 个月" : ""}。</p>`;

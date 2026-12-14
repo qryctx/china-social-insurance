@@ -1,5 +1,9 @@
 export const snapshot = "2026-12-14";
 export type Rule = {
+  tiers?: Record<string, number[]>;
+  excludeTerm?: boolean;
+  currentOnly?: boolean;
+  status?: string;
   term?: (number | null)[] | string;
   termSource?: string;
   verified?: string;
@@ -49,11 +53,18 @@ export function resolvePolicy(
   };
 }
 export function termMonths(rule: Rule | undefined, m: number) {
+  if (rule?.excludeTerm) return null;
   if (!rule?.term) return months(rule?.region, m);
   if (m < 12) return 0;
   const t = rule.term;
   if (Array.isArray(t))
     return t[Math.min(t.length, Math.floor(m / 12)) - 1] ?? null;
+  if (t === "qinghai")
+    return m < 24
+      ? 4
+      : m % 12 || m === 108
+        ? null
+        : Math.min(24, 2 + (2 * m) / 12);
   const z = t === "zhejiang";
   if (!z && t !== "hainan") return null;
   return Math.min(
@@ -62,14 +73,27 @@ export function termMonths(rule: Rule | undefined, m: number) {
       Math.floor((Math.max(0, m - 60) + (z ? 4 : 0)) / 8),
   );
 }
+export function chooseTier(rule: Rule | undefined, zone: string) {
+  if (!rule?.tiers) return rule;
+  return {
+    ...rule,
+    rates: Object.hasOwn(rule.tiers, zone) ? rule.tiers[zone] : undefined,
+  };
+}
 export function benefit(rule: Rule | undefined, m: number, date = snapshot) {
-  const duration = termMonths(rule, m);
+  const blocked = rule?.status && rule.status !== "已核实";
+  const duration =
+    blocked || (rule?.end && date > rule.end) ? null : termMonths(rule, m);
   const old = rule?.history?.find(
     ([start, end]) => start <= date && date <= end,
   );
   const rates = rule?.rates;
   const active =
-    rule?.start && date >= rule.start && date <= (rule.end || snapshot);
+    !blocked &&
+    (rule?.currentOnly
+      ? date === rule.verified
+      : rule?.start && date >= rule.start) &&
+    date <= (rule?.end || snapshot);
   const rate =
     old?.[2] ??
     (active && rates
