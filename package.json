@@ -13,6 +13,6 @@
     "build": "node scripts/export.mjs && astro build",
     "dev": "node scripts/export.mjs && astro dev",
     "test": "node --test tests/*.mjs",
-    "check": "tsc --noEmit --target es2022 --moduleResolution bundler --module esnext --resolveJsonModule --skipLibCheck src/app.ts"
+    "check": "tsc --allowImportingTsExtensions --noEmit --target es2022 --moduleResolution bundler --module esnext --resolveJsonModule --skipLibCheck src/app.ts"
   }
 }

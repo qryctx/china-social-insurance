@@ -1,6 +1,6 @@
 import bridge from "../data/medical/bridge.json" with { type: "json" };
 import rights from "../data/rights.json" with { type: "json" };
-import { mkdirSync, writeFileSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { benefit, snapshot, resolvePolicy } from "../src/rules.ts";
 import regions from "../data/regions/index.json" with { type: "json" };
@@ -163,3 +163,44 @@ for (const c of [
   if (c.start && c.end) assert(c.start <= c.end);
   if (c.termSource) assert(c.refs.split(" ").includes(c.termSource));
 }
+
+import { inventory, labels, counts } from "../src/coverage.ts";
+const matrix = regions.map(inventory);
+const missing = matrix.flatMap((row, i) =>
+  row.flatMap((f, j) =>
+    f.area
+      ? []
+      : [
+          [
+            regions[i].id,
+            regions[i].province,
+            regions[i].name,
+            labels[j],
+            f.reason,
+          ],
+        ],
+  ),
+);
+writeFileSync(
+  "public/gaps.csv",
+  "\ufeff" +
+    [["代码", "省份", "地区", "字段", "待核实原因"], ...missing]
+      .map((r) => r.join(","))
+      .join("\r\n"),
+);
+const totals = counts(matrix);
+const summary = `<!-- coverage -->
+${snapshot} 快照 · 内地 31 个省级地区 · ${regions.length} 个查询入口
+
+| 地方政策 | 覆盖地区 | 比例 |
+|---|---:|---:|
+${totals.map((n, i) => `| ${labels[i]} | ${n} | ${((100 * n) / regions.length).toFixed(1)}% |`).join("\n")}
+
+失业金按首次缴满五年统计。其他险种按已收录的地方规则计，具体待遇请查当地条款。
+<!-- /coverage -->`;
+const doc = readFileSync("README.md", "utf8");
+const updated = doc.replace(
+  /<!-- coverage -->[\s\S]*?<!-- \/coverage -->/,
+  summary,
+);
+if (doc !== updated) writeFileSync("README.md", updated);

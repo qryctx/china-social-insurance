@@ -497,9 +497,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
     h = health[n],
     gd = byName.get(n)!.province === "广东省";
   const applies = (city: string, c: (typeof cards)[number]) =>
-    c.area === "全国" ||
-    c.area === city ||
-    (byName.get(city)?.province === "广东省" && c.area === "广东");
+    c.area === "全国" || matchesArea(byName.get(city)!, c.area);
   const localCards = cards.filter((c) => applies(n, c));
   const isGz = n === "广州";
   const origin = personal ? value("hukou") : "";
@@ -728,17 +726,7 @@ const provinceLink = (code: string) =>
   isMetro(code) ? "#city/" + code + "0000" : "#province/" + code;
 const cityChoice = (c: (typeof cities)[number]) =>
   '<a href="' + jump(c.name) + '">' + c.name + "</a>";
-const coverage = cities.reduce(
-  (a, c) => {
-    const v = benefit(rule(c.name), 60);
-    a.pay += Number(v.rate != null);
-    a.term += Number(v.duration != null);
-    a.health += Number(!!localBridge(c.name));
-    a.pool += Number(!!c.pool);
-    return a;
-  },
-  { pay: 0, term: 0, health: 0, pool: 0 },
-);
+import { inventory, labels, counts, applies as matchesArea } from "./coverage";
 function pref(key: string, next?: string) {
   try {
     const db = key === "months" ? sessionStorage : localStorage;
@@ -1030,16 +1018,44 @@ function quickInfo(b: ReturnType<typeof benefit>, m: number) {
   ];
 }
 function stats() {
-  main.innerHTML = `<div> <section class="coverage"><div class="bar"><h2>政策覆盖</h2><small>${snapshot} · 共 ${cities.length} 个地区</small></div>
- <div class="metrics">${[
-   ["首月金额", coverage.pay],
-   ["领取期限", coverage.term],
-   ["地方医保衔接", coverage.health],
-   ["医保统筹区", coverage.pool],
- ]
-   .map(([label, v]) => "<div><b>" + v + "</b>" + label + "</div>")
-   .join("")}</div>
- <p>失业金按普通职工累计缴满 5 年统计。地方医保衔接含省级通用规则。未核实项目不计入。</p></section></div>`;
+  main.innerHTML = `<h1>政策覆盖</h1><p>内地 31 个省级地区 · ${snapshot} 数据快照</p>
+<div class="fields"><label>省份<select id="area">${options(["全国", ...provinceNames.values()])}</select></label><label>地区<select id="district"></select></label></div>
+<div id="totals"></div><p class="hint">失业金按首次缴满五年统计。医保衔接及其余四项按当地至少一条对应规则计数，部分核实、全国通用说明不计。各字段独立统计。</p>
+<div class="buttons"><a href="./gaps.csv" download>下载全国缺口 CSV</a><a href="#guide">全国通用规则</a><a href="https://github.com/qryctx/china-social-insurance/commits/main/data/">政策变更记录 ↗</a></div>`;
+  function group() {
+    const citiesHere = cities.filter(
+      (c) => value("area") === "全国" || c.province === value("area"),
+    );
+    get("district").innerHTML = options([
+      "全部地区",
+      ...citiesHere.map((c) => c.name),
+    ]);
+    function draw() {
+      const selected = citiesHere.filter(
+        (c) => value("district") === "全部地区" || c.name === value("district"),
+      );
+      const data = selected.map(inventory);
+      const city = selected.length === 1 ? selected[0] : null;
+      get("totals").innerHTML =
+        (city
+          ? `<a href="${jump(city.name)}">查看${city.name}权益与依据 →</a>`
+          : "") +
+        rows(
+          Object.fromEntries(
+            counts(data).map((n, i) => [
+              labels[i],
+              city
+                ? data[0][i].area || "待核实 · " + data[0][i].reason
+                : `${n} / ${data.length}　${((100 * n) / data.length).toFixed(1)}%`,
+            ]),
+          ),
+        );
+    }
+    input("district").onchange = draw;
+    draw();
+  }
+  input("area").onchange = group;
+  group();
 }
 function render() {
   if (dialog.open) dialog.close();
