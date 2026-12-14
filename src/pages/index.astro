@@ -5,13 +5,26 @@ import "../styles.css"
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script is:inline>
+try {
+ const mode=localStorage.getItem('guide.theme')
+ if(mode==='light'||mode==='dark')document.documentElement.dataset.theme=mode
+} catch {}
+</script>
 <title>被裁员后，五险一金怎么办？</title>
 <meta name="description" content="按城市查询、比较失业保险金和医保政策，查看官方原文与历史版本。"/>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="#home"><span>✳</span> 五险一金指南</a><nav id="nav"></nav><a class="git" href="https://github.com/qryctx/china-social-insurance">GitHub ↗</a></div></header>
+<header><div class="wrap">
+<a class="logo" href="#home">五险一金指南</a>
+<nav id="nav" aria-label="页面导航"></nav>
+<details id="theme"><summary aria-label="外观" title="外观"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></summary>
+<div><strong>外观</strong><button data-mode="auto">跟随系统</button><button data-mode="light">浅色</button><button data-mode="dark">深色</button></div></details>
+<a class="git" href="https://github.com/qryctx/china-social-insurance">GitHub ↗</a>
+<button id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav">☰</button></div></header>
+<dialog id="chooser" aria-labelledby="choose-title"><div class="bar"><h2 id="choose-title">选择城市</h2><button id="dismiss" aria-label="关闭">×</button></div><input id="place" type="search" aria-label="搜索城市" placeholder="城市、省份、拼音或区划代码" autocomplete="off"/><div id="matches"></div></dialog>
 <main class="wrap" id="main"></main>
 <noscript>请启用 JavaScript，或下载 <a href="./policies.json">政策数据</a>。</noscript>
-<footer class="wrap"><a href="./rights.csv" download>五险一金 CSV ↓</a>　数据快照 2026.12.14　·　以当地经办机构核定为准　 <a href="./policies.json" download>JSON ↓</a>　<a href="./cities.csv" download>CSV ↓</a></footer>
+<footer class="wrap"><a href="#guide">政策来源</a><a href="#coverage">数据覆盖</a><a href="#cities">城市查询</a><a href="https://github.com/qryctx/china-social-insurance">GitHub ↗</a><br/><a href="./rights.csv" download>五险一金 CSV ↓</a>　数据快照 2026.12.14　·　以当地经办机构核定为准　 <a href="./policies.json" download>JSON ↓</a>　<a href="./cities.csv" download>CSV ↓</a></footer>
 <script>import "../app"</script>
 </body></html>

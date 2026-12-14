@@ -18,39 +18,80 @@ try {
         ),
       );
 
-    await p.waitForSelector("#place");
-    await check();
-    await p.locator(".map img").evaluate((i) => i.decode());
-    assert.equal(await p.locator(".map polygon").count(), 31);
-    assert(
-      await p.locator(".map").evaluate((el) => {
-        el.scrollIntoView({ block: "center" });
-        return [...el.querySelectorAll("polygon")].every((poly) => {
-          const r = poly.getBoundingClientRect();
-          for (let y = r.top + 0.5; y < r.bottom; y++)
-            for (let x = r.left + 0.5; x < r.right; x++)
-              if (document.elementFromPoint(x, y) === poly) return true;
-          return false;
-        });
-      }),
-    );
-    const map = await p.locator(".map").boundingBox();
-    await p.mouse.click(
-      map.x + map.width * 0.601,
-      map.y + (map.height * 570) / 702,
-    );
-    await p.waitForSelector("#places.picked");
-    if (width === 390) assert(await p.isVisible("dialog[open]"));
-    await p.click('#places a[href="#city/440100"]');
-    await p.waitForSelector(".benefit");
+    await p.waitForSelector("#switch");
     assert.equal(await p.locator(".benefit").count(), 6);
     assert.equal(await p.locator(".benefit[open]").count(), 0);
-    assert.match(await p.innerText(".summary"), /2,412/);
-    await check();
+    assert.match(await p.innerText(".summary"), /14,472/);
+    const bg = () =>
+      p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    for (const size of [320, 390, 430, 768, 1024, 1440, width]) {
+      await p.setViewportSize({ width: size, height: 844 });
+      await check();
+    }
+    await p.emulateMedia({ colorScheme: "dark" });
+    assert.equal(await bg(), "rgb(33, 33, 33)");
+    await p.click("#theme summary");
+    await p.click('[data-mode="light"]');
+    await p.reload();
+    assert.equal(await bg(), "rgb(255, 255, 255)");
+    await p.click("#theme summary");
+    await p.click('[data-mode="auto"]');
+    assert.equal(await bg(), "rgb(33, 33, 33)");
+    await p.emulateMedia({ colorScheme: "light" });
+    assert.equal(await bg(), "rgb(255, 255, 255)");
+    await p.click("#all");
+    await p.click("#custom");
+    await p.fill("#years", "4");
+    for (const [m, months] of [
+      [5, 4],
+      [6, 5],
+    ]) {
+      await p.fill("#months", String(m));
+      assert((await p.innerText("#numbers")).includes(months + " 个月"));
+      assert.equal(await p.locator(".benefit[open]").count(), 6);
+    }
+    const [file] = await Promise.all([
+      p.waitForEvent("download"),
+      p.click("#save"),
+    ]);
+    assert.match(await readFile(await file.path(), "utf8"), /12,060/);
+    await p.fill("#years", "21");
+    assert.match(await p.innerText("#context"), /21 年/);
+    await p.click('[data-y="5"]');
+    const bar = await p.locator("#slider").boundingBox();
+    await p.mouse.move(bar.x + bar.width / 4, bar.y + bar.height / 2);
+    await p.mouse.down();
+    await p.mouse.move(bar.x + bar.width / 2, bar.y + bar.height / 2, {
+      steps: 10,
+    });
+    await p.mouse.up();
+    assert(+(await p.inputValue("#slider")) > 100);
+    await p.press("#slider", "Home");
+    assert.match(await p.innerText("#numbers"), /不满一年/);
+    await p.click('[data-y="5"]');
+    await p.emulateMedia({ media: "print", colorScheme: "dark" });
+    assert.equal(await bg(), "rgb(255, 255, 255)");
+    assert((await p.pdf({ format: "A4" })).length > 10000);
+    await p.emulateMedia({ media: "screen", colorScheme: "light" });
+    await p.click("#switch");
+    await p.fill("#place", "beijing");
+    await p.press("#place", "ArrowDown");
+    await p.press("#place", "Enter");
+    await p.waitForURL("**/#city/110000");
+    await p.reload();
+    assert.match(await p.innerText("#switch"), /北京/);
     await p.goBack();
-    await p.waitForSelector("#places.picked");
-    await p.click('#places a[href="#home"]');
-    await p.waitForSelector("#places:not(.picked)");
+    await p.waitForFunction(() =>
+      document.querySelector("#switch")?.textContent.includes("广州"),
+    );
+    await p.goForward();
+    await p.waitForURL("**/#city/110000");
+    await p.evaluate(() => (location.hash = "province/44"));
+    await p.waitForSelector('#matches a[href="#city/440100"]');
+    await p.click('#matches a[href="#city/440100"]');
+    await p.waitForURL("**/#city/440100");
+    await p.click("#switch");
+    await check();
     for (const q of ["广州", "广州市", "guangzhou", "gz", "440100"]) {
       await p.fill("#place", q);
       await p.waitForSelector('#matches a[href="#city/440100"]');
@@ -100,7 +141,7 @@ try {
         location.hash = h;
       }, hash);
       await p.waitForURL("**/#home");
-      await p.waitForSelector("#place");
+      await p.waitForSelector("#switch");
     }
     assert.deepEqual(errors, []);
     console.log("PASS", width);

@@ -28,7 +28,7 @@ const value = (id: string) => input(id).value;
 const numeric = (id: string) => (value(id) === "" ? NaN : Number(value(id)));
 const main = get("main");
 const nav: Record<string, string> = {
-  home: "地图选城",
+  home: "我的权益",
   cities: "城市查询",
   compare: "城市对比",
   job: "失业金测算",
@@ -210,7 +210,7 @@ function city(n: string) {
 function compare() {
   main.innerHTML =
     intro("城市对比", "选择 2—5 个地区，按同一缴费时间比较首次申领。") +
-    `<section><div id="selectors"></div><button class="quiet" id="plus">＋ 添加城市</button> <label>累计缴费（月） <input type="number" min="12" max="720" id="duration" value="60"/></label><div id="comparison" class="scroll"></div></section>`;
+    `<section><div id="selectors"></div><button class="quiet" id="plus">＋ 添加城市</button> <label>累计缴费（月） <input type="number" min="12" max="720" id="duration" value="${quick}"/></label><div id="comparison" class="scroll"></div></section>`;
   function draw() {
     const count = numeric("duration");
     if (
@@ -219,9 +219,13 @@ function compare() {
       count > 720 ||
       new Set(selected).size !== selected.length
     ) {
-      get("comparison").textContent = "请选不同城市并输入12—720间的整数月数";
+      get("comparison").textContent =
+        count >= 0 && count < 12
+          ? "缴费不满一年，通常不符合首次申领条件。"
+          : "请选不同城市并输入12—720间的整数月数";
       return;
     }
+    setMonths(count);
     const values = selected.map((n) => {
       const r = rule(n),
         v = benefit(r, count),
@@ -293,7 +297,7 @@ function job() {
       "失业金测算",
       "仅填已缴失业保险的月份，含起止月。可分段录入，重叠月份不能重复计算。",
     ) +
-    `<section><h2>参保经历</h2><form id="work"><div id="jobs"></div><button type="button" class="quiet" id="new">＋ 添加经历</button><div class="fields"><label>户籍地${picker("hukou", focus)}</label>
+    `<section><h2>参保经历</h2><form id="work"><div id="jobs"></div><button type="button" class="quiet" id="new">＋ 添加经历</button><h2>申领条件</h2><div class="fields"><label>户籍地${picker("hukou", focus)}</label>
  <label>最后离职原因<select id="reason">${options(["单位裁员", "单位提出协商解除", "合同到期终止", "个人原因主动辞职", "依法因单位违法解除", "其他情况"])}</select></label>
  <label>曾经核定失业金<select id="previous"><option>未核定过</option><option>曾核定或有未领完待遇</option></select></label></div>
  <details><summary>可选 · 接续医保、养老、工伤和公积金</summary><div class="fields"><label>灵活就业养老月基数（元）<input id="base" type="number" min="1" max="999999" step=".01"></label><label>距法定退休年龄不足1年<select id="near">${options(["待确认", "是", "否"])}</select></label><label>制度切换前连续参保满2年<select id="continuous">${options(["待确认", "是", "否"])}</select></label><label>医保中断月数<input type="number" min="0" id="gapMonths"></label><label>离职前发生工伤<select id="injury">${options(["待确认", "是", "否"])}</select></label><label>公积金缴存地${picker("fund", focus)}</label><label>封存日<input type="date" id="sealed" max="${snapshot}"></label><label>离职后已在异地续缴<select id="continued">${options(["待确认", "是", "否"])}</select></label><label>连续失业起始月<input id="unemployed" type="month" max="${snapshot.slice(0, 7)}"></label><label>年龄（周岁）<input id="age" type="number" min="16" max="120"></label><label>公积金适用性别<select id="sex">${options(["待确认", "男", "女"])}</select></label></div></details><p>按失业登记、有求职要求、缴费均能归集且持续失业估算。未来月份采用当前快照。</p><button>计算待遇</button></form></section><div id="result" aria-live="polite"></div>`;
@@ -512,21 +516,18 @@ function topics(n: string, personal = false, count = 0, stop = "") {
     : monthly !== null
       ? "按所填基数 × " + rate + "%，个人约 " + money(monthly) + "/月。"
       : (base > 0 ? "基数超出范围，未计算。" : "") + p.amount;
-  const b = benefit(r, count || 60);
+  const b = benefit(r, count);
   const duration = personal && !stop && b.duration ? b.duration + "个月" : "";
   const rateText = stop
     ? "未计算"
     : b.rate
-      ? (personal ? "" : "缴满5年示例 · ") +
-        "首月 " +
+      ? "首月 " +
         money(b.rate) +
         (b.duration
           ? "，可领 " + b.duration + " 个月，合计 " + money(b.total)
           : "，期限待核实")
       : "当地金额待核实" +
-        (b.duration
-          ? "，" + (personal ? "" : "缴满5年") + "可领 " + b.duration + " 个月"
-          : "");
+        (b.duration ? "，" + "可领 " + b.duration + " 个月" : "");
   const birth = localCards.find(
     (c) => c.area === n && c.topic === "生育保险" && active(c),
   );
@@ -585,8 +586,8 @@ function topics(n: string, personal = false, count = 0, stop = "") {
       rateText,
       stop || "首次申领一般需缴满1年、非本人意愿失业，已登记且有求职要求。",
       isGz
-        ? "粤省事 → 社保就业 → 失业 → 失业保障。按月核对资格，审批通过次月15日前发放，节假日顺延。"
-        : "停保后尽快通过电子社保卡或国家社保平台申领。核对收款账户。",
+        ? "<a href='https://si.12333.gov.cn/' target='_blank' rel='noopener'>国家社保平台 ↗</a> 或粤省事 → 社保就业 → 失业 → 失业保障。按月核对资格，审批通过次月15日前发放，节假日顺延。"
+        : "停保后尽快通过电子社保卡或<a href='https://si.12333.gov.cn/' target='_blank' rel='noopener'>国家社保平台 ↗</a>申领。核对收款账户。",
       (r?.refs || "law") + " rx5 move",
       "<p>不得仅因超过60日拒发。" +
         (r?.note || "地方标准待核实。") +
@@ -602,7 +603,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
         ? "失业保险基金代缴约 " + duration + "，个人免缴基本医保费。"
         : "领金期间基金代缴，个人免缴。停领后另办参保。",
       "核对单位停缴月、基金首末代缴月和待遇状态。",
-      "停领前接续单位、灵活就业或居民医保。" +
+      "<a href='https://fuwu.nhsa.gov.cn/' target='_blank' rel='noopener'>国家医保服务平台 ↗</a>。停领前接续单位、灵活就业或居民医保。" +
         (localBridge(n)?.note || "当地续保及等待期待核。") +
         extra,
       "law jobMedical publicMed nf1 zg0 " +
@@ -665,6 +666,19 @@ function topics(n: string, personal = false, count = 0, stop = "") {
 function actions() {
   return '<div class="buttons"><button id="save" class="quiet">导出清单</button><button id="print" class="quiet">打印 / 存为 PDF</button></div>';
 }
+let printClosed: HTMLDetailsElement[] = [];
+window.addEventListener("beforeprint", () => {
+  printClosed = [
+    ...main.querySelectorAll<HTMLDetailsElement>(
+      "#report .benefit:not([open])",
+    ),
+  ];
+  for (const detail of printClosed) detail.open = true;
+});
+window.addEventListener("afterprint", () => {
+  for (const detail of printClosed) detail.open = false;
+  printClosed = [];
+});
 function bindActions() {
   const withDetails = (fn: () => void) => {
     const closed = Array.from(
@@ -679,13 +693,21 @@ function bindActions() {
       closed.forEach((d) => (d.open = false));
     }
   };
-  get("print").onclick = () => withDetails(() => window.print());
+  get("print").onclick = () => window.print();
   get("save").onclick = () =>
     withDetails(() => {
       const root = get("report");
       const text = [
         snapshot,
-        root.innerText,
+        root.innerText
+          .split("\n")
+          .filter(
+            (line) =>
+              !/^(全部展开|全部收起|按实际缴费经历测算|查看计算依据|收起计算依据)$/.test(
+                line.trim(),
+              ),
+          )
+          .join("\n"),
         ...new Set(
           Array.from(root.querySelectorAll<HTMLAnchorElement>("a.source")).map(
             (a) => a.textContent + " " + a.href,
@@ -701,14 +723,7 @@ function bindActions() {
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
 }
-import {
-  findCities,
-  normalize,
-  isMetro,
-  provinceNames,
-  targets,
-} from "./locator";
-const mapUrl = new URL("./assets/china.jpg", import.meta.url).href;
+import { findCities, normalize, isMetro, provinceNames } from "./locator";
 const provinceLink = (code: string) =>
   isMetro(code) ? "#city/" + code + "0000" : "#province/" + code;
 const cityChoice = (c: (typeof cities)[number]) =>
@@ -724,40 +739,298 @@ const coverage = cities.reduce(
   },
   { pay: 0, term: 0, health: 0, pool: 0 },
 );
-function home(code = "") {
-  const selected = provinceNames.get(code);
-  const list = cities.filter((c) => c.id.startsWith(code));
-  const provinces = [...provinceNames].sort(([a], [b]) => a.localeCompare(b));
-  const choices = selected
-    ? list.map(cityChoice).join("")
-    : provinces
-        .map(
-          ([id, name]) =>
-            '<a href="' +
-            provinceLink(id) +
-            '">' +
-            name.replace(
-              /壮族自治区|回族自治区|维吾尔自治区|自治区|市$|省$/,
-              "",
-            ) +
-            "</a>",
-        )
-        .join("");
-  const hits = provinces
-    .sort(([a], [b]) => Number(isMetro(a)) - Number(isMetro(b)))
-    .map(
-      ([id, name]) =>
-        `<a href="${provinceLink(id)}" aria-label="${name}" data-code="${id}"><title>${name}</title><polygon points="${targets[id]}"/></a>`,
+function pref(key: string, next?: string) {
+  try {
+    const db = key === "months" ? sessionStorage : localStorage;
+    if (next !== undefined) db.setItem("guide." + key, next);
+    return db.getItem("guide." + key);
+  } catch {
+    return null;
+  }
+}
+let quick = Number(pref("months") ?? 60);
+if (!Number.isInteger(quick) || quick < 0 || quick > 720) quick = 60;
+function setMonths(m: number) {
+  quick = m;
+  pref("months", String(m));
+}
+const recent = (pref("recent") || "")
+  .split(",")
+  .filter((n) => byName.has(n))
+  .slice(0, 5);
+focus = recent[0] || "广州";
+const theme = get("theme") as HTMLDetailsElement;
+function markTheme() {
+  for (const btn of theme.querySelectorAll("button"))
+    btn.setAttribute(
+      "aria-pressed",
+      String(
+        btn.dataset.mode === (document.documentElement.dataset.theme || "auto"),
+      ),
+    );
+}
+markTheme();
+for (const btn of theme.querySelectorAll("button"))
+  btn.onclick = () => {
+    const mode = btn.dataset.mode!;
+    document.documentElement.dataset.theme = mode;
+    pref("theme", mode);
+    markTheme();
+    theme.open = false;
+    theme.querySelector("summary")!.focus();
+  };
+const menu = get("menu");
+function toggleMenu(open: boolean) {
+  menu.setAttribute("aria-expanded", String(open));
+  get("nav").classList.toggle("show", open);
+}
+menu.onclick = () => toggleMenu(menu.getAttribute("aria-expanded") !== "true");
+document.addEventListener("click", (e) => {
+  const node = e.target as Node;
+  if (!theme.contains(node)) theme.open = false;
+  if (!menu.contains(node)) toggleMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    theme.open = false;
+    toggleMenu(false);
+  }
+});
+
+const dialog = get("chooser") as HTMLDialogElement,
+  field = input("place"),
+  matches = get("matches");
+function choose(code = "") {
+  let index = -1;
+  const group = (label: string, body: string) =>
+    body ? `<h3>${label}</h3><div class="choices">${body}</div>` : "";
+  const names = (list: string[]) =>
+    list.map((n) => cityChoice(byName.get(n)!)).join("");
+  function show() {
+    index = -1;
+    const q = normalize(field.value);
+    const areas = [...provinceNames]
+      .sort()
+      .map(
+        ([id, name]) =>
+          `<a href="${provinceLink(id)}">${name.replace(/壮族自治区|回族自治区|维吾尔自治区|自治区|市$|省$/, "")}</a>`,
+      )
+      .join("");
+    matches.innerHTML = q
+      ? group("搜索结果", findCities(q).map(cityChoice).join("")) ||
+        "<p>没有找到匹配城市，请尝试完整名称。</p>"
+      : code
+        ? '<button class="text" id="backAll">← 全部省份</button>' +
+          group(
+            provinceNames.get(code)!,
+            cities
+              .filter((c) => c.id.startsWith(code))
+              .map(cityChoice)
+              .join(""),
+          )
+        : group("最近使用", names(recent)) +
+          group(
+            "常用城市",
+            names(["北京", "上海", "广州", "深圳", "杭州", "成都"]),
+          ) +
+          group("按省份选择", areas);
+    matches.scrollTop = 0;
+    if (get("backAll"))
+      get("backAll").onclick = () => {
+        code = "";
+        show();
+        field.focus();
+      };
+  }
+  field.value = "";
+  show();
+  field.oninput = show;
+  field.onkeydown = (e) => {
+    const list = [...matches.querySelectorAll("a")];
+    if (!list.length || e.isComposing) return;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      list[Math.max(0, index)].click();
+      return;
+    }
+    if (!["ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    index =
+      e.key === "ArrowDown"
+        ? (index + 1) % list.length
+        : index <= 0
+          ? list.length - 1
+          : index - 1;
+    list.forEach((a, i) => a.classList.toggle("current", i === index));
+    list[index].scrollIntoView({ block: "nearest" });
+  };
+  matches.onclick = (e) => {
+    const a = (e.target as Element).closest("a");
+    if (!a) return;
+    if (a.hash.startsWith("#province/")) {
+      e.preventDefault();
+      code = a.hash.split("/")[1];
+      field.value = "";
+      show();
+      return;
+    }
+    dialog.close();
+  };
+  if (!dialog.open) dialog.showModal();
+  if (matchMedia("(min-width: 761px)").matches) field.focus();
+}
+get("dismiss").onclick = () => dialog.close();
+dialog.onclick = (e) => {
+  if (e.target === dialog) {
+    const r = dialog.getBoundingClientRect();
+    if (
+      e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom
     )
-    .join("");
-  main.innerHTML = `<div class="front"><h1>被裁员后，五险一金怎么办？</h1>
- <form id="lookup" role="search"><input type="search" id="place" aria-label="搜索城市或省份" placeholder="城市、省份、拼音或区划代码" autocomplete="off"><button>查询</button><div id="matches" hidden></div></form>
- <div class="hot">常用城市 ${["北京", "上海", "广州", "深圳", "杭州", "成都"].map((n) => cityChoice(byName.get(n)!)).join("")}</div>
- <div class="explore">
- <figure><div class="map"><img src="${mapUrl}" alt="中国地图，点击省份选城，也可使用省份列表" width="10336" height="7257"><svg viewBox="0 0 1000 702" aria-label="省份导航" role="group">${hits}</svg></div>
- <figcaption>审图号 GS(2021)5448号 · 自然资源部监制 · <a target="_blank" rel="noopener noreferrer" href="https://www.mfa.gov.cn/ziliao_674904/zgdt/202607/t20260722_11989560.shtml">外交部原图</a></figcaption></figure>
- <aside id="places" class="${selected ? "picked" : ""}"><div class="bar"><h2>${selected || "选择省份"}</h2>${selected ? '<a href="#home">返回全国</a>' : "<small>内地 31 个省级地区</small>"}</div><div class="choices">${choices}</div></aside></div>
- <section class="coverage"><div class="bar"><h2>政策覆盖</h2><small>${snapshot} · 共 ${cities.length} 个地区</small></div>
+      dialog.close();
+  }
+};
+dialog.onclose = () => {
+  if (location.hash.startsWith("#province/"))
+    history.replaceState(null, "", jump(focus));
+};
+function overview(n: string) {
+  if (!location.hash || location.hash === "#home")
+    history.replaceState({ home: n }, "", location.href);
+  focus = n;
+  const c = byName.get(n)!,
+    r = rule(n);
+  if (recent.includes(n)) recent.splice(recent.indexOf(n), 1);
+  recent.unshift(n);
+  recent.splice(5);
+  pref("recent", recent.join(","));
+  main.innerHTML = `<div class="bar location"><button id="switch" aria-label="切换城市">${n} <i></i></button><small>政策快照 ${snapshot}</small></div>
+ <h1>被裁员后，五险一金怎么办？</h1>
+ <div class="bar"><label for="slider">累计缴纳失业保险</label><strong id="time"></strong></div>
+ <input id="slider" type="range" min="0" max="240" step="1"/>
+ <div id="presets">${[1, 3, 5, 10].map((y) => `<button data-y="${y}">${y} 年</button>`).join("")}<button id="custom" aria-expanded="false">自定义</button></div>
+ <div id="manual" hidden><label>年 <input type="number" id="years" min="0" max="60" inputmode="numeric"></label><label>月 <input type="number" id="months" min="0" max="11" inputmode="numeric"></label><small id="warn" role="alert"></small></div>
+ <div id="report"><div class="summary"><div id="context"></div><div id="numbers" aria-live="polite"></div>
+ <div class="bar controls"><a class="btn" href="#job/${c.id}">按实际缴费经历测算</a><button class="text" id="explain" aria-expanded="false">查看计算依据</button></div>
+ <div id="basis" hidden><p id="formula"></p>${r?.note || "地方规则待核实。"}<div>${links((r?.refs || "law") + " jobMedical")}</div></div></div>
+ <div class="bar heading"><h2>五险一金权益</h2><button id="all" class="text">全部展开</button></div>
+ ${topics(n, false, quick)}</div>
+ <div class="buttons"><a href="#detail/${c.id}">历史标准及医保明细</a><a href="#compare" id="add">加入对比</a></div>${actions()}`;
+  get("switch").onclick = () => choose();
+  get("add").onclick = () => {
+    selected = [n, ...selected.filter((x) => x !== n)].slice(0, 5);
+  };
+  const items = [...main.querySelectorAll<HTMLDetailsElement>(".benefit")];
+  const sync = () =>
+    (get("all").textContent = items.every((d) => d.open)
+      ? "全部收起"
+      : "全部展开");
+  items.forEach((d) => (d.ontoggle = sync));
+  get("all").onclick = () => {
+    const open = !items.every((d) => d.open);
+    items.forEach((d) => (d.open = open));
+    sync();
+  };
+  get("explain").onclick = () => {
+    const hidden = (get("basis").hidden = !get("basis").hidden);
+    get("explain").setAttribute("aria-expanded", String(!hidden));
+    get("explain").textContent = hidden ? "查看计算依据" : "收起计算依据";
+  };
+  const slider = input("slider"),
+    manual = get("manual");
+  function update(m: number, editing = false) {
+    setMonths(m);
+    const time = Math.floor(m / 12) + " 年 " + (m % 12) + " 个月";
+    get("time").textContent = time;
+    slider.value = String(Math.min(240, m));
+    slider.setAttribute("aria-valuetext", time);
+    if (!editing) {
+      input("years").value = String(Math.floor(m / 12));
+      input("months").value = String(m % 12);
+    }
+    get("warn").textContent = "";
+    for (const btn of main.querySelectorAll<HTMLButtonElement>("[data-y]"))
+      btn.setAttribute("aria-pressed", String(+btn.dataset.y! * 12 === m));
+    const b = benefit(r, m),
+      short = m < 12;
+    const yuan = (v: number | null) =>
+      v == null ? "待核实" : "¥" + v.toLocaleString("zh-CN");
+    const metric = (label: string, v: string) =>
+      `<div>${label}<b class="${v === "待核实" ? "pending" : ""}">${v}</b></div>`;
+    get("context").textContent = n + " · 累计缴费 " + time + " · 首次申领估算";
+    get("numbers").innerHTML = short
+      ? "<p>缴费不满一年，通常不符合首次申领条件。</p>"
+      : `<div class="metrics">${metric("首月失业金", yuan(b.rate))}${metric("领取期限", b.duration ? b.duration + " 个月" : "待核实")}${metric("预计合计", yuan(b.total))}</div><p>领金期间由失业保险基金代缴职工医保${b.duration ? " " + b.duration + " 个月" : ""}。</p>`;
+    get("formula").textContent =
+      "按非本人意愿失业、已办理失业登记且有求职要求估算。跨省或曾申领请用完整测算。" +
+      (b.total && b.duration
+        ? money(b.rate) +
+          " × " +
+          Math.min(12, b.duration) +
+          (b.duration > 12
+            ? " + " + money(r?.later ?? b.rate) + " × " + (b.duration - 12)
+            : "") +
+          " = " +
+          money(b.total)
+        : "");
+    const info = quickInfo(b, m);
+    for (const [i, row] of info.entries()) {
+      items[i].querySelector("summary span")!.textContent = row[0];
+      items[i].querySelector(".row span")!.textContent = row[1];
+    }
+  }
+  slider.oninput = () => update(+slider.value);
+  for (const btn of main.querySelectorAll<HTMLButtonElement>("[data-y]"))
+    btn.onclick = () => update(+btn.dataset.y! * 12);
+  function custom(open: boolean) {
+    manual.hidden = !open;
+    get("custom").setAttribute("aria-expanded", String(open));
+    if (open) input("years").focus();
+    else update(quick);
+  }
+  get("custom").onclick = () => custom(manual.hidden);
+  manual.oninput = () => {
+    const y = numeric("years"),
+      z = numeric("months"),
+      m = y * 12 + z;
+    if (
+      !Number.isInteger(y) ||
+      !Number.isInteger(z) ||
+      y < 0 ||
+      z < 0 ||
+      z > 11 ||
+      m > 720
+    ) {
+      get("warn").textContent = "请输入 0–60 年、0–11 个月，合计不超过 60 年。";
+      return;
+    }
+    update(m, true);
+  };
+  update(quick);
+  bindActions();
+}
+function quickInfo(b: ReturnType<typeof benefit>, m: number) {
+  if (m < 12)
+    return [
+      ["缴费不满一年", "通常不符合首次申领条件。"],
+      ["请核对停保时间并办理续保", "未按领金资格估算代缴。"],
+    ];
+  const period = b.duration ? "可领 " + b.duration + " 个月" : "期限待核实";
+  const cash = "首月 " + money(b.rate) + "，" + period;
+  return [
+    [cash, cash + "，合计 " + money(b.total)],
+    [
+      "领金期间由基金代缴" + (b.duration ? " " + b.duration + " 个月" : ""),
+      "个人免缴，代缴" +
+        (b.duration ? b.duration + " 个月" : "期限待核实") +
+        "。停领后另办参保。",
+    ],
+  ];
+}
+function stats() {
+  main.innerHTML = `<div> <section class="coverage"><div class="bar"><h2>政策覆盖</h2><small>${snapshot} · 共 ${cities.length} 个地区</small></div>
  <div class="metrics">${[
    ["首月金额", coverage.pay],
    ["领取期限", coverage.term],
@@ -767,117 +1040,10 @@ function home(code = "") {
    .map(([label, v]) => "<div><b>" + v + "</b>" + label + "</div>")
    .join("")}</div>
  <p>失业金按普通职工累计缴满 5 年统计。地方医保衔接含省级通用规则。未核实项目不计入。</p></section></div>`;
-  const field = input("place"),
-    box = get("matches");
-  function search() {
-    const term = normalize(field.value);
-    box.hidden = !term;
-    if (!term) return;
-    const regions = provinces.filter(
-      ([k, name]) =>
-        !isMetro(k) &&
-        (k === term ||
-          name.startsWith(term) ||
-          cities
-            .find((c) => c.province === name)
-            ?.search.split(" ")[2]
-            ?.startsWith(term)),
-    );
-    const rows = findCities(term);
-    const cityLinks = rows.map(
-      (c) =>
-        `<a href="${jump(c.name)}">${c.name}<small>${c.province} · ${c.id}</small></a>`,
-    );
-    const provLinks = regions.map(
-      ([k, name]) =>
-        `<a href="${provinceLink(k)}">${name}<small>选择城市</small></a>`,
-    );
-    const exact = rows.find(
-      (c) =>
-        c.id === term || c.name === term || c.search.split(" ")[0] === term,
-    );
-    box.innerHTML =
-      (exact && (!regions.length || field.value.endsWith("市"))
-        ? [...cityLinks, ...provLinks]
-        : [...provLinks, ...cityLinks]
-      ).join("") || "<p>未找到地区，请核对名称或代码。</p>";
-    box.scrollTop = 0;
-  }
-  field.oninput = search;
-  get("lookup").onsubmit = (e) => {
-    e.preventDefault();
-    search();
-    if (box.hidden) return;
-    const term = normalize(field.value);
-    const exact = findCities(term).filter((c) =>
-      [c.name, c.id, ...c.search.split(" ").slice(0, 2)].includes(term),
-    );
-    const first = box.querySelector("a");
-    if (
-      exact.length === 1 &&
-      (!first?.hash.startsWith("#province") || field.value.endsWith("市"))
-    )
-      location.hash = jump(exact[0].name);
-    else if (
-      first &&
-      (box.children.length === 1 ||
-        (first.hash.startsWith("#province") &&
-          provinceNames.get(first.hash.split("/")[1])?.replace(/省$/, "") ===
-            term))
-    )
-      first.click();
-    else first?.focus();
-  };
-  get("lookup").onkeydown = (e) => {
-    if (e.key === "Escape") {
-      field.focus();
-      box.hidden = true;
-    }
-    if (e.key === "ArrowDown" && !box.hidden) {
-      e.preventDefault();
-      (document.activeElement === field
-        ? box.querySelector("a")
-        : (document.activeElement?.nextElementSibling as HTMLElement)
-      )?.focus();
-    }
-  };
-  get("lookup").addEventListener("focusout", (e) => {
-    if (!get("lookup").contains(e.relatedTarget as Node)) box.hidden = true;
-  });
-  field.onfocus = search;
-  if (selected && matchMedia("(max-width:760px)").matches) {
-    const sheet = get("places");
-    const dialog = document.createElement("dialog");
-    dialog.setAttribute("aria-label", selected);
-    main.append(dialog);
-    dialog.append(sheet);
-    dialog.oncancel = () => {
-      location.hash = "home";
-    };
-    dialog.onclick = (e) => {
-      if (e.target === dialog) location.hash = "home";
-    };
-    dialog.showModal();
-  }
-}
-function overview(n: string) {
-  focus = n;
-  const c = byName.get(n)!,
-    r = rule(n),
-    v = benefit(r, 60);
-  const period = v.duration ? v.duration + " 个月" : "待核实";
-  main.innerHTML = `<div class="bar crumb"><div><a href="#home">全国</a> / <a href="${isMetro(c.id.slice(0, 2)) ? "#home" : provinceLink(c.id.slice(0, 2))}">${c.province}</a> / ${c.name}</div><a href="#home">切换城市</a></div>
- <div id="report"><div class="bar"><h1>${n}五险一金</h1><small>政策快照 ${snapshot}</small></div>
- <section class="summary"><div class="metrics"><div>首月失业金<b>${money(v.rate)}</b></div><div>领取期限<b>${period}</b></div><div>职工医保代缴<b>${period}</b></div></div>
- <div class="bar"><small>累计缴满 5 年、首次申领示例。医保代缴随实际领金期。</small><a class="btn" href="#job/${c.id}">按我的缴费经历计算</a></div></section>
- ${topics(n)}</div>
- <div class="buttons"><a href="#detail/${c.id}">历史标准及医保明细</a><a href="#compare" id="add">加入对比</a></div>${actions()}`;
-  get("add").onclick = () => {
-    if (!selected.includes(n)) selected = [n, ...selected].slice(0, 5);
-  };
-  bindActions();
 }
 function render() {
+  if (dialog.open) dialog.close();
+  toggleMenu(false);
   if (
     [
       "rights",
@@ -899,19 +1065,34 @@ function render() {
   get("nav").innerHTML = Object.entries(nav)
     .map(
       ([k, t]) =>
-        `<a class="${(page === "city" ? "cities" : page || "home") === k ? "active" : ""}" href="#${k}${k === "job" && item ? "/" + item.id : ""}">${t}</a>`,
+        `<a class="${(page === "city" ? "home" : page || "home") === k ? "active" : ""}" href="#${k}${k === "job" && item ? "/" + item.id : ""}">${t}</a>`,
     )
     .join("");
   if (page === "city" && item) overview(item.name);
   else if (page === "detail" && item) city(item.name);
-  else if (page === "province" && provinceNames.has(id)) home(id);
+  else if (page === "province" && provinceNames.has(id)) {
+    overview(recent[0] || "广州");
+    choose(id);
+  } else if (page === "coverage") stats();
   else if (page === "cities") directory();
   else if (page === "job") {
     job();
   } else if (page === "compare") compare();
   else if (page === "guide") guide();
   else if (page === "care") care();
-  else home();
+  else
+    overview(
+      byName.has(history.state?.home)
+        ? history.state.home
+        : recent[0] || "广州",
+    );
+  if (!get("switch")) {
+    const change = document.createElement("button");
+    change.className = "text";
+    change.textContent = "切换城市";
+    change.onclick = () => choose();
+    get("nav").prepend(change);
+  }
   window.scrollTo(0, 0);
 }
 window.onhashchange = render;

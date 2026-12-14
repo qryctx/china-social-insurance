@@ -10,6 +10,7 @@ try {
     page.on("pageerror", (e) => errors.push(e.message));
     const response = await page.goto(url);
     assert.equal(response.status(), 200);
+    if (width < 861) await page.click("#menu");
     await page.click("#nav a[href='#cities']");
     await page.waitForSelector("#query");
     const check = async () =>
@@ -56,7 +57,8 @@ try {
     await page.waitForSelector("td");
     assert.match(await page.innerText("table"), /14,472/);
     await check();
-    await page.click('[href="#job"]');
+    if (width < 861) await page.click("#menu");
+    await page.click('#nav [href="#job"]');
     await page.locator(".period input").first().fill("2021-01");
     await page.locator(".period input").last().fill("2025-12");
     await page.click("#new");
@@ -67,12 +69,14 @@ try {
     await page.click("#work button:not([type])");
     assert.match(await page.innerText("#result"), /66 个月/);
     await check();
-    await page.click('[href="#care"]');
+    if (width < 861) await page.click("#menu");
+    await page.click('#nav [href="#care"]');
     await page.selectOption("#where", { label: "广州" });
     await page.click("#medical button");
     assert.match(await page.innerText("#answer"), /640/);
     await check();
-    await page.click('[href="#guide"]');
+    if (width < 861) await page.click("#menu");
+    await page.click('#nav [href="#guide"]');
     await page.waitForSelector("summary");
     await check();
     assert.deepEqual(errors, []);
