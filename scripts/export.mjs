@@ -1,3 +1,4 @@
+import bridge from "../data/medical/bridge.json" with { type: "json" };
 import rights from "../data/rights.json" with { type: "json" };
 import { mkdirSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -26,6 +27,7 @@ for (const obj of [
   ...Object.values(unemployment),
   ...Object.values(provinces),
   ...Object.values(medical),
+  ...Object.values(bridge),
   ...common.map((c) => ({ refs: c[2] })),
 ])
   for (const id of obj.refs.split(" ")) assert(sources[id], id);
@@ -40,6 +42,7 @@ writeFileSync(
       unemployment,
       provinces,
       medical,
+      bridge,
       sources,
       common,
     },
@@ -62,6 +65,8 @@ const rows = [
     "居民医保",
     "来源",
     "核实日期",
+    "地方医保衔接",
+    "地方医保衔接依据",
   ],
 ];
 for (const r of regions) {
@@ -87,7 +92,9 @@ for (const r of regions) {
       .filter(Boolean)
       .map((k) => sources[k][1])
       .join(" "),
-    u || m ? snapshot : null,
+    u?.verified || m?.verified || null,
+    (bridge[r.name] || bridge[r.province])?.note,
+    sources[(bridge[r.name] || bridge[r.province])?.refs]?.[1],
   ]);
 }
 writeFileSync(

@@ -1,3 +1,7 @@
+import bridgeData from "../data/medical/bridge.json";
+const continuity: Record<string, { note: string; refs: string }> = bridgeData;
+const localBridge = (n: string) =>
+  continuity[n] || continuity[byName.get(n)!.province];
 import cities from "../data/regions/index.json";
 import policies from "../data/unemployment/index.json";
 import provinces from "../data/unemployment/provinces.json";
@@ -598,10 +602,16 @@ function topics(n: string, personal = false, count = 0, stop = "") {
       "领金期间参加职工医保。",
       duration
         ? "失业保险基金代缴约 " + duration + "，个人免缴基本医保费。"
-        : "实际领金期间基金代缴。未领金或停领后另办参保。",
+        : "领金期间基金代缴，个人免缴。停领后另办参保。",
       "核对单位停缴月、基金首末代缴月和待遇状态。",
-      "停领前接续单位、灵活就业或居民医保。" + extra,
-      "law publicMed nf1 zg0 " + (h?.refs || "") + (isGz ? " ry6" : ""),
+      "停领前接续单位、灵活就业或居民医保。" +
+        (localBridge(n)?.note || "当地续保及等待期待核。") +
+        extra,
+      "law jobMedical publicMed nf1 zg0 " +
+        (localBridge(n)?.refs || "") +
+        " " +
+        (h?.refs || "") +
+        (isGz ? " ry6" : ""),
       bridge(n),
     ) +
     draw(
