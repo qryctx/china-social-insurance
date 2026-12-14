@@ -1,4 +1,5 @@
 import {
+  formulaComplete,
   chooseTier,
   benefit,
   resolvePolicy,
@@ -60,11 +61,7 @@ export function conditionalSummary() {
   for (const c of regions) {
     const { rule: r } = ruleFor(c);
     if (benefit(r, 60).total != null) direct++;
-    else if (
-      r?.formula &&
-      benefit({ ...r, average: r.formula.min }, 60).total != null
-    )
-      base++;
+    else if (formulaComplete(r)) base++;
     else if (
       r?.tiers &&
       Object.keys(r.tiers).length &&
@@ -76,7 +73,7 @@ export function conditionalSummary() {
       else district++;
     }
   }
-  return `首次缴满五年，${direct} 地可直接计算合计。另有 ${district} 地需选辖区或档位、${wage} 地需确认当地最低工资、${base} 地需输入个人缴费基数。补齐这些信息后共 ${direct + district + wage + base} 地可算，不含手填核定期限。`;
+  return `首次缴满五年，${direct} 地可直接计算合计。另有 ${district} 地需选辖区或档位、${wage} 地需确认当地最低工资、${base} 地需输入个人缴费基数并按需选档。补齐这些信息后共 ${direct + district + wage + base} 地可算，不含手填核定期限。`;
 }
 export function inventory(c: (typeof regions)[number]) {
   const { n, p, u, rule } = ruleFor(c),
@@ -89,25 +86,29 @@ export function inventory(c: (typeof regions)[number]) {
     c.pool || "",
   ];
   const reasons = [
-    rule?.wageOnly
-      ? "需先核实参保地最低工资档次"
-      : rule?.tiers
-        ? "按区县分档，需选择参保辖区"
-        : rule?.formula
-          ? "需输入个人平均缴费基数"
-          : n === "苏州"
-            ? "需个人缴费基数及当期上下限"
-            : "需核参保地档位或现行标准",
+    rule?.formula?.caps
+      ? rule.note
+      : rule?.wageOnly
+        ? "需先核实参保地最低工资档次"
+        : rule?.tiers
+          ? "按区县分档，需选择参保辖区"
+          : rule?.formula
+            ? "需输入个人平均缴费基数"
+            : n === "苏州"
+              ? "需个人缴费基数及当期上下限"
+              : "需核参保地档位或现行标准",
     rule?.excludeTerm
       ? "兵团期限须单独核对"
       : n === "天津"
         ? "已收录最长月数，实际期限需核定"
         : "需核实际计发月数，不能套用上限",
-    rule?.formula
-      ? "需输入个人平均缴费基数"
-      : rule?.tiers
-        ? "需先确认参保辖区及期限"
-        : "缺少金额或期限",
+    rule?.formula?.caps
+      ? rule.note
+      : rule?.formula
+        ? "需输入个人平均缴费基数"
+        : rule?.tiers
+          ? "需先确认参保辖区及期限"
+          : "缺少金额或期限",
     "需核当地代缴或续保规则",
     "缺少统筹区对应文件",
   ];

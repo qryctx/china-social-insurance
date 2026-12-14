@@ -51,10 +51,18 @@ const zones = new Map<string, string>();
 // 与缴费月数绑定，个人核定结果只供本页测算，不能作为城市标准。
 const approvals = new Map<string, number>();
 const approvalKey = (name: string, m: number) => name + "/" + m;
+const cityMinimums = new Map<string, number>();
 const bases = new Map<string, number>();
 function rule(name: string) {
   const r = chooseTier(rawRule(name), zones.get(name) || "");
-  return r?.formula ? { ...r, average: bases.get(name) } : r;
+  return r?.formula
+    ? {
+        ...r,
+        average: bases.get(name),
+        wageZone: zones.get(name),
+        cityMinimum: cityMinimums.get(name),
+      }
+    : r;
 }
 function zonePicker(name: string, m: number, personal = false) {
   const r = rawRule(name);
@@ -64,7 +72,22 @@ function zonePicker(name: string, m: number, personal = false) {
     return `<label>首次申领核定月数（选填）<select class="approved" data-key="${key}"><option value="">按经办核定结果选择</option>${Array.from({ length: limit }, (_, i) => `<option value="${i + 1}" ${approvals.get(key) === i + 1 ? "selected" : ""}>${i + 1} 个月</option>`).join("")}</select></label><small>缴费年限只确定上限（${limit} 个月）。请按待遇核定单填写，未核定请留空。</small>`;
   }
   if (r?.formula)
-    return `<label>${name} · 失业前12个月平均缴费基数（元）<input class="avg" type="number" inputmode="decimal" min="0.01" step="0.01" data-city="${name}" value="${bases.get(name) ?? ""}" placeholder="填写后计算" /></label>`;
+    return (
+      (r.formula.caps
+        ? `<label>${name} · 参保地最低工资<select class="tier" data-city="${name}"><option value="">请确认参保地档位</option>${Object.entries(
+            r.formula.caps,
+          )
+            .map(
+              ([k, v]) =>
+                `<option value="${k}" ${zones.get(name) === k ? "selected" : ""}>${k} · ${v} 元</option>`,
+            )
+            .join("")}</select></label>`
+        : "") +
+      (r.formula.min === null
+        ? `<label>当地城市月低保标准（元）<input class="avg minimum" type="number" min="0.01" step="0.01" data-city="${name}" value="${cityMinimums.get(name) ?? ""}" placeholder="按当地民政部门核定值填写"/></label><small>低保标准待核实，仅按自填参数试算。</small>`
+        : "") +
+      `<label>${name} · 失业前12个月平均缴费基数（元）<input class="avg" type="number" inputmode="decimal" min="0.01" step="0.01" data-city="${name}" value="${bases.get(name) ?? ""}" placeholder="填写后计算" /></label>`
+    );
   if (!r?.tiers) return "";
   const values = Object.keys(r.tiers)
     .map((k) => benefit(chooseTier(r, k), m).rate)
@@ -85,11 +108,12 @@ function bindZones(fn: () => void) {
   for (const el of main.querySelectorAll<HTMLInputElement>(".avg")) {
     el.onchange = () => {
       const name = el.dataset.city!;
+      const target = el.classList.contains("minimum") ? cityMinimums : bases;
       if (el.value && !el.validity.valid) {
-        bases.delete(name);
+        target.delete(name);
         el.reportValidity();
-      } else if (!el.value) bases.delete(name);
-      else bases.set(name, el.valueAsNumber);
+      } else if (!el.value) target.delete(name);
+      else target.set(name, el.valueAsNumber);
       fn();
     };
   }
@@ -272,7 +296,9 @@ function city(n: string) {
       月标准核实状态: v.rate
         ? (d < snapshot && r?.history?.some(([a, b]) => a <= d && b >= d)
             ? "历史政策"
-            : "已核实") +
+            : r?.formula?.min === null
+              ? "自填低保试算"
+              : "已核实") +
           " · " +
           (r?.verified || snapshot)
         : "待核实",
@@ -611,7 +637,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
       : stop
         ? "未计算"
         : b.rate
-          ? "首月 " +
+          ? (r?.formula?.min === null ? "自填低保试算 · 首月 " : "首月 ") +
             money(b.rate) +
             (b.duration
               ? (r?.termCaps ? "，按所填核定期 " : "，可领 ") +
@@ -1079,6 +1105,7 @@ function overview(n: string) {
       `<div>${label}<b class="${v === "待核实" ? "pending" : ""}">${v}</b></div>`;
     get("context").textContent =
       n +
+      (r?.formula?.min === null ? " · 自填低保试算" : "") +
       (zones.get(n) ? " · " + zones.get(n) : "") +
       " · 累计缴费 " +
       time +

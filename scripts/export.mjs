@@ -168,13 +168,23 @@ for (const [n, p] of Object.entries({ ...provinces, ...unemployment })) {
   if (p.formula) {
     const f = p.formula;
     assert(
-      p.start &&
-        f.min > 0 &&
-        f.min <= f.max &&
+      (f.min === null
+        ? p.currentOnly && f.minSource === null && f.caps
+        : p.start && f.min > 0 && f.min <= f.max) &&
         f.percent.length === 3 &&
         f.percent.every((n) => n > 0 && n <= 100),
     );
-    for (const ref of [f.minSource, f.maxSource, f.percentSource])
+    if (f.caps)
+      assert(
+        Object.keys(f.caps).length &&
+          Math.max(...Object.values(f.caps)) === f.max &&
+          Object.values(f.caps).every((cap) => cap > 0 && cap >= f.min),
+      );
+    for (const ref of [
+      ...(f.min === null ? [] : [f.minSource]),
+      f.maxSource,
+      f.percentSource,
+    ])
       assert(sources[ref] && p.refs.split(" ").includes(ref));
   }
   if (p.currentOnly) assert(p.start == null && p.verified, n);

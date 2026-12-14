@@ -42,6 +42,33 @@ try {
     dataGaps.trim().split("\n").length - 1,
     regions.length * totals.length - totals.reduce((a, b) => a + b),
   );
+  for (const c of regions) {
+    const f = unemployment[c.name]?.formula;
+    if (!f?.caps) continue;
+    await page.evaluate((id) => (location.hash = "city/" + id), c.id);
+    await page.waitForFunction(
+      (n) => document.querySelector("#zone .tier")?.dataset.city === n,
+      c.name,
+    );
+    await page.fill("#zone input.avg:not(.minimum)", "9000");
+    await page.locator("#zone input.avg:not(.minimum)").blur();
+    assert.match(await page.innerText("#numbers"), /待核实/);
+    for (const [k, cap] of Object.entries(f.caps)) {
+      await page.selectOption("#zone .tier", k);
+      if (f.min === null && !(await page.inputValue("#zone .minimum"))) {
+        assert.match(await page.innerText("#numbers"), /待核实/);
+        await page.fill("#zone .minimum", "800");
+        await page.locator("#zone .minimum").blur();
+      }
+      assert.equal(
+        await page.locator("#numbers b").first().textContent(),
+        "¥" + cap.toLocaleString("zh-CN"),
+      );
+      assert(
+        await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+      );
+    }
+  }
   let checked = 0;
   for (const c of regions) {
     const r = resolvePolicy(unemployment[c.name], provinces[c.province]);

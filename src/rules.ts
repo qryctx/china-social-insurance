@@ -1,14 +1,17 @@
 export const snapshot = "2026-12-14";
 export type Rule = {
   formula?: {
-    min: number;
+    min: number | null;
+    caps?: Record<string, number>;
     max: number;
     percent: number[];
-    minSource: string;
+    minSource: string | null;
     maxSource: string;
     percentSource: string;
   };
   average?: number;
+  cityMinimum?: number;
+  wageZone?: string;
   tiers?: Record<string, number[]>;
   excludeTerm?: boolean;
   rateEnd?: string;
@@ -101,6 +104,14 @@ export function chooseTier(rule: Rule | undefined, zone: string) {
     rates: Object.hasOwn(rule.tiers, zone) ? rule.tiers[zone] : undefined,
   };
 }
+export function formulaComplete(r?: Rule) {
+  const f = r?.formula;
+  if (!f?.min) return false;
+  return Object.keys(f.caps ?? { "": f.max }).every(
+    (wageZone) =>
+      benefit({ ...r, average: f.min!, wageZone }, 60).total != null,
+  );
+}
 export function benefit(
   rule: Rule | undefined,
   m: number,
@@ -125,14 +136,24 @@ export function benefit(
   const spec = rule?.formula,
     avg = rule?.average;
   const percent = spec?.percent[Math.min(2, Math.floor(m / 120))];
+  const cap = spec?.caps
+    ? rule?.wageZone && Object.hasOwn(spec.caps, rule.wageZone)
+      ? spec.caps[rule.wageZone]
+      : null
+    : spec?.max;
+  const floor =
+    spec?.min ?? (rule?.cityMinimum ? rule.cityMinimum * 1.5 : null);
   const formulaRate =
     spec &&
     percent &&
     avg &&
     Number.isFinite(avg) &&
     avg > 0 &&
-    spec.min <= spec.max
-      ? Math.min(spec.max, Math.max(spec.min, Math.round(avg * percent) / 100))
+    cap &&
+    floor &&
+    floor > 0 &&
+    floor <= cap
+      ? Math.min(cap, Math.max(floor, Math.round(avg * percent) / 100))
       : null;
   const rates = rule?.rates;
   const active =

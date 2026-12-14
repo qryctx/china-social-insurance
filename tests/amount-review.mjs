@@ -47,3 +47,39 @@ test("江苏缴费基数下限、上限与费率切换", () => {
   );
   assert.equal(benefit({ ...r, average: 5000 }, 120).rate, 2500);
 });
+
+test("黄山当前快照与江苏分区上限、城市低保下限", () => {
+  const hs = resolvePolicy(local.黄山, provinces.安徽省);
+  assert.deepEqual(benefit(hs, 60), { rate: 1890, duration: 14, total: 26460 });
+  assert.equal(benefit(hs, 60, "2025-06-01").rate, null);
+  for (const [n, expected] of Object.entries({
+    徐州: 1278,
+    连云港: 1134,
+    淮安: 1182,
+    盐城: 1305,
+    泰州: 1368,
+    南通: null,
+    扬州: null,
+    镇江: null,
+    宿迁: null,
+  })) {
+    const r = resolvePolicy(local[n], provinces.江苏省);
+    assert.equal(benefit({ ...r, average: 5000 }, 60).rate, null);
+    for (const [wageZone, cap] of Object.entries(r.formula.caps)) {
+      const selected = { ...r, wageZone, average: 1000 };
+      assert.equal(benefit(selected, 60).rate, expected);
+      assert.equal(
+        benefit({ ...selected, cityMinimum: 800 }, 60).rate,
+        expected ?? 1200,
+      );
+      assert.equal(
+        benefit({ ...selected, cityMinimum: 800, average: 9000 }, 60).total,
+        cap * 10,
+      );
+      assert.equal(
+        benefit({ ...selected, average: 9000 }, 60, "2026-06-30").total,
+        null,
+      );
+    }
+  }
+});

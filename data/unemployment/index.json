@@ -3766,5 +3766,222 @@
       ]
     },
     "note": "按自治区失业保险金标准附表列出的县市选择。"
+  },
+  "黄山": {
+    "verified": "2026-12-14",
+    "start": null,
+    "currentOnly": true,
+    "rates": [
+      1890
+    ],
+    "refs": "ahTerm ahBase hs6",
+    "note": "按市本级屯溪区2100元 × 90%估算。休宁县公布的上调后月最高额也是1890元。仅收录当前标准。"
+  },
+  "徐州": {
+    "start": "2026-07-01",
+    "verified": "2026-12-14",
+    "refs": "jsPay js6 xz6",
+    "note": "月低保852元，下限1278元。请向参保地人社部门确认最低工资档次，省级选项不代表本市全部适用。",
+    "formula": {
+      "min": 1278,
+      "max": 2660,
+      "caps": {
+        "一类": 2660,
+        "二类": 2430,
+        "三类": 2180
+      },
+      "percent": [
+        45,
+        50,
+        55
+      ],
+      "minSource": "xz6",
+      "maxSource": "js6",
+      "percentSource": "jsPay"
+    }
+  },
+  "连云港": {
+    "start": "2026-07-01",
+    "verified": "2026-12-14",
+    "refs": "jsPay js6 lyg6 lygW6",
+    "note": "月低保756元，下限1134元。按参保辖区确定月上限。",
+    "formula": {
+      "min": 1134,
+      "max": 2430,
+      "caps": {
+        "市区（不含赣榆区）": 2430,
+        "各县及赣榆区": 2180
+      },
+      "percent": [
+        45,
+        50,
+        55
+      ],
+      "minSource": "lyg6",
+      "maxSource": "lygW6",
+      "percentSource": "jsPay"
+    }
+  },
+  "淮安": {
+    "start": "2026-07-01",
+    "verified": "2026-12-14",
+    "refs": "jsPay js6 ha6 haW6",
+    "note": "月低保788元，下限1182元。按参保辖区确定月上限。",
+    "formula": {
+      "min": 1182,
+      "max": 2430,
+      "caps": {
+        "市直、工业园区、生态文旅区、市经济技术开发区、清江浦区": 2430,
+        "淮安区、淮阴区、洪泽区、涟水、盱眙、金湖": 2180
+      },
+      "percent": [
+        45,
+        50,
+        55
+      ],
+      "minSource": "ha6",
+      "maxSource": "haW6",
+      "percentSource": "jsPay"
+    }
+  },
+  "盐城": {
+    "start": "2026-07-01",
+    "verified": "2026-12-14",
+    "refs": "jsPay js6 yc6 ycW6",
+    "note": "月低保870元，下限1305元。按参保辖区确定月上限。",
+    "formula": {
+      "min": 1305,
+      "max": 2430,
+      "caps": {
+        "市区、东台": 2430,
+        "建湖、射阳、阜宁、滨海、响水": 2180
+      },
+      "percent": [
+        45,
+        50,
+        55
+      ],
+      "minSource": "yc6",
+      "maxSource": "ycW6",
+      "percentSource": "jsPay"
+    }
+  },
+  "泰州": {
+    "start": "2026-07-01",
+    "verified": "2026-12-14",
+    "refs": "jsPay js6 tz6 tzW6",
+    "note": "月低保912元，下限1368元。按参保辖区确定月上限。",
+    "formula": {
+      "min": 1368,
+      "max": 2660,
+      "caps": {
+        "海陵、姜堰、医药高新区（高港）": 2660,
+        "靖江、泰兴、兴化": 2430
+      },
+      "percent": [
+        45,
+        50,
+        55
+      ],
+      "minSource": "tz6",
+      "maxSource": "tzW6",
+      "percentSource": "jsPay"
+    }
+  },
+  "南通": {
+    "start": null,
+    "verified": "2026-12-14",
+    "refs": "jsPay js6",
+    "note": "当地当期低保标准待核。仅可按民政部门确认的城市月低保标准试算，未计入覆盖。请向参保地人社部门确认最低工资档次，省级选项不代表本市全部适用。",
+    "formula": {
+      "min": null,
+      "max": 2660,
+      "caps": {
+        "一类": 2660,
+        "二类": 2430,
+        "三类": 2180
+      },
+      "percent": [
+        45,
+        50,
+        55
+      ],
+      "minSource": null,
+      "maxSource": "js6",
+      "percentSource": "jsPay"
+    },
+    "currentOnly": true
+  },
+  "扬州": {
+    "start": null,
+    "verified": "2026-12-14",
+    "refs": "jsPay js6",
+    "note": "当地当期低保标准待核。仅可按民政部门确认的城市月低保标准试算，未计入覆盖。请向参保地人社部门确认最低工资档次，省级选项不代表本市全部适用。",
+    "formula": {
+      "min": null,
+      "max": 2660,
+      "caps": {
+        "一类": 2660,
+        "二类": 2430,
+        "三类": 2180
+      },
+      "percent": [
+        45,
+        50,
+        55
+      ],
+      "minSource": null,
+      "maxSource": "js6",
+      "percentSource": "jsPay"
+    },
+    "currentOnly": true
+  },
+  "镇江": {
+    "start": null,
+    "verified": "2026-12-14",
+    "refs": "jsPay js6",
+    "note": "当地当期低保标准待核。仅可按民政部门确认的城市月低保标准试算，未计入覆盖。请向参保地人社部门确认最低工资档次，省级选项不代表本市全部适用。",
+    "formula": {
+      "min": null,
+      "max": 2660,
+      "caps": {
+        "一类": 2660,
+        "二类": 2430,
+        "三类": 2180
+      },
+      "percent": [
+        45,
+        50,
+        55
+      ],
+      "minSource": null,
+      "maxSource": "js6",
+      "percentSource": "jsPay"
+    },
+    "currentOnly": true
+  },
+  "宿迁": {
+    "start": null,
+    "verified": "2026-12-14",
+    "refs": "jsPay js6",
+    "note": "当地当期低保标准待核。仅可按民政部门确认的城市月低保标准试算，未计入覆盖。请向参保地人社部门确认最低工资档次，省级选项不代表本市全部适用。",
+    "formula": {
+      "min": null,
+      "max": 2660,
+      "caps": {
+        "一类": 2660,
+        "二类": 2430,
+        "三类": 2180
+      },
+      "percent": [
+        45,
+        50,
+        55
+      ],
+      "minSource": null,
+      "maxSource": "js6",
+      "percentSource": "jsPay"
+    },
+    "currentOnly": true
   }
 }

@@ -516,5 +516,82 @@
     "agency": null,
     "start": null,
     "verified": "2026-12-14"
+  },
+  "hs6": {
+    "area": "黄山",
+    "article": "休宁县上调后月最高1890元，与市本级最低工资的90%交叉核对",
+    "agency": null,
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "js6": {
+    "area": "江苏省",
+    "article": "第一项，月最低工资三档",
+    "agency": null,
+    "start": "2026-01-01",
+    "verified": "2026-12-14"
+  },
+  "xz6": {
+    "area": "徐州",
+    "article": "全市月低保标准852元",
+    "agency": null,
+    "start": "2026-07-01",
+    "verified": "2026-12-14"
+  },
+  "lyg6": {
+    "area": "连云港",
+    "article": "全市月低保标准756元",
+    "agency": null,
+    "start": "2026-07-01",
+    "verified": "2026-12-14"
+  },
+  "lygW6": {
+    "area": "连云港",
+    "article": "月最低工资分档，市区（不含赣榆区）2430元，各县及赣榆区2180元",
+    "agency": null,
+    "start": "2026-01-01",
+    "verified": "2026-12-14"
+  },
+  "ha6": {
+    "area": "淮安",
+    "article": "全市月低保标准788元",
+    "agency": null,
+    "start": "2026-07-01",
+    "verified": "2026-12-14"
+  },
+  "haW6": {
+    "area": "淮安",
+    "article": "月最低工资分档，市直、工业园区、生态文旅区、市经济技术开发区、清江浦区2430元，淮安区、淮阴区、洪泽区、涟水、盱眙、金湖2180元",
+    "agency": null,
+    "start": "2026-01-01",
+    "verified": "2026-12-14"
+  },
+  "yc6": {
+    "area": "盐城",
+    "article": "全市月低保标准870元",
+    "agency": null,
+    "start": "2026-07-01",
+    "verified": "2026-12-14"
+  },
+  "ycW6": {
+    "area": "盐城",
+    "article": "月最低工资分档，市区、东台2430元，建湖、射阳、阜宁、滨海、响水2180元",
+    "agency": null,
+    "start": "2026-01-01",
+    "verified": "2026-12-14"
+  },
+  "tz6": {
+    "area": "泰州",
+    "article": "全市月低保标准912元",
+    "agency": null,
+    "start": "2026-07-01",
+    "verified": "2026-12-14"
+  },
+  "tzW6": {
+    "area": "泰州",
+    "article": "月最低工资分档，海陵、姜堰、医药高新区（高港）2660元，靖江、泰兴、兴化2430元",
+    "agency": null,
+    "start": "2026-01-01",
+    "verified": "2026-12-14"
   }
 }

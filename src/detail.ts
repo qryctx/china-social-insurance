@@ -2,6 +2,7 @@ import { applies, policyArea } from "./coverage.ts";
 import { current } from "./exit.ts";
 import {
   benefit,
+  formulaComplete,
   chooseTier,
   resolvePolicy,
   snapshot,
@@ -66,9 +67,7 @@ export function detail(c: (typeof regions)[number]) {
         Object.keys(r.tiers).length &&
         Object.keys(r.tiers).every((k) => benefit(chooseTier(r, k), 60).rate),
     ),
-    失业金基数公式: amount(
-      r?.formula && benefit({ ...r, average: r.formula.min }, 60).rate,
-    ),
+    失业金基数公式: amount(formulaComplete(r)),
     领取期限: status(u.duration),
     五年直接合计: amount(u.total),
     医保统筹区参考: status(false, c.pool),
