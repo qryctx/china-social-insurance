@@ -1,3 +1,5 @@
+import evidence from "../data/sources/evidence.json" with { type: "json" };
+import audit from "../data/sources/audit.json" with { type: "json" };
 import bridge from "../data/medical/bridge.json" with { type: "json" };
 import rights from "../data/rights.json" with { type: "json" };
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
@@ -44,6 +46,8 @@ writeFileSync(
       medical,
       bridge,
       sources,
+      audit,
+      evidence,
       common,
     },
     null,
@@ -261,3 +265,83 @@ const updated = doc.replace(
   summary,
 );
 if (doc !== updated) writeFileSync("README.md", updated);
+
+import { usage } from "./usage.mjs";
+import { detail } from "../src/detail.ts";
+function download(name, records) {
+  const encode = (v) => '"' + String(v ?? "").replaceAll('"', '""') + '"';
+  writeFileSync(
+    "public/" + name + ".csv",
+    "\ufeff" + records.map((row) => row.map(encode).join(",")).join("\r\n"),
+  );
+}
+for (const id of usage.keys()) assert(sources[id], id);
+download("sources", [
+  [
+    "标识",
+    "文件或说明",
+    "官方链接",
+    "发文机关",
+    "文件条款",
+    "条款生效日",
+    "本轮条款核实日",
+    "适用范围",
+    "关联字段",
+    "条款",
+    "关联政策起点",
+    "关联政策终点",
+    "关联记录核实日",
+    "链接检查日",
+    "HTTP",
+    "响应检查（不代表政策有效）",
+  ],
+  ...Object.entries(sources).map(([id, [title, url]]) => {
+    const col = (k) =>
+      [...new Set((usage.get(id) || []).map((x) => x[k]).filter(Boolean))].join(
+        "、",
+      );
+    const check = audit[id];
+    return [
+      id,
+      title,
+      url,
+      evidence[id]?.agency,
+      evidence[id]?.article,
+      evidence[id]?.start,
+      evidence[id]?.verified,
+      ...["area", "topic", "article", "start", "end", "verified"].map(col),
+      check?.date,
+      check?.http,
+      check?.result || "未批检",
+    ];
+  }),
+]);
+download("history", [
+  ["范围", "政策", "起点", "终点", "历史待遇", "来源标识"],
+  ...[unemployment, provinces].flatMap((data) =>
+    Object.entries(data).flatMap(([n, r]) =>
+      (r.history || []).map(([from, to, v, id]) => [
+        n,
+        "失业金月标准",
+        from,
+        to,
+        v,
+        id,
+      ]),
+    ),
+  ),
+  ...rights
+    .filter((r) => r.status === "已失效" || (r.end && r.end < snapshot))
+    .map((r) => [r.area, r.title, r.start, r.end, r.amount, r.refs]),
+]);
+const details = regions.map(detail);
+download("coverage", [
+  ["代码", "省份", "地区", ...labels, ...Object.keys(details[0])],
+  ...regions.map((c, i) => [
+    c.id,
+    c.province,
+    c.name,
+    ...matrix[i].map((x) => x.area || x.reason),
+    ...Object.values(details[i]),
+  ]),
+]);

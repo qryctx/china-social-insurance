@@ -38,6 +38,8 @@
 
 [完整 JSON](https://qryctx.github.io/china-social-insurance/policies.json) · [城市政策 CSV](https://qryctx.github.io/china-social-insurance/cities.csv) · [权益清单 CSV](https://qryctx.github.io/china-social-insurance/rights.csv)
 
+[出处 CSV](https://qryctx.github.io/china-social-insurance/sources.csv) · [历史 CSV](https://qryctx.github.io/china-social-insurance/history.csv) · [明细 CSV](https://qryctx.github.io/china-social-insurance/coverage.csv)
+
 政策来自政府公开文件，未核实金额不参与计算。结果仅供参考，以当地经办机构核定为准。个人输入仅在浏览器本地处理。
 
 [开发文档](docs/development.md) · [数据维护](docs/data.md) · [来源管理](docs/sources.md) · [反馈问题](https://github.com/qryctx/china-social-insurance/issues)

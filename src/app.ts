@@ -1,3 +1,5 @@
+import evidence from "../data/sources/evidence.json" with { type: "json" };
+import { detail, statuses } from "./detail.ts";
 import bridgeData from "../data/medical/bridge.json";
 const continuity: Record<string, { note: string; refs: string }> = bridgeData;
 const localBridge = (n: string) =>
@@ -98,6 +100,17 @@ function links(ids: string) {
       return `<a class="source" target="_blank" rel="noopener noreferrer" href="${url}">${title} ↗</a>`;
     })
     .join(" ");
+}
+function citations(ids: string) {
+  return [...new Set(ids.split(" "))]
+    .flatMap((id) => {
+      const v = evidence[id as keyof typeof evidence];
+      if (!v) return [];
+      return [
+        `<details><summary>${v.area} · ${v.article}</summary>${rows({ 文件: (sources as Record<string, string[]>)[id][0], 发文机关: v.agency || "待核实", 适用地区: v.area, 条款: v.article, 生效日期: v.start || "待核实", 核实日期: v.verified })} ${links(id)}</details>`,
+      ];
+    })
+    .join("");
 }
 function rows(obj: Record<string, string | undefined>) {
   return Object.entries(obj)
@@ -555,7 +568,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
   const rate = p && (origin === n ? p.localRate : p.rate);
   const monthly =
     p && rate && p.min && p.max
-      ? monthlyPension(base, rate, p.min, p.max)
+      ? monthlyPension(base, rate, p.min, p.max, p.confirmedBases)
       : null;
   const pension = !p
     ? "个人缴费标准待核实。"
@@ -563,7 +576,9 @@ function topics(n: string, personal = false, count = 0, stop = "") {
       ? "按所填基数 × " + rate + "%，个人约 " + money(monthly) + "/月。"
       : (base > 0
           ? p.min && p.max
-            ? "基数超出范围，未计算。"
+            ? p.confirmedBases
+              ? "该基数不在已核实档位中，未计算。"
+              : "基数超出范围，未计算。"
             : "请按当地缴费档次核定，暂不估算个人金额。"
           : "") + p.amount;
   const b = benefit(r, count);
@@ -635,7 +650,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
       refs,
       ...details.filter((c) => active(c)).map((c) => c.refs),
     ].join(" ");
-    return `<details class="benefit" ${personal ? "open" : ""}><summary><strong>${title}</strong><span>${what}</span></summary>${rows({ 金额及期限: amount, 申请条件: criteria, 办理方式: apply })}<details><summary>官方依据与细则</summary>${links(proof)}${more}${details.map((c) => `<details><summary>${c.title} · ${c.status === "已失效" || (c.end && c.end < snapshot) ? "历史政策" : c.status}</summary><p>${c.who}。${c.amount}</p><p>${c.duration} · ${c.deadline}。${c.apply} ${c.processing || ""}</p><small>${c.area} · ${c.article} ${c.start || ""} ${c.end ? "至 " + c.end : ""} · 核实 ${c.verified || "待核实"}</small><div>${links(c.refs)}</div></details>`).join("")}</details></details>`;
+    return `<details class="benefit" ${personal ? "open" : ""}><summary><strong>${title}</strong><span>${what}</span></summary>${rows({ 金额及期限: amount, 申请条件: criteria, 办理方式: apply })}<details><summary>官方依据与细则</summary>${links(proof)}${citations(proof)}${more}${details.map((c) => `<details><summary>${c.title} · ${c.status === "已失效" || (c.end && c.end < snapshot) ? "历史政策" : c.status}</summary><p>${c.who}。${c.amount}</p><p>${c.duration} · ${c.deadline}。${c.apply} ${c.processing || ""}</p><small>${c.area} · ${c.article} ${c.start || ""} ${c.end ? "至 " + c.end : ""} · 核实 ${c.verified || "待核实"}</small><div>${links(c.refs)}</div></details>`).join("")}</details></details>`;
   };
   return (
     '<div class="six">' +
@@ -1126,7 +1141,7 @@ function stats() {
   main.innerHTML = `<h1>政策覆盖</h1><p>内地 31 个省级地区 · ${snapshot} 数据快照</p>
 <div class="fields"><label>省份<select id="area">${options(["全国", ...provinceNames.values()])}</select></label><label>地区<select id="district"></select></label></div>
 <div id="totals"></div><p class="hint">失业金按首次缴满五年统计。医保衔接及其余四项按当地至少一条对应规则计数，部分核实、全国通用说明不计。各字段独立统计。另有 ${Object.values(local).filter((c) => c.tiers).length} 个地区须先选择参保辖区或档位，未纳入全国首月金额统计。</p>
-<div class="buttons"><a href="./gaps.csv" download>下载全国缺口 CSV</a><a href="#guide">全国通用规则</a><a href="https://github.com/qryctx/china-social-insurance/commits/main/data/">政策变更记录 ↗</a></div>`;
+<div class="buttons"><a href="./sources.csv" download>出处 CSV</a><a href="./history.csv" download>历史 CSV</a><a href="./coverage.csv" download>明细 CSV</a><a href="./gaps.csv" download>下载全国缺口 CSV</a><a href="#guide">全国通用规则</a><a href="https://github.com/qryctx/china-social-insurance/commits/main/data/">政策变更记录 ↗</a></div>`;
   function group() {
     const citiesHere = cities.filter(
       (c) => value("area") === "全国" || c.province === value("area"),
@@ -1156,6 +1171,16 @@ function stats() {
             ]),
           ),
         );
+      const records = selected.map(detail);
+      get("totals").innerHTML +=
+        `<details><summary>地方政策明细</summary><p>按地区计。部分核实包括参考映射和条文关键词线索，不能据此计算。待核实也包含未采用该计发方式的地区。历史版本单列。</p><div style="overflow:auto"><table><thead><tr><th>项目</th>${statuses.map((s) => `<th>${s}</th>`).join("")}</tr></thead><tbody>${Object.keys(
+          records[0],
+        )
+          .map(
+            (k) =>
+              `<tr><th>${k}</th>${statuses.map((s) => `<td>${records.filter((x) => x[k as keyof typeof x] === s).length}</td>`).join("")}</tr>`,
+          )
+          .join("")}</tbody></table></div></details>`;
     }
     input("district").onchange = draw;
     draw();

@@ -67,6 +67,8 @@ export function monthlyPension(
   rate: number,
   min: number,
   max: number,
+  confirmedBases?: number[],
 ) {
+  if (confirmedBases && !confirmedBases.includes(base)) return null;
   return base >= min && base <= max ? Math.round(base * rate) / 100 : null;
 }

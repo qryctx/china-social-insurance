@@ -1,3 +1,4 @@
+import { usage } from "./usage.mjs";
 import provinces from "../data/unemployment/provinces.json" with { type: "json" };
 import bridge from "../data/medical/bridge.json" with { type: "json" };
 import rights from "../data/rights.json" with { type: "json" };
@@ -29,6 +30,21 @@ for (const c of [
       status: "有效期不足60天或已过期，请查续期文件",
     });
 }
+const impact = new Map();
+const year = new Date(Date.now() + 8 * 3600000).getUTCFullYear();
+for (const [id, [title, url]] of Object.entries(sources)) {
+  const affected = (usage.get(id) || []).map((x) => x.area + " · " + x.topic);
+  impact.set(url, [...new Set([...(impact.get(url) || []), ...affected])]);
+  if (
+    /缴费基数|最低工资|缴费标准|缴费档次/.test(title) &&
+    new Date(Date.now() + 60 * 86400000).getUTCFullYear() > year
+  )
+    report.push({
+      url,
+      title,
+      status: year + 1 + " 年标准待复核，核对新文件及执行起点",
+    });
+}
 const urls = [
   ...new Set([
     ...Object.values(feeds),
@@ -36,7 +52,7 @@ const urls = [
   ]),
 ];
 const seen = new Set(urls);
-const documents = /\.(?:pdf|docx?|xlsx?|zip|ofd)(?:[?#]|$)/i;
+const documents = /\.(?:png|jpe?g|pdf|docx?|xlsx?|zip|ofd)(?:[?#]|$)/i;
 const titles =
   /补贴|失业保险|医疗保险|住房公积金|医保|生育保险|工伤|养老保险|缴费基数|最低工资|灵活就业|参保缴费|社保缴费|缴费标准|缴存基数/;
 
@@ -48,6 +64,14 @@ for (let i = 0; i < urls.length; i += 5)
           signal: AbortSignal.timeout(16000),
         });
         if (!response.ok) throw Error("HTTP " + response.status);
+        if (response.redirected && response.url !== old["redirect:" + url]) {
+          report.push({
+            url,
+            target: response.url,
+            status: "跳转地址变化，核实是否替代文件",
+          });
+          next["redirect:" + url] = response.url;
+        }
         const body = new Uint8Array(await response.arrayBuffer());
         if (response.headers.get("content-type")?.includes("html")) {
           if (documents.test(url)) throw Error("附件返回网页，请复核");
@@ -93,6 +117,7 @@ for (let i = 0; i < urls.length; i += 5)
             ) {
               seen.add(dest.href);
               urls.push(dest.href);
+              impact.set(dest.href, impact.get(url) || [url]);
             }
             if (file || titles.test(label))
               links.set((label || "附件") + " · " + dest.href, dest.href);
@@ -124,7 +149,14 @@ writeFileSync("previous.json", JSON.stringify(next));
 writeFileSync(
   "review.json",
   JSON.stringify(
-    { checked: new Date(), count: urls.length, review: report },
+    {
+      checked: new Date(),
+      count: urls.length,
+      review: report.map((x) => ({
+        ...x,
+        affected: impact.get(x.url) ?? [x.title || x.url],
+      })),
+    },
     null,
     2,
   ),

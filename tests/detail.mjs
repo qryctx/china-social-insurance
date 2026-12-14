@@ -1,0 +1,29 @@
+import { detail } from "../src/detail.ts";
+import { monthlyPension, current } from "../src/exit.ts";
+import regions from "../data/regions/index.json" with { type: "json" };
+import rights from "../data/rights.json" with { type: "json" };
+import sources from "../data/sources/index.json" with { type: "json" };
+import evidence from "../data/sources/evidence.json" with { type: "json" };
+import { usage } from "../scripts/usage.mjs";
+import test from "node:test";
+import assert from "node:assert/strict";
+test("地方明细区分按档查询、基数公式和直接计算", () => {
+  const all = Object.fromEntries(regions.map((c) => [c.name, detail(c)]));
+  assert.equal(all.南京.失业金基数公式, "已核实");
+  assert.equal(all.南京.五年直接合计, "待核实");
+  assert.equal(all.襄阳.失业金区县分档, "已核实");
+  assert.equal(all.南宁.公积金贷款, "已核实");
+  assert.equal(all.济南.医保代缴, "已核实");
+  for (const k in evidence) assert(sources[k] && usage.has(k), k);
+});
+test("年度缴费标准只计算已确认档位", () => {
+  for (const r of rights.filter((x) => x.confirmedBases)) {
+    assert(current(r, "2026-12-14"));
+    assert(!current(r, "2027-01-01"));
+    const pay = (x) =>
+      monthlyPension(x, r.rate, r.min, r.max, r.confirmedBases);
+    assert.equal(pay(r.min + 1), null);
+    assert.equal(pay(r.min), r.min / 5);
+    if (r.area === "内蒙古自治区") assert.equal(pay(5479.5), 1095.9);
+  }
+});

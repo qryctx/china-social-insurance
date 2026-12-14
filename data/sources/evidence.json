@@ -1,0 +1,156 @@
+{
+  "care山东省": {
+    "agency": "山东省人力资源和社会保障厅",
+    "area": "山东省",
+    "article": "鲁人社字〔2022〕170号第53—57、103条",
+    "start": "2023-01-01",
+    "verified": "2026-12-14"
+  },
+  "care陕西省": {
+    "agency": "陕西省人力资源和社会保障厅",
+    "area": "陕西省",
+    "article": "陕人社发〔2024〕14号第53条（PDF 第15页）",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "care三亚": {
+    "agency": "三亚市人力资源和社会保障局",
+    "area": "三亚市",
+    "article": "问答5、6",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "care云南省": {
+    "agency": null,
+    "area": "云南省",
+    "article": "第40—44条",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "care广西壮族自治区": {
+    "agency": null,
+    "area": "广西壮族自治区",
+    "article": "全区领金人员参保",
+    "start": "2025-07-01",
+    "verified": "2026-12-14"
+  },
+  "care银川": {
+    "agency": null,
+    "area": "银川市",
+    "article": "领金人员医保代缴",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "hn9": {
+    "agency": null,
+    "area": "海南省",
+    "article": "第9条",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "yn20": {
+    "agency": null,
+    "area": "云南省",
+    "article": "云南省失业保险条例第20条",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "jlSwitch": {
+    "agency": null,
+    "area": "吉林省",
+    "article": "第21条",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "ynInjuryPdf": {
+    "agency": "云南省人民政府",
+    "area": "云南省",
+    "article": "PDF 第360页",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "exit淮安": {
+    "agency": "淮安市住房公积金管理中心",
+    "area": "淮安市",
+    "article": "2026年3月12日回复",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "exit云浮": {
+    "agency": null,
+    "area": "云浮市",
+    "article": "第20条（PDF 第63页）",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "exit驻马店": {
+    "agency": null,
+    "area": "驻马店市",
+    "article": "第12项",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "exit广西壮族自治区": {
+    "agency": null,
+    "area": "广西壮族自治区",
+    "article": "4.1.2（PDF 第28页）",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "gxProof": {
+    "agency": null,
+    "area": "广西壮族自治区",
+    "article": "第11项（PDF 第33页）",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "xjCorps": {
+    "agency": null,
+    "area": "新疆生产建设兵团",
+    "article": "第一项及附件",
+    "start": "2026-10-01",
+    "verified": "2026-12-14"
+  },
+  "hbTable": {
+    "agency": null,
+    "area": "湖北省",
+    "article": "鄂人社发〔2026〕10号附件",
+    "start": "2025-12-01",
+    "verified": "2026-12-14"
+  },
+  "wxMax": {
+    "agency": "无锡市人力资源和社会保障局",
+    "area": "无锡市",
+    "article": "第一项",
+    "start": "2026-01-01",
+    "verified": "2026-12-14"
+  },
+  "njMax": {
+    "agency": null,
+    "area": "南京市",
+    "article": "月最低工资标准",
+    "start": null,
+    "verified": "2026-12-14"
+  },
+  "rate内蒙古自治区": {
+    "agency": "国家税务总局内蒙古自治区税务局",
+    "area": "内蒙古自治区",
+    "article": "2026年度灵活就业养老缴费档次",
+    "verified": "2026-12-14",
+    "start": "2026-01-01"
+  },
+  "rate江苏省": {
+    "agency": null,
+    "area": "江苏省",
+    "article": "2026年度灵活就业养老缴费档次",
+    "verified": "2026-12-14",
+    "start": "2026-01-01"
+  },
+  "rate陕西省": {
+    "agency": null,
+    "area": "陕西省",
+    "article": "2026年度灵活就业养老缴费档次",
+    "verified": "2026-12-14",
+    "start": "2026-01-01"
+  }
+}
