@@ -538,7 +538,11 @@ function topics(n: string, personal = false, count = 0, stop = "") {
     ? "个人缴费标准待核实。"
     : monthly !== null
       ? "按所填基数 × " + rate + "%，个人约 " + money(monthly) + "/月。"
-      : (base > 0 ? "基数超出范围，未计算。" : "") + p.amount;
+      : (base > 0
+          ? p.min && p.max
+            ? "基数超出范围，未计算。"
+            : "请按当地缴费档次核定，暂不估算个人金额。"
+          : "") + p.amount;
   const b = benefit(r, count);
   const duration = personal && !stop && b.duration ? b.duration + "个月" : "";
   const rateText = stop
@@ -552,7 +556,10 @@ function topics(n: string, personal = false, count = 0, stop = "") {
       : "当地金额待核实" +
         (b.duration ? "，" + "可领 " + b.duration + " 个月" : "");
   const birth = localCards.find(
-    (c) => c.area === n && c.topic === "生育保险" && active(c),
+    (c) => c.area !== "全国" && c.topic === "生育保险" && active(c),
+  );
+  const jobInjury = localCards.find(
+    (c) => c.area !== "全国" && c.topic === "工伤保险" && active(c),
   );
   const funds = cards.filter(
     (c) => applies(fund, c) && c.topic === "住房公积金",
@@ -665,8 +672,13 @@ function topics(n: string, personal = false, count = 0, stop = "") {
       injury === "否"
         ? "未报告工伤，无需按事故申请。"
         : "离职前发生工伤，先查认定进度。" +
-            (gd ? "七至十级可核查两项离职补助。" : ""),
-      "单位一般30日内申请；单位未申请，个人等一般1年内申请。",
+            (jobInjury ? "七至十级可核查两项离职补助。" : ""),
+      "单位一般30日内申请；单位未申请，个人等一般1年内申请。" +
+        (jobInjury
+          ? "符合离职补助条件时，" +
+            jobInjury.amount +
+            " 具体解除情形及临近退休减额规则另核。"
+          : ""),
       "从事故伤害发生或职业病诊断、鉴定之日起算。",
       "向统筹地区社保行政部门交申请表、劳动关系证明及诊断证明。",
       "rx8",

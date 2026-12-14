@@ -147,10 +147,11 @@ const report = rights.map((c) => ({
     .map((k) => sources[k][1])
     .join(" "),
 }));
+const fields = [...new Set(report.flatMap((c) => Object.keys(c)))];
 writeFileSync(
   "public/rights.csv",
   "\ufeff" +
-    [Object.keys(report[0]), ...report.map((r) => Object.values(r))]
+    [fields, ...report.map((r) => fields.map((k) => r[k]))]
       .map((row) =>
         row
           .map((v) => '"' + String(v ?? "待核实").replaceAll('"', '""') + '"')
