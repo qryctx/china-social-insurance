@@ -1,19 +1,19 @@
 export const snapshot = "2026-12-14";
 export type Rule = {
   formula?: {
-    min: number | null;
+    min: number;
     caps?: Record<string, number>;
     max: number;
     percent: number[];
-    minSource: string | null;
+    minSource: string;
     maxSource: string;
     percentSource: string;
   };
   average?: number;
-  cityMinimum?: number;
+
   wageZone?: string;
   tiers?: Record<string, number[]>;
-  excludeTerm?: boolean;
+
   rateEnd?: string;
   annualIncrease?: { afterYears: number; amount: number; below: number };
   wageOnly?: boolean;
@@ -22,6 +22,7 @@ export type Rule = {
   status?: string;
   term?: (number | null)[] | string;
   termSource?: string;
+  requiredTermSource?: string;
   verified?: string;
   region?: string;
   start?: string | null;
@@ -59,6 +60,12 @@ export function resolvePolicy(
   city: Rule | undefined,
   province: Rule | undefined,
 ): Rule | undefined {
+  // 兵团师市与自治区共用行政索引，禁止错用自治区的计发表。
+  if (
+    city?.requiredTermSource &&
+    city.requiredTermSource !== province?.termSource
+  )
+    return city;
   if (!province) return city;
   if (!city) return province;
   return {
@@ -77,7 +84,6 @@ export function termHint(r: Rule | undefined, m: number) {
   return cap ? "最长 " + cap + " 个月，实发待核" : "期限待核实";
 }
 export function termMonths(rule: Rule | undefined, m: number) {
-  if (rule?.excludeTerm) return null;
   if (!rule?.term) return months(rule?.region, m);
   if (m < 12) return 0;
   const t = rule.term;
@@ -108,8 +114,7 @@ export function formulaComplete(r?: Rule) {
   const f = r?.formula;
   if (!f?.min) return false;
   return Object.keys(f.caps ?? { "": f.max }).every(
-    (wageZone) =>
-      benefit({ ...r, average: f.min!, wageZone }, 60).total != null,
+    (wageZone) => benefit({ ...r, average: f.min, wageZone }, 60).total != null,
   );
 }
 export function benefit(
@@ -141,8 +146,7 @@ export function benefit(
       ? spec.caps[rule.wageZone]
       : null
     : spec?.max;
-  const floor =
-    spec?.min ?? (rule?.cityMinimum ? rule.cityMinimum * 1.5 : null);
+  const floor = spec?.min;
   const formulaRate =
     spec &&
     percent &&

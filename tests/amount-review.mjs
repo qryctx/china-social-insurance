@@ -6,11 +6,9 @@ import cities from "../data/regions/index.json" with { type: "json" };
 import local from "../data/unemployment/index.json" with { type: "json" };
 import provinces from "../data/unemployment/provinces.json" with { type: "json" };
 
-test("天津和兵团仅接受核定期，不能自动取上限", () => {
-  const group = cities.filter(
-    (c) => c.id === "120000" || c.id.startsWith("659"),
-  );
-  assert.equal(group.length, 13);
+test("天津仅接受核定期，不能自动取上限", () => {
+  const group = cities.filter((c) => c.id === "120000");
+  assert.equal(group.length, 1);
   for (const c of group) {
     const r = resolvePolicy(local[c.name], provinces[policyArea(c)]);
     for (const m of [11, 12, 35, 36, 59, 60, 119, 120]) {
@@ -19,10 +17,7 @@ test("天津和兵团仅接受核定期，不能自动取上限", () => {
         assert.equal(benefit(r, m, snapshot, input).total, null);
       if (cap) assert.equal(benefit(r, m, snapshot, cap).duration, cap);
     }
-    assert.equal(
-      benefit(r, 60, snapshot, 13).total,
-      c.id === "120000" ? 22450 : r.rates[0] * 13,
-    );
+    assert.equal(benefit(r, 60, snapshot, 13).total, 22450);
     assert.equal(benefit(r, 60).total, null);
   }
 });
@@ -58,28 +53,39 @@ test("黄山当前快照与江苏分区上限、城市低保下限", () => {
     淮安: 1182,
     盐城: 1305,
     泰州: 1368,
-    南通: null,
-    扬州: null,
-    镇江: null,
-    宿迁: null,
+    南通: 1402.5,
+    扬州: 1401,
+    镇江: 1474.5,
+    宿迁: 1095,
   })) {
     const r = resolvePolicy(local[n], provinces.江苏省);
-    assert.equal(benefit({ ...r, average: 5000 }, 60).rate, null);
-    for (const [wageZone, cap] of Object.entries(r.formula.caps)) {
+    assert.equal(
+      benefit({ ...r, average: 5000 }, 60).rate,
+      r.formula.caps ? null : Math.min(2250, r.formula.max),
+    );
+    for (const [wageZone, cap] of Object.entries(
+      r.formula.caps ?? { "": r.formula.max },
+    )) {
       const selected = { ...r, wageZone, average: 1000 };
       assert.equal(benefit(selected, 60).rate, expected);
-      assert.equal(
-        benefit({ ...selected, cityMinimum: 800 }, 60).rate,
-        expected ?? 1200,
-      );
-      assert.equal(
-        benefit({ ...selected, cityMinimum: 800, average: 9000 }, 60).total,
-        cap * 10,
-      );
+
+      assert.equal(benefit({ ...selected, average: 9000 }, 60).total, cap * 10);
       assert.equal(
         benefit({ ...selected, average: 9000 }, 60, "2026-06-30").total,
         null,
       );
     }
   }
+});
+
+test("南通低保标准到期后保留期限，暂停金额", () => {
+  const r = resolvePolicy(local.南通, provinces.江苏省);
+  assert.equal(r.rateEnd, "2027-06-30");
+  const selected = { ...r, wageZone: "市区、启东", average: 1000 };
+  assert.equal(benefit(selected, 60).total, 14025);
+  assert.deepEqual(benefit({ ...selected, rateEnd: "2026-12-13" }, 60), {
+    rate: null,
+    total: null,
+    duration: 10,
+  });
 });

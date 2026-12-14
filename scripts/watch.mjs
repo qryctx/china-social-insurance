@@ -56,9 +56,9 @@ const urls = [
   ]),
 ];
 const seen = new Set(urls);
-const documents = /\.(?:png|jpe?g|pdf|docx?|xlsx?|zip|ofd)(?:[?#]|$)/i;
+const documents = /\.(?:png|jpe?g|pdf|pptx?|docx?|xlsx?|zip|ofd)(?:[?#]|$)/i;
 const titles =
-  /补贴|失业保险|医疗保险|住房公积金|医保|生育保险|工伤|养老保险|缴费基数|最低工资|灵活就业|参保缴费|社保缴费|缴费标准|缴存基数/;
+  /补贴|失业保险|医疗保险|住房公积金|医保|生育保险|工伤|养老保险|缴费基数|最低工资|低保标准|最低生活保障|社会救助标准|灵活就业|参保缴费|社保缴费|缴费标准|缴存基数/;
 
 for (let i = 0; i < urls.length; i += 5)
   await Promise.all(

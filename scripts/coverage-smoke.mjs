@@ -1,5 +1,6 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
+import { policyArea } from "../src/coverage.ts";
 import { benefit, resolvePolicy, chooseTier } from "../src/rules.ts";
 import { inventory, counts } from "../src/coverage.ts";
 const base = process.argv[2] || "http://localhost:4552/china-social-insurance/";
@@ -44,22 +45,17 @@ try {
   );
   for (const c of regions) {
     const f = unemployment[c.name]?.formula;
-    if (!f?.caps) continue;
+    if (!f) continue;
     await page.evaluate((id) => (location.hash = "city/" + id), c.id);
     await page.waitForFunction(
-      (n) => document.querySelector("#zone .tier")?.dataset.city === n,
+      (n) => document.querySelector("#zone .avg")?.dataset.city === n,
       c.name,
     );
-    await page.fill("#zone input.avg:not(.minimum)", "9000");
-    await page.locator("#zone input.avg:not(.minimum)").blur();
-    assert.match(await page.innerText("#numbers"), /待核实/);
-    for (const [k, cap] of Object.entries(f.caps)) {
-      await page.selectOption("#zone .tier", k);
-      if (f.min === null && !(await page.inputValue("#zone .minimum"))) {
-        assert.match(await page.innerText("#numbers"), /待核实/);
-        await page.fill("#zone .minimum", "800");
-        await page.locator("#zone .minimum").blur();
-      }
+    await page.fill("#zone input.avg", "9000");
+    await page.locator("#zone input.avg").blur();
+    if (f.caps) assert.match(await page.innerText("#numbers"), /待核实/);
+    for (const [k, cap] of Object.entries(f.caps ?? { "": f.max })) {
+      if (f.caps) await page.selectOption("#zone .tier", k);
       assert.equal(
         await page.locator("#numbers b").first().textContent(),
         "¥" + cap.toLocaleString("zh-CN"),
@@ -71,7 +67,7 @@ try {
   }
   let checked = 0;
   for (const c of regions) {
-    const r = resolvePolicy(unemployment[c.name], provinces[c.province]);
+    const r = resolvePolicy(unemployment[c.name], provinces[policyArea(c)]);
     if (!r?.tiers) continue;
     await page.evaluate((id) => (location.hash = "city/" + id), c.id);
     await page.waitForFunction(
@@ -99,7 +95,7 @@ try {
   for (const [id, hint] of [
     ["520300", "26,838"],
     ["120000", "最长 18 个月"],
-    ["659001", "最长 18 个月"],
+    ["659001", "26,208"],
   ]) {
     await page.evaluate((id) => (location.hash = "city/" + id), id);
     await page.waitForFunction(
@@ -108,13 +104,10 @@ try {
         document.querySelector("#numbers")?.textContent.includes(hint),
       [regions.find((c) => c.id === id).name, hint],
     );
-    if (id !== "520300") {
+    if (id === "120000") {
       assert.match(await page.innerText("#numbers"), /待核实/);
       await page.selectOption("#zone .approved", "13");
-      assert.match(
-        await page.innerText("#numbers"),
-        id === "120000" ? /22,450/ : /24,336/,
-      );
+      assert.match(await page.innerText("#numbers"), /22,450/);
       await page.selectOption("#zone .approved", "");
     }
     if (id === "659001")

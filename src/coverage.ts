@@ -54,13 +54,16 @@ function ruleFor(c: (typeof regions)[number]) {
 }
 // 仅当所有档位都能计算时计入。个人基数用公式下限探测，不作为实际待遇。
 export function conditionalSummary() {
-  let direct = 0,
+  let monthly = 0,
+    direct = 0,
     district = 0,
     wage = 0,
     base = 0;
   for (const c of regions) {
     const { rule: r } = ruleFor(c);
-    if (benefit(r, 60).total != null) direct++;
+    const value = benefit(r, 60);
+    if (value.rate != null) monthly++;
+    if (value.total != null) direct++;
     else if (formulaComplete(r)) base++;
     else if (
       r?.tiers &&
@@ -73,7 +76,7 @@ export function conditionalSummary() {
       else district++;
     }
   }
-  return `首次缴满五年，${direct} 地可直接计算合计。另有 ${district} 地需选辖区或档位、${wage} 地需确认当地最低工资、${base} 地需输入个人缴费基数并按需选档。补齐这些信息后共 ${direct + district + wage + base} 地可算，不含手填核定期限。`;
+  return `首次缴满五年，${direct} 地可直接计算合计。另有 ${district} 地需选辖区或档位、${wage} 地需确认当地最低工资、${base} 地需输入个人缴费基数并按需选档。补齐这些信息后，${monthly + district + wage + base} 地可算首月，${direct + district + wage + base} 地可算合计，不含手填核定期限。`;
 }
 export function inventory(c: (typeof regions)[number]) {
   const { n, p, u, rule } = ruleFor(c),
@@ -97,11 +100,9 @@ export function inventory(c: (typeof regions)[number]) {
             : n === "苏州"
               ? "需个人缴费基数及当期上下限"
               : "需核参保地档位或现行标准",
-    rule?.excludeTerm
-      ? "兵团期限须单独核对"
-      : n === "天津"
-        ? "已收录最长月数，实际期限需核定"
-        : "需核实际计发月数，不能套用上限",
+    n === "天津"
+      ? "已收录最长月数，实际期限需核定"
+      : "需核实际计发月数，不能套用上限",
     rule?.formula?.caps
       ? rule.note
       : rule?.formula

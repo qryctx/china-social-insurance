@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { policyArea } from "../src/coverage.ts";
 import { benefit, resolvePolicy, chooseTier } from "../src/rules.ts";
 import local from "../data/unemployment/index.json" with { type: "json" };
 import provinces from "../data/unemployment/provinces.json" with { type: "json" };
@@ -17,7 +18,7 @@ test("江苏公式按缴费月数分档并应用当地上下限", () => {
 });
 test("全地区逐月检查期限及档位", () => {
   for (const c of regions) {
-    const r = resolvePolicy(local[c.name], provinces[c.province]);
+    const r = resolvePolicy(local[c.name], provinces[policyArea(c)]);
     for (const zone of Object.keys(r?.tiers || { "": [] })) {
       let last = 0;
       for (let m = 0; m <= 720; m++) {

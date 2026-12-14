@@ -32,16 +32,27 @@ test("河北及贵州19个缺口逐地逐月对照官方表，贵阳原规则兼
     }
   }
 });
-test("兵团及天津只显示上限，不计入总额", () => {
+test("兵团12师市按指南第15页自动计发，天津仅展示上限", () => {
   const areas = regions.filter(
     (c) => c.name === "天津" || c.id.startsWith("659"),
   );
   assert.equal(areas.length, 13);
   for (const c of areas) {
     const r = rule(c);
-    assert.equal(benefit(r, 60).duration, null);
-    assert.equal(benefit(r, 60).total, null);
-    assert.match(termHint(r, 60), /最长 18/);
+    if (c.id.startsWith("659")) {
+      assert.equal(r.termSource, "btTerm7");
+      for (let m = 0; m <= 240; m++) {
+        const y = Math.floor(m / 12),
+          expected = y < 5 ? 3 * y : Math.min(24, y + 9);
+        const b = benefit(r, m);
+        assert.equal(b.duration, expected);
+        assert.equal(b.total, expected ? expected * r.rates[0] : null);
+      }
+    } else {
+      assert.equal(benefit(r, 60).duration, null);
+      assert.equal(benefit(r, 60).total, null);
+      assert.match(termHint(r, 60), /最长 18/);
+    }
     if (c.id.startsWith("659")) {
       assert(!r.refs.includes("xjTerm"));
       assert.equal(inventory(c)[3].area, "新疆生产建设兵团");
