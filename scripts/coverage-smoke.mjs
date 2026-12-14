@@ -66,9 +66,29 @@ try {
     }
   }
   await page.evaluate(() => (location.hash = "city/320100"));
-  await page.fill("#zone input.avg","4000");
+  await page.fill("#zone input.avg", "4000");
   await page.locator("#zone input.avg").blur();
   assert.match(await page.innerText("#numbers"), /1,800/);
+  for (const [id, hint] of [
+    ["520300", "26,838"],
+    ["120000", "最长 18 个月"],
+    ["659001", "最长 18 个月"],
+  ]) {
+    await page.evaluate((id) => (location.hash = "city/" + id), id);
+    await page.waitForFunction(
+      ([id, hint]) =>
+        document.querySelector("#context")?.textContent.includes(id) &&
+        document.querySelector("#numbers")?.textContent.includes(hint),
+      [regions.find((c) => c.id === id).name, hint],
+    );
+    if (id !== "520300")
+      assert.match(await page.innerText("#numbers"), /待核实/);
+    if (id === "659001")
+      assert.doesNotMatch(
+        await page.locator(".six").textContent(),
+        /自治区三档/,
+      );
+  }
   assert.deepEqual(errors, []);
   console.log(
     "PASS",

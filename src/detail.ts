@@ -96,7 +96,7 @@ export function detail(c: (typeof regions)[number]) {
     养老基数: status(a?.min && a.max, a?.amount.match(/基数.{0,6}\d+元/)),
     养老最低月缴: status(a?.min && a.rate, a?.amount.includes("最低")),
     养老补贴: status(
-      false,
+      active.some((x) => x.refs === "guiAge"),
       active.some((x) => x.title.includes("社保补贴")),
     ),
     生育医疗: hint(birth, /医疗费|产检|分娩/),
