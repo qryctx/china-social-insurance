@@ -34,12 +34,14 @@ for (let i = 0; i < urls.length; i += 5)
         if (!response.ok) throw Error("HTTP " + response.status);
         const body = new Uint8Array(await response.arrayBuffer());
         if (response.headers.get("content-type")?.includes("html")) {
-          const html = new TextDecoder().decode(body);
+          const html = new TextDecoder()
+            .decode(body)
+            .replace(/<\/?(?:span|em|strong|b)\b[^>]*>/gi, "");
           const hits = [
             ...new Set(
               [
                 ...html.matchAll(
-                  /<a\b[^>]*>([^<>]{2,110}(?:补贴|失业保险|医疗保险|住房公积金|劳动争议)[^<>]{0,90})<\/a>/g,
+                  /<a\b[^>]*>([^<>]{0,110}(?:补贴|失业保险|医疗保险|住房公积金|劳动争议|经济补偿|医保|劳动合同)[^<>]{0,90})<\/a>/gi,
                 ),
               ].map((m) => m[1].trim()),
             ),
