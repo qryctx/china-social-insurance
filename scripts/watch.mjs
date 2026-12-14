@@ -1,3 +1,4 @@
+import audit from "../data/sources/audit.json" with { type: "json" };
 import { usage } from "./usage.mjs";
 import provinces from "../data/unemployment/provinces.json" with { type: "json" };
 import bridge from "../data/medical/bridge.json" with { type: "json" };
@@ -48,7 +49,9 @@ for (const [id, [title, url]] of Object.entries(sources)) {
 const urls = [
   ...new Set([
     ...Object.values(feeds),
-    ...Object.values(sources).map((x) => x[1]),
+    ...Object.entries(sources)
+      .filter(([id]) => !audit[id]?.replacement || usage.has(id))
+      .map(([, x]) => x[1]),
   ]),
 ];
 const seen = new Set(urls);

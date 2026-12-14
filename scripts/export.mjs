@@ -294,6 +294,9 @@ download("sources", [
     "链接检查日",
     "HTTP",
     "响应检查（不代表政策有效）",
+    "原链接",
+    "替代来源标识",
+    "替代原文",
   ],
   ...Object.entries(sources).map(([id, [title, url]]) => {
     const col = (k) =>
@@ -313,6 +316,9 @@ download("sources", [
       check?.date,
       check?.http,
       check?.result || "未批检",
+      check?.previousUrl,
+      check?.replacement,
+      sources[check?.replacement]?.[1],
     ];
   }),
 ]);

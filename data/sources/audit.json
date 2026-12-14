@@ -106,8 +106,8 @@
   },
   "zy0": {
     "date": "2026-12-14",
-    "http": "000",
-    "result": "需复查"
+    "http": "200",
+    "result": "网页可读"
   },
   "zm1": {
     "date": "2026-12-14",
@@ -141,8 +141,8 @@
   },
   "law": {
     "date": "2026-12-14",
-    "http": "403",
-    "result": "需复查"
+    "http": "200",
+    "result": "网页可读"
   },
   "move": {
     "date": "2026-12-14",
@@ -186,8 +186,8 @@
   },
   "amend": {
     "date": "2026-12-14",
-    "http": "000",
-    "result": "需复查"
+    "http": "200",
+    "result": "PDF 已检查"
   },
   "sz": {
     "date": "2026-12-14",
@@ -302,7 +302,7 @@
   "br": {
     "date": "2026-12-14",
     "http": "200",
-    "result": "需复查"
+    "result": "网页可读"
   },
   "ba": {
     "date": "2026-12-14",
@@ -317,7 +317,7 @@
   "bf": {
     "date": "2026-12-14",
     "http": "200",
-    "result": "需复查"
+    "result": "PDF 已检查"
   },
   "bc": {
     "date": "2026-12-14",
@@ -421,8 +421,9 @@
   },
   "ry6": {
     "date": "2026-12-14",
-    "http": "000",
-    "result": "需复查"
+    "http": "200",
+    "result": "PDF 已检查",
+    "previousUrl": "https://www.gdfao.gov.cn/bsfw/wsgl/fwjg/content/post_1040367.html"
   },
   "ry8": {
     "date": "2026-12-14",
@@ -462,12 +463,12 @@
   "publicJob": {
     "date": "2026-12-14",
     "http": "200",
-    "result": "需复查"
+    "result": "浏览器可读"
   },
   "publicMed": {
     "date": "2026-12-14",
     "http": "200",
-    "result": "需复查"
+    "result": "浏览器可读"
   },
   "gdPortal": {
     "date": "2026-12-14",
@@ -482,7 +483,8 @@
   "shPortal": {
     "date": "2026-12-14",
     "http": "200",
-    "result": "需复查"
+    "result": "浏览器可读",
+    "previousUrl": "https://zwdt.sh.gov.cn/"
   },
   "gzPortal": {
     "date": "2026-12-14",
@@ -622,7 +624,8 @@
   "term云南": {
     "date": "2026-12-14",
     "http": "404",
-    "result": "需复查"
+    "result": "原页404，已改引",
+    "replacement": "yn20"
   },
   "term西藏": {
     "date": "2026-12-14",
@@ -631,8 +634,9 @@
   },
   "term甘肃": {
     "date": "2026-12-14",
-    "http": "412",
-    "result": "需复查"
+    "http": "200",
+    "result": "网页可读",
+    "previousUrl": "https://gansu.gov.cn/art/bjrykfcdfgcckhengf/202408/173968589/metadata/bf/f0/857ec9394755a02503e96456dc9e.pdf#page=9"
   },
   "term湖南": {
     "date": "2026-12-14",
@@ -766,13 +770,13 @@
   },
   "nmTerm": {
     "date": "2026-12-14",
-    "http": "302",
-    "result": "需复查"
+    "http": "200",
+    "result": "浏览器可读"
   },
   "hfTerm": {
     "date": "2026-12-14",
-    "http": "302",
-    "result": "需复查"
+    "http": "200",
+    "result": "浏览器可读"
   },
   "ncRange": {
     "date": "2026-12-14",
@@ -827,7 +831,8 @@
   "bridge吉林": {
     "date": "2026-12-14",
     "http": "404",
-    "result": "需复查"
+    "result": "原页404，已改引",
+    "replacement": "jlSwitch"
   },
   "bridge江苏省": {
     "date": "2026-12-14",
@@ -1202,7 +1207,8 @@
   "injury云南省": {
     "date": "2026-12-14",
     "http": "404",
-    "result": "需复查"
+    "result": "原页404，已改引",
+    "replacement": "ynInjuryPdf"
   },
   "injury重庆": {
     "date": "2026-12-14",
@@ -1281,8 +1287,8 @@
   },
   "fund佛山": {
     "date": "2026-12-14",
-    "http": "000",
-    "result": "需复查"
+    "http": "200",
+    "result": "网页可读"
   },
   "fund东莞": {
     "date": "2026-12-14",
@@ -1426,8 +1432,9 @@
   },
   "gxProof": {
     "date": "2026-12-14",
-    "http": "000",
-    "result": "需复查"
+    "http": "200",
+    "result": "HTTP 原文可读，HTTPS 异常",
+    "previousUrl": "https://zjt.gxzf.gov.cn/zfxxgk/fdzdgknr/wjtz/P020241226620138833218.pdf#page=33"
   },
   "yn20": {
     "date": "2026-12-14",
@@ -1436,13 +1443,14 @@
   },
   "hn9": {
     "date": "2026-12-14",
-    "http": "000",
-    "result": "需复查"
+    "http": "200",
+    "result": "浏览器可读"
   },
   "exit广西壮族自治区": {
     "date": "2026-12-14",
-    "http": "000",
-    "result": "需复查"
+    "http": "200",
+    "result": "HTTP 原文可读，HTTPS 异常",
+    "previousUrl": "https://zjt.gxzf.gov.cn/zfxxgk/fdzdgknr/wjtz/P020241226620138833218.pdf#page=28"
   },
   "exit淮安": {
     "date": "2026-12-14",
@@ -1451,8 +1459,9 @@
   },
   "exit驻马店": {
     "date": "2026-12-14",
-    "http": "000",
-    "result": "需复查"
+    "http": "200",
+    "result": "PDF 已检查",
+    "previousUrl": "https://gjj.zhumadian.gov.cn/rddytq/20320.jhtml"
   },
   "jlSwitch": {
     "date": "2026-12-14",
