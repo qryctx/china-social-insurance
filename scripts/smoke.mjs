@@ -10,6 +10,7 @@ try {
     page.on("pageerror", (e) => errors.push(e.message));
     const response = await page.goto(url);
     assert.equal(response.status(), 200);
+    await page.click("#nav a[href='#cities']");
     await page.waitForSelector("#query");
     const check = async () =>
       assert(
@@ -45,6 +46,7 @@ try {
         await tab
           .waitForLoadState("domcontentloaded", { timeout: 15000 })
           .catch(() => {});
+        assert.match(await tab.title(), /广东省失业保险条例|最低工资标准/);
         console.log("source", tab.url(), await tab.title());
         await tab.close();
       }
@@ -54,6 +56,8 @@ try {
     assert.match(await page.innerText("table"), /14,472/);
     await check();
     await page.click('[href="#job"]');
+    await page.locator(".period input").first().fill("2021-01");
+    await page.locator(".period input").last().fill("2025-12");
     await page.click("#new");
     const p = page.locator(".period").last();
     await p.locator("select").selectOption({ label: "北京" });
