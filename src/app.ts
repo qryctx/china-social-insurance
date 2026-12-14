@@ -195,8 +195,13 @@ function city(n: string) {
     const v = benefit(r, 60, d);
     get("history").innerHTML = rows({
       缴满5年首月: money(v.rate),
-      按月求职补贴: supplement(n, d),
-      当前收录版本起点: r?.start || "待核实",
+      按月求职补贴: supplement(n, d, r?.region),
+      所选月标准版本起点: v.rate
+        ? (r?.history?.find(([a, b]) => a <= d && d <= b)?.[0] ??
+          r?.start ??
+          "待核实")
+        : "待核实",
+      月标准核实状态: v.rate ? "已核实 · " + snapshot : "待核实",
     });
   }
   get("date").onchange = history;
@@ -224,7 +229,7 @@ function compare() {
       return [
         `<a href="${jump(n)}">${n} ↗</a>`,
         money(v.rate),
-        supplement(n, snapshot),
+        supplement(n, snapshot, r?.region),
         v.duration ? v.duration + "个月" : "待核实",
         money(v.total),
         h?.pay,

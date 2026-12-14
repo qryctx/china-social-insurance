@@ -40,10 +40,19 @@ test("门诊起付、分段、限额与异地保护", () => {
       away,
     ).fund;
   }
+  assert.throws(() => pay("北京", 10));
   assert.equal(pay("北京"), 0);
   assert.equal(pay("北京", 19650, 1800), 650);
   assert.equal(pay("上海"), 375);
   assert.equal(pay("广州", 8100), 122);
   assert.equal(pay("深圳", 5300, 0, 5300), 11.71);
   assert.throws(() => pay("上海", 0, 0, 0, true));
+});
+test("广东省全部地市计发及版本边界", () => {
+  const cities = Object.values(policies).filter((r) => r.region === "广东");
+  assert.equal(cities.length, 21);
+  assert.equal(benefit(policies.中山, 60).rate, 2070);
+  assert.equal(benefit(policies.汕头, 60).rate, 1836);
+  assert.equal(benefit(policies.汕头, 60, "2026-08-31").rate, null);
+  assert.match(supplement("汕头", "2026-12-01", "广东"), /无普发/);
 });

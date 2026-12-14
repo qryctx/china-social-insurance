@@ -26,17 +26,28 @@ try {
     await page.fill("#date", "2024-12-01");
     await page.locator("#date").dispatchEvent("change");
     assert.match(await page.innerText("#history"), /2,070/);
-    const link = page.locator("a.source").filter({hasText:"广东省失业保险条例"}).first();
+    const link = page
+      .locator("a.source")
+      .filter({ hasText: "广东省失业保险条例" })
+      .first();
     assert.match(await link.getAttribute("href"), /gov.cn/);
     if (width === 1366) {
-      const popup = page.waitForEvent("popup");
-      await link.click();
-      const tab = await popup;
-      await tab
-        .waitForLoadState("domcontentloaded", { timeout: 15000 })
-        .catch(() => {});
-      console.log("source", tab.url(), await tab.title());
-      await tab.close();
+      for (const target of [
+        link,
+        page
+          .locator("a.source")
+          .filter({ hasText: "广东省最低工资标准附表" })
+          .first(),
+      ]) {
+        const popup = page.waitForEvent("popup");
+        await target.click();
+        const tab = await popup;
+        await tab
+          .waitForLoadState("domcontentloaded", { timeout: 15000 })
+          .catch(() => {});
+        console.log("source", tab.url(), await tab.title());
+        await tab.close();
+      }
     }
     await page.click("#add");
     await page.waitForSelector("td");

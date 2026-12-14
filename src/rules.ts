@@ -52,7 +52,7 @@ export function benefit(rule: Rule | undefined, m: number, date = snapshot) {
       : null;
   return { duration, rate: m < 12 ? null : rate, total };
 }
-export function supplement(city: string, date: string) {
+export function supplement(city: string, date: string, region?: string) {
   if (city === "广州") {
     if (date >= "2014-07-01" && date < "2025-01-12")
       return "原平均缴费工资的15%，最多6个月";
@@ -61,7 +61,8 @@ export function supplement(city: string, date: string) {
   if (city === "深圳" && date < "2025-02-01") return "旧案需核定";
   return date >= "2025-03-01" &&
     date <= snapshot &&
-    ["广州", "深圳", "北京", "上海", "珠海", "佛山", "东莞"].includes(city)
+    (region === "广东" ||
+      ["广州", "深圳", "北京", "上海", "珠海", "佛山", "东莞"].includes(city))
     ? "无普发月补贴"
     : "待核实";
 }
@@ -115,6 +116,8 @@ export function claim(
     [total, eligible, paid, deducted, sub, account, used].some(
       (n) => !Number.isFinite(n) || n < 0,
     ) ||
+    !Number.isFinite(plan[2][level]) ||
+    (paid > 0 && deducted < plan[3]) ||
     eligible > total ||
     deducted > plan[3] ||
     sub > paid ||
