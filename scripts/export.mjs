@@ -68,9 +68,16 @@ const rows = [
     "地方医保衔接",
     "地方医保衔接依据",
     "参保辖区与首月金额_缴费五年",
+    "统筹区依据",
+    "统筹区资料核对日",
   ],
 ];
 for (const r of regions) {
+  if (r.pool)
+    assert(
+      r.poolVerified && r.poolRefs.split(" ").every((id) => sources[id]),
+      r.name,
+    );
   const u = resolvePolicy(unemployment[r.name], provinces[r.province]),
     m = medical[r.name];
   const b = benefit(u, 60);
@@ -109,6 +116,11 @@ for (const r of regions) {
           )
           .join(" / ")
       : "",
+    r.poolRefs
+      ?.split(" ")
+      .map((k) => sources[k][1])
+      .join(" "),
+    r.poolVerified,
   ]);
 }
 writeFileSync(
