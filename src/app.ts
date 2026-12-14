@@ -11,7 +11,6 @@ import common from "../data/sources/national.json";
 import {
   benefit,
   resolvePolicy,
-  months,
   periods,
   supplement,
   claim,
@@ -29,7 +28,7 @@ const value = (id: string) => input(id).value;
 const numeric = (id: string) => (value(id) === "" ? NaN : Number(value(id)));
 const main = get("main");
 const nav: Record<string, string> = {
-  home: "五险一金",
+  home: "地图选城",
   cities: "城市查询",
   compare: "城市对比",
   job: "失业金测算",
@@ -109,17 +108,15 @@ function directory() {
       .trim()
       .toLowerCase()
       .replace(/市$|\s+/g, "");
-    const data = cities
+    const data = findCities(term)
       .filter(
         (c) =>
-          (c.name + c.province + " " + c.search).includes(term) &&
           ({
             首批四城: c.batch === 1,
             "36 座重点城市": c.batch <= 2,
             部分核实: !!rule(c.name),
             待核实: !rule(c.name),
-          }[filter] ??
-            true),
+          })[filter] ?? true,
       )
       .map((c) => {
         const r = rule(c.name),
@@ -176,7 +173,7 @@ function city(n: string) {
   const c = byName.get(n)!,
     r = rule(n),
     h = health[n];
-  main.innerHTML = `<a href="#cities">‹ 城市一览</a>　<a href="#home">查看${n}五险一金</a><div class="bar"><h1>${n}</h1><a class="btn" id="add" href="#compare">加入对比</a></div>
+  main.innerHTML = `<a href="#cities">‹ 城市一览</a>　<a href="${jump(n)}">查看${n}五险一金</a><div class="bar"><h1>${n}</h1><a class="btn" id="add" href="#compare">加入对比</a></div>
  <p class="muted">${c.province}　·　医保统筹区 ${c.pool || "待核实"}　·　${r ? "部分核实" : "地方政策待核实"}</p>
  <section><div class="bar"><h2>失业保险</h2><label>待遇日期 <input type="date" id="date" max="${snapshot}" value="${snapshot}"/></label></div>
  <div id="history"></div><h3>最新收录的地方规定</h3><p>${r?.note || "市级标准待核实，请先查看下方全国申领条件。"}</p>
@@ -578,7 +575,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
       refs,
       ...details.filter((c) => active(c)).map((c) => c.refs),
     ].join(" ");
-    return `<section class="benefit"><h2>${title}</h2>${rows({ 能获得什么: what, 金额及期限: amount, 申请条件: criteria, 办理方式: apply })}<details><summary>官方依据与细则</summary>${links(proof)}${more}${details.map((c) => `<details><summary>${c.title} · ${c.status === "已失效" ? "历史政策" : c.status}</summary><p>${c.who}。${c.amount}</p><p>${c.duration} · ${c.deadline}。${c.apply} ${c.processing || ""}</p><small>${c.area} · ${c.article} ${c.start || ""} ${c.end ? "至 " + c.end : ""} · 核实 ${c.verified || "待核实"}</small><div>${links(c.refs)}</div></details>`).join("")}</details></section>`;
+    return `<details class="benefit" ${personal ? "open" : ""}><summary><strong>${title}</strong><span>${what}</span></summary>${rows({ 金额及期限: amount, 申请条件: criteria, 办理方式: apply })}<details><summary>官方依据与细则</summary>${links(proof)}${more}${details.map((c) => `<details><summary>${c.title} · ${c.status === "已失效" ? "历史政策" : c.status}</summary><p>${c.who}。${c.amount}</p><p>${c.duration} · ${c.deadline}。${c.apply} ${c.processing || ""}</p><small>${c.area} · ${c.article} ${c.start || ""} ${c.end ? "至 " + c.end : ""} · 核实 ${c.verified || "待核实"}</small><div>${links(c.refs)}</div></details>`).join("")}</details></details>`;
   };
   return (
     '<div class="six">' +
@@ -594,7 +591,8 @@ function topics(n: string, personal = false, count = 0, stop = "") {
       "<p>不得仅因超过60日拒发。" +
         (r?.note || "地方标准待核实。") +
         '</p><a href="' +
-        jump(n) +
+        "#detail/" +
+        byName.get(n)!.id +
         '">查询历史版本</a>',
     ) +
     draw(
@@ -668,45 +666,215 @@ function actions() {
   return '<div class="buttons"><button id="save" class="quiet">导出清单</button><button id="print" class="quiet">打印 / 存为 PDF</button></div>';
 }
 function bindActions() {
-  get("print").onclick = () => window.print();
-  get("save").onclick = () => {
-    const root = get("report");
-    const text = [
-      snapshot,
-      root.innerText,
-      ...new Set(
-        Array.from(root.querySelectorAll<HTMLAnchorElement>("a.source")).map(
-          (a) => a.textContent + " " + a.href,
-        ),
+  const withDetails = (fn: () => void) => {
+    const closed = Array.from(
+      get("report").querySelectorAll<HTMLDetailsElement>(
+        ".benefit:not([open])",
       ),
-    ].join("\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(
-      new Blob(["\ufeff", text], { type: "text/plain;charset=utf-8" }),
     );
-    a.download = "五险一金清单.txt";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    closed.forEach((d) => (d.open = true));
+    try {
+      fn();
+    } finally {
+      closed.forEach((d) => (d.open = false));
+    }
   };
+  get("print").onclick = () => withDetails(() => window.print());
+  get("save").onclick = () =>
+    withDetails(() => {
+      const root = get("report");
+      const text = [
+        snapshot,
+        root.innerText,
+        ...new Set(
+          Array.from(root.querySelectorAll<HTMLAnchorElement>("a.source")).map(
+            (a) => a.textContent + " " + a.href,
+          ),
+        ),
+      ].join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob(["\ufeff", text], { type: "text/plain;charset=utf-8" }),
+      );
+      a.download = "五险一金清单.txt";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
 }
-function home() {
-  main.innerHTML =
-    '<h1>被裁员后，五险一金怎么办？</h1><div class="buttons"><label>选择城市 ' +
-    picker("region", focus) +
-    '</label><a class="btn" href="#job">测算失业金</a><a href="#cities">搜索城市</a></div><div id="report"></div>' +
-    actions();
-  function update() {
-    focus = value("region");
-    get("report").innerHTML =
-      '<p class="muted">' +
-      focus +
-      " · " +
-      snapshot +
-      " · 按各项业务所在地查询</p>" +
-      topics(focus);
+import {
+  findCities,
+  normalize,
+  isMetro,
+  provinceNames,
+  targets,
+} from "./locator";
+const mapUrl = new URL("./assets/china.jpg", import.meta.url).href;
+const provinceLink = (code: string) =>
+  isMetro(code) ? "#city/" + code + "0000" : "#province/" + code;
+const cityChoice = (c: (typeof cities)[number]) =>
+  '<a href="' + jump(c.name) + '">' + c.name + "</a>";
+const coverage = cities.reduce(
+  (a, c) => {
+    const v = benefit(rule(c.name), 60);
+    a.pay += Number(v.rate != null);
+    a.term += Number(v.duration != null);
+    a.health += Number(!!localBridge(c.name));
+    a.pool += Number(!!c.pool);
+    return a;
+  },
+  { pay: 0, term: 0, health: 0, pool: 0 },
+);
+function home(code = "") {
+  const selected = provinceNames.get(code);
+  const list = cities.filter((c) => c.id.startsWith(code));
+  const provinces = [...provinceNames].sort(([a], [b]) => a.localeCompare(b));
+  const choices = selected
+    ? list.map(cityChoice).join("")
+    : provinces
+        .map(
+          ([id, name]) =>
+            '<a href="' +
+            provinceLink(id) +
+            '">' +
+            name.replace(
+              /壮族自治区|回族自治区|维吾尔自治区|自治区|市$|省$/,
+              "",
+            ) +
+            "</a>",
+        )
+        .join("");
+  const hits = provinces
+    .sort(([a], [b]) => Number(isMetro(a)) - Number(isMetro(b)))
+    .map(
+      ([id, name]) =>
+        `<a href="${provinceLink(id)}" aria-label="${name}" data-code="${id}"><title>${name}</title><polygon points="${targets[id]}"/></a>`,
+    )
+    .join("");
+  main.innerHTML = `<div class="front"><h1>被裁员后，五险一金怎么办？</h1>
+ <form id="lookup" role="search"><input type="search" id="place" aria-label="搜索城市或省份" placeholder="城市、省份、拼音或区划代码" autocomplete="off"><button>查询</button><div id="matches" hidden></div></form>
+ <div class="hot">常用城市 ${["北京", "上海", "广州", "深圳", "杭州", "成都"].map((n) => cityChoice(byName.get(n)!)).join("")}</div>
+ <div class="explore">
+ <figure><div class="map"><img src="${mapUrl}" alt="中国地图，点击省份选城，也可使用省份列表" width="10336" height="7257"><svg viewBox="0 0 1000 702" aria-label="省份导航" role="group">${hits}</svg></div>
+ <figcaption>审图号 GS(2021)5448号 · 自然资源部监制 · <a target="_blank" rel="noopener noreferrer" href="https://www.mfa.gov.cn/ziliao_674904/zgdt/202607/t20260722_11989560.shtml">外交部原图</a></figcaption></figure>
+ <aside id="places" class="${selected ? "picked" : ""}"><div class="bar"><h2>${selected || "选择省份"}</h2>${selected ? '<a href="#home">返回全国</a>' : "<small>内地 31 个省级地区</small>"}</div><div class="choices">${choices}</div></aside></div>
+ <section class="coverage"><div class="bar"><h2>政策覆盖</h2><small>${snapshot} · 共 ${cities.length} 个地区</small></div>
+ <div class="metrics">${[
+   ["首月金额", coverage.pay],
+   ["领取期限", coverage.term],
+   ["地方医保衔接", coverage.health],
+   ["医保统筹区", coverage.pool],
+ ]
+   .map(([label, v]) => "<div><b>" + v + "</b>" + label + "</div>")
+   .join("")}</div>
+ <p>失业金按普通职工累计缴满 5 年统计。地方医保衔接含省级通用规则。未核实项目不计入。</p></section></div>`;
+  const field = input("place"),
+    box = get("matches");
+  function search() {
+    const term = normalize(field.value);
+    box.hidden = !term;
+    if (!term) return;
+    const regions = provinces.filter(
+      ([k, name]) =>
+        !isMetro(k) &&
+        (k === term ||
+          name.startsWith(term) ||
+          cities
+            .find((c) => c.province === name)
+            ?.search.split(" ")[2]
+            ?.startsWith(term)),
+    );
+    const rows = findCities(term);
+    const cityLinks = rows.map(
+      (c) =>
+        `<a href="${jump(c.name)}">${c.name}<small>${c.province} · ${c.id}</small></a>`,
+    );
+    const provLinks = regions.map(
+      ([k, name]) =>
+        `<a href="${provinceLink(k)}">${name}<small>选择城市</small></a>`,
+    );
+    const exact = rows.find(
+      (c) =>
+        c.id === term || c.name === term || c.search.split(" ")[0] === term,
+    );
+    box.innerHTML =
+      (exact && (!regions.length || field.value.endsWith("市"))
+        ? [...cityLinks, ...provLinks]
+        : [...provLinks, ...cityLinks]
+      ).join("") || "<p>未找到地区，请核对名称或代码。</p>";
+    box.scrollTop = 0;
   }
-  input("region").onchange = update;
-  update();
+  field.oninput = search;
+  get("lookup").onsubmit = (e) => {
+    e.preventDefault();
+    search();
+    if (box.hidden) return;
+    const term = normalize(field.value);
+    const exact = findCities(term).filter((c) =>
+      [c.name, c.id, ...c.search.split(" ").slice(0, 2)].includes(term),
+    );
+    const first = box.querySelector("a");
+    if (
+      exact.length === 1 &&
+      (!first?.hash.startsWith("#province") || field.value.endsWith("市"))
+    )
+      location.hash = jump(exact[0].name);
+    else if (
+      first &&
+      (box.children.length === 1 ||
+        (first.hash.startsWith("#province") &&
+          provinceNames.get(first.hash.split("/")[1])?.replace(/省$/, "") ===
+            term))
+    )
+      first.click();
+    else first?.focus();
+  };
+  get("lookup").onkeydown = (e) => {
+    if (e.key === "Escape") {
+      field.focus();
+      box.hidden = true;
+    }
+    if (e.key === "ArrowDown" && !box.hidden) {
+      e.preventDefault();
+      (document.activeElement === field
+        ? box.querySelector("a")
+        : (document.activeElement?.nextElementSibling as HTMLElement)
+      )?.focus();
+    }
+  };
+  get("lookup").addEventListener("focusout", (e) => {
+    if (!get("lookup").contains(e.relatedTarget as Node)) box.hidden = true;
+  });
+  field.onfocus = search;
+  if (selected && matchMedia("(max-width:760px)").matches) {
+    const sheet = get("places");
+    const dialog = document.createElement("dialog");
+    dialog.setAttribute("aria-label", selected);
+    main.append(dialog);
+    dialog.append(sheet);
+    dialog.oncancel = () => {
+      location.hash = "home";
+    };
+    dialog.onclick = (e) => {
+      if (e.target === dialog) location.hash = "home";
+    };
+    dialog.showModal();
+  }
+}
+function overview(n: string) {
+  focus = n;
+  const c = byName.get(n)!,
+    r = rule(n),
+    v = benefit(r, 60);
+  const period = v.duration ? v.duration + " 个月" : "待核实";
+  main.innerHTML = `<div class="bar crumb"><div><a href="#home">全国</a> / <a href="${isMetro(c.id.slice(0, 2)) ? "#home" : provinceLink(c.id.slice(0, 2))}">${c.province}</a> / ${c.name}</div><a href="#home">切换城市</a></div>
+ <div id="report"><div class="bar"><h1>${n}五险一金</h1><small>政策快照 ${snapshot}</small></div>
+ <section class="summary"><div class="metrics"><div>首月失业金<b>${money(v.rate)}</b></div><div>领取期限<b>${period}</b></div><div>职工医保代缴<b>${period}</b></div></div>
+ <div class="bar"><small>累计缴满 5 年、首次申领示例。医保代缴随实际领金期。</small><a class="btn" href="#job/${c.id}">按我的缴费经历计算</a></div></section>
+ ${topics(n)}</div>
+ <div class="buttons"><a href="#detail/${c.id}">历史标准及医保明细</a><a href="#compare" id="add">加入对比</a></div>${actions()}`;
+  get("add").onclick = () => {
+    if (!selected.includes(n)) selected = [n, ...selected].slice(0, 5);
+  };
   bindActions();
 }
 function render() {
@@ -722,17 +890,25 @@ function render() {
   )
     history.replaceState(null, "", "#home");
   const [page, id] = location.hash.slice(1).split("/");
+  const item = cities.find((c) => c.id === id);
+  if (item) focus = item.name;
+  document.title =
+    item && page === "city"
+      ? item.name + "五险一金 · 裁员后指南"
+      : "被裁员后，五险一金怎么办？";
   get("nav").innerHTML = Object.entries(nav)
     .map(
       ([k, t]) =>
-        `<a class="${(page === "city" ? "cities" : page || "home") === k ? "active" : ""}" href="#${k}">${t}</a>`,
+        `<a class="${(page === "city" ? "cities" : page || "home") === k ? "active" : ""}" href="#${k}${k === "job" && item ? "/" + item.id : ""}">${t}</a>`,
     )
     .join("");
-  const item = cities.find((c) => c.id === id);
-  if (page === "city" && item) city(item.name);
+  if (page === "city" && item) overview(item.name);
+  else if (page === "detail" && item) city(item.name);
+  else if (page === "province" && provinceNames.has(id)) home(id);
   else if (page === "cities") directory();
-  else if (page === "job") job();
-  else if (page === "compare") compare();
+  else if (page === "job") {
+    job();
+  } else if (page === "compare") compare();
   else if (page === "guide") guide();
   else if (page === "care") care();
   else home();

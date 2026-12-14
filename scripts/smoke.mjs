@@ -21,6 +21,7 @@ try {
     await check();
     await page.fill("#query", "guangzhou");
     await page.click("#list a");
+    await page.click('a[href="#detail/440100"]:visible');
     await page.waitForSelector("#date");
     await check();
     assert.match(await page.innerText("#history"), /2,412/);

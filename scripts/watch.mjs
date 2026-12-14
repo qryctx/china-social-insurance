@@ -1,3 +1,5 @@
+import provinces from "../data/unemployment/provinces.json" with { type: "json" };
+import bridge from "../data/medical/bridge.json" with { type: "json" };
 import rights from "../data/rights.json" with { type: "json" };
 import local from "../data/unemployment/index.json" with { type: "json" };
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -10,7 +12,9 @@ const next = { ...old },
   report = [];
 for (const c of [
   ...rights,
-  ...Object.entries(local).map(([title, r]) => ({ title, ...r })),
+  ...[local, provinces, bridge]
+    .flatMap((data) => Object.entries(data))
+    .map(([title, r]) => ({ title, ...r })),
 ]) {
   if (
     c.end &&
@@ -37,6 +41,12 @@ for (let i = 0; i < urls.length; i += 5)
           const html = new TextDecoder()
             .decode(body)
             .replace(/<\/?(?:span|em|strong|b)\b[^>]*>/gi, "");
+          if (
+            /<title[^>]*>[^<]*(?:访问被拦截|访问受限|页面不存在|404 Not Found|验证码)/i.test(
+              html,
+            )
+          )
+            throw Error("页面不可读，需人工核查");
           const hits = [
             ...new Set(
               [

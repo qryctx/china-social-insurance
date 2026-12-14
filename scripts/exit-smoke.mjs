@@ -18,19 +18,46 @@ try {
         ),
       );
 
-    await p.waitForSelector(".benefit");
-    assert.equal(await p.inputValue("#region"), "广州");
-    assert.equal(await p.locator(".benefit").count(), 6);
-    assert.equal(await p.locator(".benefit>.row").count(), 24);
-    assert.doesNotMatch(await p.innerText("main"), /仲裁|离职赔偿|个税/);
+    await p.waitForSelector("#place");
     await check();
-    for (const n of ["上海", "北京", "深圳", "阿坝藏族羌族自治州", "广州"]) {
-      if (!(await p.locator("#region option").filter({ hasText: n }).count()))
-        continue;
-      await p.selectOption("#region", n);
-      await check();
+    await p.locator(".map img").evaluate((i) => i.decode());
+    assert.equal(await p.locator(".map polygon").count(), 31);
+    assert(
+      await p.locator(".map").evaluate((el) => {
+        el.scrollIntoView({ block: "center" });
+        return [...el.querySelectorAll("polygon")].every((poly) => {
+          const r = poly.getBoundingClientRect();
+          for (let y = r.top + 0.5; y < r.bottom; y++)
+            for (let x = r.left + 0.5; x < r.right; x++)
+              if (document.elementFromPoint(x, y) === poly) return true;
+          return false;
+        });
+      }),
+    );
+    const map = await p.locator(".map").boundingBox();
+    await p.mouse.click(
+      map.x + map.width * 0.601,
+      map.y + (map.height * 570) / 702,
+    );
+    await p.waitForSelector("#places.picked");
+    if (width === 390) assert(await p.isVisible("dialog[open]"));
+    await p.click('#places a[href="#city/440100"]');
+    await p.waitForSelector(".benefit");
+    assert.equal(await p.locator(".benefit").count(), 6);
+    assert.equal(await p.locator(".benefit[open]").count(), 0);
+    assert.match(await p.innerText(".summary"), /2,412/);
+    await check();
+    await p.goBack();
+    await p.waitForSelector("#places.picked");
+    await p.click('#places a[href="#home"]');
+    await p.waitForSelector("#places:not(.picked)");
+    for (const q of ["广州", "广州市", "guangzhou", "gz", "440100"]) {
+      await p.fill("#place", q);
+      await p.waitForSelector('#matches a[href="#city/440100"]');
     }
-    await p.click('#nav a[href="#job"]');
+    await p.press("#place", "Enter");
+    await p.waitForSelector(".benefit");
+    await p.click(".summary .btn");
     await p.click("#new");
     for (const [idx, n, start, end] of [
       [0, "北京", "2022-06", "2024-12"],
@@ -73,7 +100,7 @@ try {
         location.hash = h;
       }, hash);
       await p.waitForURL("**/#home");
-      await p.waitForSelector("#region");
+      await p.waitForSelector("#place");
     }
     assert.deepEqual(errors, []);
     console.log("PASS", width);

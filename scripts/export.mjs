@@ -148,3 +148,18 @@ for (const [name, p] of Object.entries(provinces)) {
 }
 for (const p of Object.values(unemployment))
   if (p.rates) assert(p.start && p.verified && p.rates.every((r) => r > 0));
+
+for (const name of Object.keys(bridge))
+  assert(
+    regions.some((c) => c.name === name || c.province === name),
+    name,
+  );
+for (const c of [
+  ...Object.values(bridge),
+  ...Object.values(provinces),
+  ...Object.values(unemployment),
+]) {
+  assert(c.verified && c.verified <= snapshot);
+  if (c.start && c.end) assert(c.start <= c.end);
+  if (c.termSource) assert(c.refs.split(" ").includes(c.termSource));
+}
