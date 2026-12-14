@@ -1,5 +1,14 @@
 export const snapshot = "2026-12-14";
 export type Rule = {
+  formula?: {
+    min: number;
+    max: number;
+    percent: number[];
+    minSource: string;
+    maxSource: string;
+    percentSource: string;
+  };
+  average?: number;
   tiers?: Record<string, number[]>;
   excludeTerm?: boolean;
   currentOnly?: boolean;
@@ -87,6 +96,18 @@ export function benefit(rule: Rule | undefined, m: number, date = snapshot) {
   const old = rule?.history?.find(
     ([start, end]) => start <= date && date <= end,
   );
+  const spec = rule?.formula,
+    avg = rule?.average;
+  const percent = spec?.percent[Math.min(2, Math.floor(m / 120))];
+  const formulaRate =
+    spec &&
+    percent &&
+    avg &&
+    Number.isFinite(avg) &&
+    avg > 0 &&
+    spec.min <= spec.max
+      ? Math.min(spec.max, Math.max(spec.min, Math.round(avg * percent) / 100))
+      : null;
   const rates = rule?.rates;
   const active =
     !blocked &&
@@ -96,9 +117,11 @@ export function benefit(rule: Rule | undefined, m: number, date = snapshot) {
     date <= (rule?.end || snapshot);
   const rate =
     old?.[2] ??
-    (active && rates
-      ? rates[Math.min(rates.length - 1, Math.floor(m / 60))]
-      : null);
+    (active && formulaRate !== null
+      ? formulaRate
+      : active && rates
+        ? rates[Math.min(rates.length - 1, Math.floor(m / 60))]
+        : null);
   const total =
     duration && rate
       ? Math.min(12, duration) * rate +

@@ -161,6 +161,18 @@ writeFileSync(
 );
 
 for (const [n, p] of Object.entries({ ...provinces, ...unemployment })) {
+  if (p.formula) {
+    const f = p.formula;
+    assert(
+      p.start &&
+        f.min > 0 &&
+        f.min <= f.max &&
+        f.percent.length === 3 &&
+        f.percent.every((n) => n > 0 && n <= 100),
+    );
+    for (const ref of [f.minSource, f.maxSource, f.percentSource])
+      assert(sources[ref] && p.refs.split(" ").includes(ref));
+  }
   if (p.currentOnly) assert(p.start == null && p.verified, n);
   for (const [i, [from, to, amount, ref]] of (p.history || []).entries()) {
     assert(from <= to && amount > 0 && sources[ref], n);

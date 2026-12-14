@@ -314,7 +314,7 @@
   },
   "湖北省": {
     "note": "满1年3个月，每增加1年增2个月。第9年须向经办机构核定。 按区域为2160、1917、1773元/月。",
-    "refs": "term湖北 hbPay",
+    "refs": "term湖北 hbPay hbTable",
     "verified": "2026-12-14",
     "termSource": "term湖北",
     "term": [

@@ -65,6 +65,10 @@ try {
       checked++;
     }
   }
+  await page.evaluate(() => (location.hash = "city/320100"));
+  await page.fill("#zone input.avg","4000");
+  await page.locator("#zone input.avg").blur();
+  assert.match(await page.innerText("#numbers"), /1,800/);
   assert.deepEqual(errors, []);
   console.log(
     "PASS",

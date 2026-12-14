@@ -44,9 +44,15 @@ let query = "",
 const rawRule = (name: string) =>
   resolvePolicy(local[name], provincial[byName.get(name)!.province]);
 const zones = new Map<string, string>();
-const rule = (name: string) => chooseTier(rawRule(name), zones.get(name) || "");
+const bases = new Map<string, number>();
+function rule(name: string) {
+  const r = chooseTier(rawRule(name), zones.get(name) || "");
+  return r?.formula ? { ...r, average: bases.get(name) } : r;
+}
 function zonePicker(name: string, m: number) {
   const r = rawRule(name);
+  if (r?.formula)
+    return `<label>${name} · 失业前12个月平均缴费基数（元）<input class="avg" type="number" inputmode="decimal" min="0.01" step="0.01" data-city="${name}" value="${bases.get(name) ?? ""}" placeholder="填写后计算" /></label>`;
   if (!r?.tiers) return "";
   const values = Object.keys(r.tiers)
     .map((k) => benefit(chooseTier(r, k), m).rate)
@@ -57,6 +63,17 @@ function zonePicker(name: string, m: number) {
   return `<label>${name}参保辖区 <select class="tier" data-city="${name}"><option value="">请选择 ${range}</option>${options(Object.keys(r.tiers), zones.get(name))}</select></label>`;
 }
 function bindZones(fn: () => void) {
+  for (const el of main.querySelectorAll<HTMLInputElement>(".avg")) {
+    el.onchange = () => {
+      const name = el.dataset.city!;
+      if (el.value && !el.validity.valid) {
+        bases.delete(name);
+        el.reportValidity();
+      } else if (!el.value) bases.delete(name);
+      else bases.set(name, el.valueAsNumber);
+      fn();
+    };
+  }
   for (const el of main.querySelectorAll<HTMLSelectElement>("select.tier"))
     el.onchange = () => {
       zones.set(el.dataset.city!, el.value);
@@ -551,16 +568,19 @@ function topics(n: string, personal = false, count = 0, stop = "") {
           : "") + p.amount;
   const b = benefit(r, count);
   const duration = personal && !stop && b.duration ? b.duration + "个月" : "";
-  const rateText = stop
-    ? "未计算"
-    : b.rate
-      ? "首月 " +
-        money(b.rate) +
-        (b.duration
-          ? "，可领 " + b.duration + " 个月，合计 " + money(b.total)
-          : "，期限待核实")
-      : "当地金额待核实" +
-        (b.duration ? "，" + "可领 " + b.duration + " 个月" : "");
+  const rateText =
+    r?.formula && !r.average && !stop
+      ? "请补充失业前12个月平均缴费基数，月金额暂不计算。"
+      : stop
+        ? "未计算"
+        : b.rate
+          ? "首月 " +
+            money(b.rate) +
+            (b.duration
+              ? "，可领 " + b.duration + " 个月，合计 " + money(b.total)
+              : "，期限待核实")
+          : "当地金额待核实" +
+            (b.duration ? "，" + "可领 " + b.duration + " 个月" : "");
   const birth = localCards.find(
     (c) => c.area !== "全国" && c.topic === "生育保险" && active(c),
   );
@@ -1002,12 +1022,17 @@ function overview(n: string) {
     for (const btn of main.querySelectorAll<HTMLButtonElement>("[data-y]"))
       btn.setAttribute("aria-pressed", String(+btn.dataset.y! * 12 === m));
     const r = rule(n);
-    get("zone").innerHTML = zonePicker(n, m);
+    if (!r?.formula || !get("zone").children.length)
+      get("zone").innerHTML = zonePicker(n, m);
     bindZones(() => update(m));
     const b = benefit(r, m),
       short = m < 12;
     const yuan = (v: number | null) =>
-      v == null ? "待核实" : "¥" + v.toLocaleString("zh-CN");
+      v == null
+        ? r?.formula && !r.average
+          ? "待填基数"
+          : "待核实"
+        : "¥" + v.toLocaleString("zh-CN");
     const metric = (label: string, v: string) =>
       `<div>${label}<b class="${v === "待核实" ? "pending" : ""}">${v}</b></div>`;
     get("context").textContent =
@@ -1021,6 +1046,12 @@ function overview(n: string) {
       : `<div class="metrics">${metric("首月失业金", yuan(b.rate))}${metric("领取期限", b.duration ? b.duration + " 个月" : "待核实")}${metric("预计合计", yuan(b.total))}</div><p>领金期间由失业保险基金代缴职工医保${b.duration ? " " + b.duration + " 个月" : ""}。</p>`;
     get("formula").textContent =
       "按非本人意愿失业、已办理失业登记且有求职要求估算。跨省或曾申领请用完整测算。" +
+      (r?.formula && r.average
+        ? money(r.average) +
+          " × " +
+          r.formula.percent[Math.min(2, Math.floor(m / 120))] +
+          "%，按上下限调整后计算。"
+        : "") +
       (b.total && b.duration
         ? money(b.rate) +
           " × " +
@@ -1032,6 +1063,12 @@ function overview(n: string) {
           money(b.total)
         : "");
     const info = quickInfo(b, m);
+    if (r?.formula && !r.average && m >= 12) {
+      info[0][0] =
+        "请填写平均缴费基数，" +
+        (b.duration ? `可领 ${b.duration} 个月` : "期限待核实");
+      info[0][1] = info[0][0];
+    }
     for (const [i, row] of info.entries()) {
       items[i].querySelector("summary span")!.textContent = row[0];
       items[i].querySelector(".row span")!.textContent = row[1];
