@@ -243,9 +243,9 @@
   },
   "云南省": {
     "note": "满1至6年分别领2、4、7、10、13、15个月，此后每年增加1个月，最长24个月。按全省一类最低工资2270元的90%推算。",
-    "refs": "term云南 ynFormula ynPay",
+    "refs": "yn20 ynFormula ynPay",
     "verified": "2026-12-14",
-    "termSource": "term云南",
+    "termSource": "yn20",
     "term": [
       2,
       4,
