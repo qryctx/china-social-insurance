@@ -591,7 +591,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
     (c) => applies(fund, c) && c.topic === "住房公积金",
   );
   const extraction = funds.find(
-    (c) => c.area === fund && c.title === "离职提取条件" && active(c),
+    (c) => c.area !== "全国" && c.title === "离职提取条件" && active(c),
   );
   const canEstimate = funds.some((c) => c.area === fund && active(c));
   const timing =
