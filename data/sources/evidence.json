@@ -159,5 +159,117 @@
     "agency": "广州市财政局",
     "start": "2026-01-01",
     "verified": "2026-12-14"
+  },
+  "heReg": {
+    "area": "河北省",
+    "article": "冀人社规〔2022〕9号第34、35、81条",
+    "start": "2023-01-01",
+    "agency": "河北省人力资源和社会保障厅",
+    "verified": "2026-12-14"
+  },
+  "heNotice": {
+    "area": "河北省",
+    "article": "附件《河北省失业保险省级统筹经办规程》",
+    "start": "2023-01-01",
+    "agency": "河北省人力资源和社会保障厅",
+    "verified": "2026-12-14"
+  },
+  "heStart": {
+    "area": "河北省",
+    "article": "省级统筹实施时间",
+    "start": "2023-01-01",
+    "agency": null,
+    "verified": "2026-12-14"
+  },
+  "hePay": {
+    "area": "河北省",
+    "article": "最低工资联动比例90%",
+    "start": "2024-07-01",
+    "agency": null,
+    "verified": "2026-12-14"
+  },
+  "heWage": {
+    "area": "河北省",
+    "article": "冀人社字〔2025〕137号第一项",
+    "start": "2025-12-01",
+    "agency": "河北省人力资源和社会保障厅",
+    "verified": "2026-12-14"
+  },
+  "guiTerm": {
+    "area": "贵州省",
+    "article": "第二项领取月数对照表",
+    "start": null,
+    "agency": "贵州省人力资源和社会保障厅",
+    "verified": "2026-12-14"
+  },
+  "guiGuide": {
+    "area": "贵州省",
+    "article": "第一、二项",
+    "start": null,
+    "agency": "贵州省人力资源和社会保障厅",
+    "verified": "2026-12-14"
+  },
+  "guiPay": {
+    "area": "贵州省",
+    "article": "全省统一标准及调整时间",
+    "start": "2025-02-01",
+    "agency": "贵州省人力资源和社会保障厅",
+    "verified": "2026-12-14"
+  },
+  "guiOld": {
+    "area": "贵州省",
+    "article": "黔人社通〔2023〕4号",
+    "start": "2023-02-01",
+    "agency": null,
+    "verified": "2026-12-14"
+  },
+  "guiMax": {
+    "area": "贵州省",
+    "article": "法定上限与再次失业",
+    "start": null,
+    "agency": "贵州省人力资源和社会保障厅",
+    "verified": "2026-12-14"
+  },
+  "he石家庄": {
+    "area": "石家庄市",
+    "article": "2025年12月起的辖区表",
+    "start": "2025-12-01",
+    "agency": null,
+    "verified": "2026-12-14"
+  },
+  "he保定": {
+    "area": "保定市",
+    "article": "2025年12月起的辖区表",
+    "start": "2025-12-01",
+    "agency": null,
+    "verified": "2026-12-14"
+  },
+  "he廊坊": {
+    "area": "廊坊市",
+    "article": "2025年12月起的辖区表",
+    "start": "2025-12-01",
+    "agency": null,
+    "verified": "2026-12-14"
+  },
+  "he邯郸": {
+    "area": "邯郸市",
+    "article": "2025年12月起的辖区表",
+    "start": "2025-12-01",
+    "agency": null,
+    "verified": "2026-12-14"
+  },
+  "btShift": {
+    "area": "新疆生产建设兵团",
+    "article": "兵人社函〔2022〕65号第一项",
+    "agency": null,
+    "verified": "2026-12-14",
+    "start": null
+  },
+  "btCare26": {
+    "area": "新疆生产建设兵团",
+    "article": "第一条第三项、第二条及执行期限",
+    "agency": null,
+    "verified": "2026-12-14",
+    "start": "2026-01-01"
   }
 }

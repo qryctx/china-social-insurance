@@ -27,18 +27,22 @@ export const contact = [
   "工伤保险经办机构",
   "缴存地公积金中心",
 ];
+// 兵团师市沿用新疆行政索引，待遇按实际参保体系匹配。
+export function policyArea(c: (typeof regions)[number]) {
+  return c.id.startsWith("659") ? "新疆生产建设兵团" : c.province;
+}
 export function applies(c: (typeof regions)[number], area: string) {
   return (
     area === c.name ||
-    area === c.province ||
+    area === policyArea(c) ||
     (area === "广东" && c.province === "广东省")
   );
 }
 export function inventory(c: (typeof regions)[number]) {
   const n = c.name,
-    p = c.province,
+    p = policyArea(c),
     u = (local as unknown as Record<string, Rule>)[n],
-    v = (provinces as Record<string, Rule>)[p];
+    v = (provinces as unknown as Record<string, Rule>)[p];
   const rule = resolvePolicy(u, v),
     b = benefit(rule, 60);
   const fields = [
@@ -49,13 +53,15 @@ export function inventory(c: (typeof regions)[number]) {
     c.pool || "",
   ];
   const reasons = [
-    rule?.tiers
-      ? "按区县分档，需选择参保辖区"
-      : rule?.formula
-        ? "需输入个人平均缴费基数"
-        : n === "苏州"
-          ? "需个人缴费基数及当期上下限"
-          : "需核参保地档位或现行标准",
+    rule?.wageOnly
+      ? "需先核实参保地最低工资档次"
+      : rule?.tiers
+        ? "按区县分档，需选择参保辖区"
+        : rule?.formula
+          ? "需输入个人平均缴费基数"
+          : n === "苏州"
+            ? "需个人缴费基数及当期上下限"
+            : "需核参保地档位或现行标准",
     rule?.excludeTerm
       ? "兵团期限须单独核对"
       : n === "天津"

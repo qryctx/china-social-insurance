@@ -82,7 +82,7 @@ for (const r of regions) {
       r.poolVerified && r.poolRefs.split(" ").every((id) => sources[id]),
       r.name,
     );
-  const u = resolvePolicy(unemployment[r.name], provinces[r.province]),
+  const u = resolvePolicy(unemployment[r.name], provinces[policyArea(r)]),
     m = medical[r.name];
   const b = benefit(u, 60);
   rows.push([
@@ -105,8 +105,8 @@ for (const r of regions) {
       .map((k) => sources[k][1])
       .join(" "),
     u?.verified || m?.verified || null,
-    (bridge[r.name] || bridge[r.province])?.note,
-    (bridge[r.name] || bridge[r.province])?.refs
+    (bridge[r.name] || bridge[policyArea(r)])?.note,
+    (bridge[r.name] || bridge[policyArea(r)])?.refs
       .split(" ")
       .map((k) => sources[k][1])
       .join(" "),
@@ -210,7 +210,7 @@ for (const p of Object.values(unemployment))
 
 for (const name of Object.keys(bridge))
   assert(
-    regions.some((c) => c.name === name || c.province === name),
+    regions.some((c) => c.name === name || policyArea(c) === name),
     name,
   );
 for (const c of [
@@ -223,7 +223,13 @@ for (const c of [
   if (c.termSource) assert(c.refs.split(" ").includes(c.termSource));
 }
 
-import { inventory, labels, counts, contact } from "../src/coverage.ts";
+import {
+  policyArea,
+  inventory,
+  labels,
+  counts,
+  contact,
+} from "../src/coverage.ts";
 const matrix = regions.map(inventory);
 const missing = matrix.flatMap((row, i) =>
   row.flatMap((f, j) =>

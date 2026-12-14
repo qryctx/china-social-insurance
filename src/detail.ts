@@ -1,4 +1,4 @@
-import { applies } from "./coverage.ts";
+import { applies, policyArea } from "./coverage.ts";
 import { current } from "./exit.ts";
 import {
   benefit,
@@ -22,10 +22,10 @@ export const statuses = [
   "历史政策",
 ];
 export function detail(c: (typeof regions)[number]) {
-  const lookup = <T>(d: Record<string, T>) => d[c.name] ?? d[c.province];
+  const lookup = <T>(d: Record<string, T>) => d[c.name] ?? d[policyArea(c)];
   const r = resolvePolicy(
     lookup<Rule>(local as unknown as Record<string, Rule>),
-    lookup<Rule>(provinces as Record<string, Rule>),
+    lookup<Rule>(provinces as unknown as Record<string, Rule>),
   );
   const m = lookup(medical),
     b = lookup(bridge);
@@ -73,6 +73,8 @@ export function detail(c: (typeof regions)[number]) {
     五年直接合计: amount(u.total),
     医保统筹区参考: status(false, c.pool),
     医保代缴: verified(b?.refs, [
+      "heReg",
+      "btCare26",
       "care山东省",
       "care陕西省",
       "care云南省",

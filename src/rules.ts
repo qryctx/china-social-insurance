@@ -11,6 +11,8 @@ export type Rule = {
   average?: number;
   tiers?: Record<string, number[]>;
   excludeTerm?: boolean;
+  wageOnly?: boolean;
+  termCaps?: number[][];
   currentOnly?: boolean;
   status?: string;
   term?: (number | null)[] | string;
@@ -60,6 +62,14 @@ export function resolvePolicy(
     refs: [...new Set((city.refs + " " + province.refs).split(" "))].join(" "),
     note: [city.note, province.note].join(" "),
   };
+}
+// 上限只供展示，不作为实发期或医保代缴期。
+export function termHint(r: Rule | undefined, m: number) {
+  const cap = r?.termCaps?.reduce(
+    (n, [min, limit]) => (m >= min ? limit : n),
+    0,
+  );
+  return cap ? "最长 " + cap + " 个月，实发待核" : "期限待核实";
 }
 export function termMonths(rule: Rule | undefined, m: number) {
   if (rule?.excludeTerm) return null;

@@ -3,7 +3,7 @@ import { detail, statuses } from "./detail.ts";
 import bridgeData from "../data/medical/bridge.json";
 const continuity: Record<string, { note: string; refs: string }> = bridgeData;
 const localBridge = (n: string) =>
-  continuity[n] || continuity[byName.get(n)!.province];
+  continuity[n] || continuity[policyArea(byName.get(n)!)];
 import cities from "../data/regions/index.json";
 import policies from "../data/unemployment/index.json";
 import provinces from "../data/unemployment/provinces.json";
@@ -13,6 +13,7 @@ import common from "../data/sources/national.json";
 import {
   benefit,
   chooseTier,
+  termHint,
   resolvePolicy,
   periods,
   supplement,
@@ -23,7 +24,7 @@ import {
 } from "./rules";
 const byName = new Map(cities.map((c) => [c.name, c]));
 const local = policies as unknown as Record<string, Rule>;
-const provincial = provinces as Record<string, Rule>;
+const provincial = provinces as unknown as Record<string, Rule>;
 const health = medical as unknown as Record<string, Medical>;
 const get = (id: string) => document.getElementById(id)!;
 const input = (id: string) => get(id) as HTMLInputElement;
@@ -44,7 +45,7 @@ let query = "",
   filter = "",
   focus = "广州";
 const rawRule = (name: string) =>
-  resolvePolicy(local[name], provincial[byName.get(name)!.province]);
+  resolvePolicy(local[name], provincial[policyArea(byName.get(name)!)]);
 const zones = new Map<string, string>();
 const bases = new Map<string, number>();
 function rule(name: string) {
@@ -62,7 +63,7 @@ function zonePicker(name: string, m: number) {
   const range = values.length
     ? Math.min(...values) + "–" + Math.max(...values) + " 元/月"
     : "";
-  return `<label>${name}参保辖区 <select class="tier" data-city="${name}"><option value="">请选择 ${range}</option>${options(Object.keys(r.tiers), zones.get(name))}</select></label>`;
+  return `<label>${name}${r.wageOnly ? " · 仅选已核实的参保地最低工资档（非个人工资）" : "参保辖区"} <select class="tier" data-city="${name}"><option value="">请选择 ${range}</option>${options(Object.keys(r.tiers), zones.get(name))}</select></label>`;
 }
 function bindZones(fn: () => void) {
   for (const el of main.querySelectorAll<HTMLInputElement>(".avg")) {
@@ -291,7 +292,7 @@ function compare() {
         `<a href="${jump(n)}">${n} ↗</a>${zonePicker(n, count)}`,
         money(v.rate),
         supplement(n, snapshot, r?.region),
-        v.duration ? v.duration + "个月" : "待核实",
+        v.duration ? v.duration + "个月" : termHint(r, count),
         money(v.total),
         h?.pay,
         h?.out,
@@ -593,7 +594,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
             money(b.rate) +
             (b.duration
               ? "，可领 " + b.duration + " 个月，合计 " + money(b.total)
-              : "，期限待核实")
+              : "，" + termHint(r, count))
           : "当地金额待核实" +
             (b.duration ? "，" + "可领 " + b.duration + " 个月" : "");
   const birth = localCards.find(
@@ -821,6 +822,7 @@ import {
   labels,
   counts,
   applies as matchesArea,
+  policyArea,
 } from "./coverage";
 function pref(key: string, next?: string) {
   try {
@@ -1058,7 +1060,7 @@ function overview(n: string) {
       " · 首次申领估算";
     get("numbers").innerHTML = short
       ? "<p>缴费不满一年，通常不符合首次申领条件。</p>"
-      : `<div class="metrics">${metric("首月失业金", yuan(b.rate))}${metric("领取期限", b.duration ? b.duration + " 个月" : "待核实")}${metric("预计合计", yuan(b.total))}</div><p>领金期间由失业保险基金代缴职工医保${b.duration ? " " + b.duration + " 个月" : ""}。</p>`;
+      : `<div class="metrics">${metric("首月失业金", yuan(b.rate))}${metric("领取期限", b.duration ? b.duration + " 个月" : termHint(r, m))}${metric("预计合计", yuan(b.total))}</div><p>领金期间由失业保险基金代缴职工医保${b.duration ? " " + b.duration + " 个月" : ""}。</p>`;
     get("formula").textContent =
       "按非本人意愿失业、已办理失业登记且有求职要求估算。跨省或曾申领请用完整测算。" +
       (r?.formula && r.average
@@ -1077,7 +1079,7 @@ function overview(n: string) {
           " = " +
           money(b.total)
         : "");
-    const info = quickInfo(b, m);
+    const info = quickInfo(b, m, r);
     if (r?.formula && !r.average && m >= 12) {
       info[0][0] =
         "请填写平均缴费基数，" +
@@ -1119,13 +1121,17 @@ function overview(n: string) {
   update(quick);
   bindActions();
 }
-function quickInfo(b: ReturnType<typeof benefit>, m: number) {
+function quickInfo(
+  b: ReturnType<typeof benefit>,
+  m: number,
+  r: Rule | undefined,
+) {
   if (m < 12)
     return [
       ["缴费不满一年", "通常不符合首次申领条件。"],
       ["请核对停保时间并办理续保", "未按领金资格估算代缴。"],
     ];
-  const period = b.duration ? "可领 " + b.duration + " 个月" : "期限待核实";
+  const period = b.duration ? "可领 " + b.duration + " 个月" : termHint(r, m);
   const cash = "首月 " + money(b.rate) + "，" + period;
   return [
     [cash, cash + "，合计 " + money(b.total)],
