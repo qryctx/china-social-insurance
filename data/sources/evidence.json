@@ -197,10 +197,10 @@
   },
   "guiTerm": {
     "area": "贵州省",
-    "article": "第二项领取月数对照表",
+    "article": "第二项领取月数对照表，第六、七项医保缴费和续保",
     "start": null,
     "agency": "贵州省人力资源和社会保障厅",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   "guiGuide": {
     "area": "贵州省",
@@ -845,6 +845,167 @@
     "agency": "兵团党委、兵团",
     "area": "新疆生产建设兵团",
     "article": "巩固提高统筹层次 · 师市级统筹与推进兵团级统筹，结合2025年师级经办名单核对",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "xjMove15": {
+    "agency": "新疆维吾尔自治区住建厅",
+    "area": "新疆维吾尔自治区（不含兵团）",
+    "article": "第六十八条及释义",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15xjfund": {
+    "agency": "新疆维吾尔自治区住建厅",
+    "area": "新疆维吾尔自治区",
+    "article": "新建规〔2023〕8号第五、七、十、五十二、五十三、六十二条；归集规范第六十八条",
+    "start": "2023-03-01",
+    "verified": "2026-12-15"
+  },
+  "fund15hain": {
+    "agency": "三亚市天涯区政府转载三亚日报",
+    "area": "海南省",
+    "article": "省住房公积金管理局异地转出提示 · 转出条件",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15xzf": {
+    "agency": "城关区人民政府网站转载自治区住建厅解读",
+    "area": "西藏自治区",
+    "article": "提取范围、提取条件和证明材料、网上提取",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15gzfund": {
+    "agency": "赣州市住房公积金管理中心",
+    "area": "赣州",
+    "article": "赣市公积金字〔2026〕3号第四条第四项、第二十及二十二条",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15jnf": {
+    "agency": "济南住房公积金中心",
+    "area": "济南",
+    "article": "一、异地转入；二、异地转出",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15ytf": {
+    "agency": "烟台市住房公积金管理中心",
+    "area": "烟台",
+    "article": "转入条件、特殊说明及办理方式",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15jdf": {
+    "agency": "景德镇市住房公积金管理中心",
+    "area": "景德镇",
+    "article": "住房公积金异地转移接续第四至十一项",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15zyf": {
+    "agency": "张掖市住房公积金管理中心",
+    "area": "张掖",
+    "article": "离职后住房公积金提取问答",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15syg": {
+    "agency": "朝阳市住房公积金管理中心",
+    "area": "朝阳",
+    "article": "第1问",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15whf": {
+    "agency": "威海市大数据局",
+    "area": "威海",
+    "article": "终止劳动关系账户封存满半年提取服务",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15syf": {
+    "agency": "沈阳住房公积金管理中心",
+    "area": "沈阳",
+    "article": "第十三、三十六条",
+    "start": "2025-08-15",
+    "verified": "2026-12-15"
+  },
+  "hlBirth15": {
+    "agency": "黑龙江省医保局",
+    "area": "黑龙江省",
+    "article": "全省18个统筹区发放路径及申领材料",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15lyg": {
+    "agency": "连云港市人民政府网站",
+    "area": "连云港",
+    "article": "第五项 · 与单位解除劳动关系且未重新就业",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15yj": {
+    "agency": "阳江市人民政府门户网站",
+    "area": "阳江",
+    "article": "提取条件、材料及办理地点",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15yz": {
+    "agency": "永州市人民政府网站",
+    "area": "永州",
+    "article": "转移条件第2—5项、异地转移申请材料清单",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15bd": {
+    "agency": "保定市住房公积金管理委员会",
+    "area": "保定",
+    "article": "市房金委字〔2023〕6号第三十七条",
+    "start": "2023-10-13",
+    "verified": "2026-12-15"
+  },
+  "fund15yc": {
+    "agency": "盐城市住房公积金管理中心",
+    "area": "盐城",
+    "article": "第三十三条",
+    "start": "2019-05-01",
+    "verified": "2026-12-15"
+  },
+  "fund15wh": {
+    "agency": "芜湖市住房公积金管理中心",
+    "area": "芜湖",
+    "article": "提取业务第五项 · 离职提取第1至4问",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15tz": {
+    "agency": "泰州市住房公积金管理中心",
+    "area": "泰州",
+    "article": "第十项（二）异地转移",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15la": {
+    "agency": "六安市住房公积金中心",
+    "area": "六安",
+    "article": "第十九条（第25—26页）",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "fund15sjzf": {
+    "agency": "石家庄市住房公积金管理中心",
+    "area": "石家庄",
+    "article": "2026年10月8日市住房公积金管理中心答复",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "term山西": {
+    "agency": "山西省人社厅等五部门",
+    "area": "山西省",
+    "article": "第五项（一）失业保险金、（二）代缴基本医疗保险费及生育保险",
     "start": null,
     "verified": "2026-12-15"
   }

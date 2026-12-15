@@ -55,3 +55,15 @@ test("医保统筹区参考保留独立证据，区分自治区、兵团和省�
     assert.equal(detail(r).医保统筹区参考, "部分核实");
   }
 });
+
+test("公积金转移与销户提取分别核实，自治区提取政策不套用兵团", () => {
+  const local = (name) => detail(regions.find((c) => c.name === name));
+  assert.equal(local("海口").公积金转移, "已核实");
+  assert.equal(local("海口").公积金提取, "待核实");
+  assert.equal(local("喀什地区").公积金提取, "部分核实");
+  assert.equal(local("石河子").公积金提取, "待核实");
+  assert.equal(local("济南").公积金提取, "待核实");
+  const sy = rights.find((r) => r.refs === "fund15syf");
+  assert(current(sy, "2026-12-31"));
+  assert(!current(sy, "2027-01-01"));
+});

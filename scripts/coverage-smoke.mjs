@@ -137,6 +137,24 @@ try {
         /自治区三档/,
       );
   }
+  for (const [name, text] of [
+    ["烟台", "青岛、威海、潍坊或日照"],
+    ["海口", "外省按月连续稳定缴存满半年"],
+    ["赣州", "180天"],
+    ["六安", "异地开户缴存的应办理转移"],
+    ["银川", "仅适用于居民医保"],
+    ["太原", "省本级失业保险参保人员"],
+    ["白杨", "兵团第九师"],
+  ]) {
+    const id = regions.find((c) => c.name === name).id;
+    await page.evaluate((id) => (location.hash = "city/" + id), id);
+    await page.waitForFunction(
+      (text) => document.querySelector(".six")?.textContent.includes(text),
+      text,
+    );
+    if (name === "白杨")
+      assert.doesNotMatch(await page.locator(".six").textContent(), /本中心未结清的公积金或贴息贷款/);
+  }
   assert.deepEqual(errors, []);
   console.log(
     "PASS",

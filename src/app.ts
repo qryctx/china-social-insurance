@@ -687,8 +687,11 @@ function topics(n: string, personal = false, count = 0, stop = "") {
   const funds = cards.filter(
     (c) => applies(fund, c) && c.topic === "住房公积金",
   );
-  const extraction = funds.find(
-    (c) => c.area !== "全国" && c.title === "离职提取条件" && active(c),
+  const fundGuide = funds.find(
+    (c) =>
+      c.area !== "全国" &&
+      ["离职提取条件", "异地转移接续", "灵活就业专户转入"].includes(c.title) &&
+      active(c),
   );
   const canEstimate = funds.some((c) => c.area === fund && active(c));
   const timing =
@@ -813,8 +816,8 @@ function topics(n: string, personal = false, count = 0, stop = "") {
     draw(
       "住房公积金",
       fund + " · 可核查提取或转移，本人余额不计补贴。",
-      (timing ? timing + " " + (extraction?.amount || "") : "") ||
-        extraction?.amount ||
+      (timing ? timing + " " + (fundGuide?.amount || "") : "") ||
+        fundGuide?.amount ||
         (["广州", "北京", "上海"].includes(fund)
           ? "非本市户籍离职未异地续缴，可核查封存满半年提取。"
           : fund === "深圳"
@@ -822,11 +825,11 @@ function topics(n: string, personal = false, count = 0, stop = "") {
             : "当地提取时间与额度待核实。"),
       fund === "广州"
         ? "另有失业提取，男满45岁、女满40岁且连续失业满12个月。"
-        : "先查封存状态、户籍、异地续缴及贷款条件。",
+        : fundGuide?.who || "先查封存状态、户籍、异地续缴及贷款条件。",
       fund === "广州"
         ? "广州公积金微信 → 新增提取 → 非住房性消费提取。已有贷款请核对扣款。"
-        : extraction
-          ? extraction.apply + " " + links(extraction.refs)
+        : fundGuide
+          ? fundGuide.apply + " " + links(fundGuide.refs)
           : "向缴存中心查提取条件，已有贷款按期还款。",
       "rx19",
     ) +
@@ -906,6 +909,7 @@ import {
   applies as matchesArea,
   policyArea,
   conditionalSummary,
+  latestReview,
 } from "./coverage";
 function pref(key: string, next?: string) {
   try {
@@ -1074,7 +1078,7 @@ function overview(n: string) {
   recent.unshift(n);
   recent.splice(5);
   pref("recent", recent.join(","));
-  main.innerHTML = `<div class="bar location"><button id="switch" aria-label="切换城市">${n} <i></i></button><small>政策快照 ${snapshot}</small></div>
+  main.innerHTML = `<div class="bar location"><button id="switch" aria-label="切换城市">${n} <i></i></button><small>失业金快照 ${snapshot}</small></div>
  <h1>被裁员后，五险一金怎么办？</h1>
  <div class="bar"><label for="slider">累计缴纳失业保险</label><strong id="time"></strong></div>
  <input id="slider" type="range" min="0" max="240" step="1"/>
@@ -1236,7 +1240,7 @@ function quickInfo(
   ];
 }
 function stats() {
-  main.innerHTML = `<h1>政策覆盖</h1><p>内地 31 个省级地区 · ${snapshot} 数据快照</p>
+  main.innerHTML = `<h1>政策覆盖</h1><p>内地 31 个省级地区 · 失业金快照 ${snapshot} · 最近补录核实 ${latestReview}</p>
 <div class="fields"><label>省份<select id="area">${options(["全国", ...provinceNames.values()])}</select></label><label>地区<select id="district"></select></label></div>
 <div id="totals"></div><p class="hint">${conditionalSummary()}</p>
 <div class="buttons"><a href="./sources.csv" download>出处 CSV</a><a href="./history.csv" download>历史 CSV</a><a href="./coverage.csv" download>明细 CSV</a><a href="./gaps.csv" download>下载全国缺口 CSV</a><a href="#guide">全国通用规则</a><a href="https://github.com/qryctx/china-social-insurance/commits/main/data/">政策变更记录 ↗</a></div>`;

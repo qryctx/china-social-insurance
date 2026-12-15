@@ -246,6 +246,7 @@ import {
   counts,
   contact,
   conditionalSummary,
+  latestReview,
 } from "../src/coverage.ts";
 const matrix = regions.map(inventory);
 const missing = matrix.flatMap((row, i) =>
@@ -273,7 +274,7 @@ writeFileSync(
 );
 const totals = counts(matrix);
 const summary = `<!-- coverage -->
-${snapshot} 失业金快照 · 内地 31 个省级地区 · ${regions.length} 个查询入口
+失业金快照 ${snapshot} · 最近补录核实 ${latestReview} · 内地 31 个省级地区 · ${regions.length} 个查询入口
 
 | 地方政策 | 覆盖地区 | 比例 |
 |---|---:|---:|

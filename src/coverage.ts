@@ -12,6 +12,11 @@ import cards from "../data/rights.json" with { type: "json" };
 import bridge from "../data/medical/bridge.json" with { type: "json" };
 import local from "../data/unemployment/index.json" with { type: "json" };
 import provinces from "../data/unemployment/provinces.json" with { type: "json" };
+import evidence from "../data/sources/evidence.json" with { type: "json" };
+export const latestReview = Object.values(evidence)
+  .map((e) => e.verified)
+  .sort()
+  .at(-1);
 export const labels = [
   "失业金首月",
   "领取期限",

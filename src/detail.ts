@@ -112,7 +112,7 @@ export function detail(c: (typeof regions)[number]) {
     公积金贷款: verified(fundRefs, ["exit广西壮族自治区"])
       ? status(true)
       : hint(fund, /贷款/),
-    公积金转移: verified(fundRefs, ["exit淮安"])
+    公积金转移: verified(fundRefs, ["exit淮安", "fund15hain", "fund15tz"])
       ? status(true)
       : hint(fund, /转移/),
     地方历史版本:
