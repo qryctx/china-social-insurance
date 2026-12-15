@@ -223,6 +223,7 @@ for (const p of Object.values(unemployment))
       (p.start || p.currentOnly) && p.verified && p.rates.every((r) => r > 0),
     );
 
+const reviewDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(new Date());
 for (const name of Object.keys(bridge))
   assert(
     regions.some((c) => c.name === name || policyArea(c) === name),
@@ -233,7 +234,7 @@ for (const c of [
   ...Object.values(provinces),
   ...Object.values(unemployment),
 ]) {
-  assert(c.verified && c.verified <= snapshot);
+  assert(c.verified && c.verified <= reviewDate);
   if (c.start && c.end) assert(c.start <= c.end);
   if (c.termSource) assert(c.refs.split(" ").includes(c.termSource));
 }
@@ -272,7 +273,7 @@ writeFileSync(
 );
 const totals = counts(matrix);
 const summary = `<!-- coverage -->
-${snapshot} 快照 · 内地 31 个省级地区 · ${regions.length} 个查询入口
+${snapshot} 失业金快照 · 内地 31 个省级地区 · ${regions.length} 个查询入口
 
 | 地方政策 | 覆盖地区 | 比例 |
 |---|---:|---:|

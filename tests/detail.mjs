@@ -27,3 +27,17 @@ test("年度缴费标准只计算已确认档位", () => {
     if (r.area === "内蒙古自治区") assert.equal(pay(5479.5), 1095.9);
   }
 });
+
+test("领金医保代缴与转居民医保等待期分别核对", () => {
+  const fields = (name) => detail(regions.find((c) => c.name === name));
+  for (const name of ["太原", "南昌", "贵阳"]) {
+    assert.equal(fields(name).医保代缴, "已核实");
+    assert.notEqual(fields(name).医保等待期, "已核实");
+  }
+  for (const name of ["银川", "中卫"])
+    assert.equal(fields(name).医保等待期, "已核实");
+  const birth = rights.find((x) => x.refs === "nxBirth15");
+  assert(!current(birth, "2025-12-31"));
+  assert(current(birth, "2026-01-01"));
+  assert(!current(birth, "2031-01-01"));
+});

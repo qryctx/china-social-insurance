@@ -72,6 +72,9 @@ export function detail(c: (typeof regions)[number]) {
     五年直接合计: amount(u.total),
     医保统筹区参考: status(false, c.pool),
     医保代缴: verified(b?.refs, [
+      "term山西",
+      "jxCare15",
+      "guiTerm",
       "heReg",
       "btCare26",
       "care山东省",
@@ -85,7 +88,7 @@ export function detail(c: (typeof regions)[number]) {
       ? status(true)
       : hint(b?.note, /代缴|基金|缴费手续/),
     医保接续: hint(b?.note, /接续|补缴|续保|停保/),
-    医保等待期: verified(b?.refs, ["jlSwitch"])
+    医保等待期: verified(b?.refs, ["jlSwitch", "nxSwitch15"])
       ? status(true)
       : hint(b?.note, /等待期/),
     医保缴费: status(false, m?.pay),
