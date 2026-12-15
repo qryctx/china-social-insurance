@@ -687,12 +687,11 @@ function topics(n: string, personal = false, count = 0, stop = "") {
   const funds = cards.filter(
     (c) => applies(fund, c) && c.topic === "住房公积金",
   );
-  const fundGuide = funds.find(
-    (c) =>
-      c.area !== "全国" &&
-      ["离职提取条件", "异地转移接续", "灵活就业专户转入"].includes(c.title) &&
-      active(c),
-  );
+  const localFunds = funds.filter((c) => c.area !== "全国" && active(c));
+  const fundGuide = fund === "广州" ? undefined :
+    localFunds.find((c) => c.area === fund && c.title === "离职提取条件") ??
+    localFunds.find((c) => c.area === fund) ?? localFunds[0];
+  const fundNational = funds.find((c) => c.area === "全国" && active(c));
   const canEstimate = funds.some((c) => c.area === fund && active(c));
   const timing =
     personal && canEstimate
@@ -819,7 +818,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
           ? "非本市户籍离职未异地续缴，可核查封存满半年提取。"
           : fund === "深圳"
             ? "封存期间可按规定提取，新贷款需正常缴存。"
-            : "当地提取时间与额度待核实。"),
+            : (fundNational?.amount || "") + "当地提取时间与额度待核实。"),
       fund === "广州"
         ? "另有失业提取，男满45岁、女满40岁且连续失业满12个月。"
         : fundGuide?.who || "先查封存状态、户籍、异地续缴及贷款条件。",

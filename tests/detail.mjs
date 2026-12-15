@@ -62,7 +62,9 @@ test("公积金转移与销户提取分别核实，自治区提取政策不套�
   assert.equal(local("海口").公积金提取, "待核实");
   assert.equal(local("喀什地区").公积金提取, "部分核实");
   assert.equal(local("石河子").公积金提取, "待核实");
-  assert.equal(local("济南").公积金提取, "待核实");
+  assert.equal(local("济南").公积金提取, "部分核实");
+  assert.equal(local("济南").公积金离职提取, "待核实");
+  assert.equal(local("石家庄").公积金离职提取, "部分核实");
   const sy = rights.find((r) => r.refs === "fund15syf");
   assert(current(sy, "2026-12-31"));
   assert(!current(sy, "2027-01-01"));
@@ -84,4 +86,17 @@ test("工伤认定、津贴调整和七至十级离职补助分开统计", async
   assert.match(record("天津").amount, /8、6、4、2.*12、9、6、3/);
   assert.match(record("新疆维吾尔自治区").amount, /9、8、7、6.*21、18、15、12/);
   assert.match(record("新疆生产建设兵团").amount, /师市人社/);
+});
+
+test("公积金分开核对缴存、封存、转移和提取，过期停止适用", () => {
+  const local = (name) => detail(regions.find((c) => c.name === name));
+  for (const city of ["南京", "成都", "昆明"]) {
+    assert.equal(local(city).公积金灵活缴存, "已核实");
+  }
+  assert.equal(local("晋城").公积金转移, "已核实");
+  assert.equal(local("福州").公积金封存, "已核实");
+  assert.notEqual(local("福州").公积金提取, "已核实");
+  const hebei = rights.find((r) => r.refs === "localFundfheb");
+  assert(current(hebei, "2029-03-31"));
+  assert(!current(hebei, "2029-04-01"));
 });

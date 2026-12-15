@@ -42,10 +42,8 @@ export function detail(c: (typeof regions)[number]) {
     status(false, str && p.test(str));
   const verified = (refs: string | undefined, keys: string[]) =>
     refs?.split(" ").some((k) => keys.includes(k));
-  const fundRefs = active
-    .filter((x) => x.topic === "住房公积金")
-    .map((x) => x.refs)
-    .join(" ");
+  const funds = active.filter((x) => x.topic === "住房公积金");
+  const fundRefs = funds.map((x) => x.refs).join(" ");
   const fundValid = verified(fundRefs, [
     "exit驻马店",
     "exit淮安",
@@ -106,16 +104,43 @@ export function detail(c: (typeof regions)[number]) {
     生育条件: status(false, birth),
     工伤认定: hint(inj, /认定/),
     工伤离职补助标准: status(
-      active.some((x) => x.topic === "工伤保险" && x.title.includes("离职补助")),
+      active.some(
+        (x) => x.topic === "工伤保险" && x.title.includes("离职补助"),
+      ),
     ),
     工伤医疗补助: hint(inj, /医疗补助/),
     工伤就业补助: hint(inj, /就业补助/),
-    公积金封存: fundValid ? status(true) : hint(fund, /封存/),
+    公积金离职提取: status(
+      fundValid,
+      funds.some((x) =>
+        [
+          "公积金失业提取",
+          "异地户口离职提取",
+          "北京公积金销户",
+          "离职提取条件",
+        ].includes(x.title),
+      ),
+    ),
+    公积金灵活缴存: status(
+      funds.some((x) =>
+        ["转灵活就业缴存", "跨市提取与自愿缴存"].includes(x.title),
+      ),
+    ),
+    公积金封存:
+      fundValid || funds.some((x) => x.title === "封存与转移")
+        ? status(true)
+        : hint(fund, /封存/),
     公积金提取: fundValid ? status(true) : hint(fund, /提取|销户/),
     公积金贷款: verified(fundRefs, ["exit广西壮族自治区"])
       ? status(true)
       : hint(fund, /贷款/),
-    公积金转移: verified(fundRefs, ["exit淮安", "fund15hain", "fund15tz"])
+    公积金转移: verified(fundRefs, [
+      "exit淮安",
+      "fund15hain",
+      "fund15tz",
+      "localFundfjs",
+      "localFundfgd2",
+    ])
       ? status(true)
       : hint(fund, /转移/),
     地方历史版本:

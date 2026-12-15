@@ -410,9 +410,9 @@
     "result": "收到网页"
   },
   "rx19": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "http": "200",
-    "result": "收到网页"
+    "result": "核对重新公布的条例正文"
   },
   "ry4": {
     "date": "2026-12-14",
@@ -2184,6 +2184,121 @@
     "result": "已核对正文"
   },
   "tj12333term": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "fjFundDoc": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundffj": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfheb": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfhb": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfhe": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfln": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfnm": {
+    "date": "2026-12-15",
+    "http": "000",
+    "result": "直连异常，通过检索读取政府网站正文"
+  },
+  "localFundfhl": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfgd2": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfsc2": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfjxn": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundflza": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfnxa": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfgya": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfynn": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfjsu": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfgsa": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfsda": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfhuna": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfsna": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundflv": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "localFundfjs": {
+    "date": "2026-12-15",
+    "http": "200",
+    "result": "已核对正文"
+  },
+  "jsFlex26": {
     "date": "2026-12-15",
     "http": "200",
     "result": "已核对正文"

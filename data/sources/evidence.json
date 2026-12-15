@@ -1169,5 +1169,173 @@
     "article": "2021年领取期限解读，仅交叉核对四档上限，不采用历史金额",
     "start": null,
     "verified": "2026-12-15"
+  },
+  "rx19": {
+    "agency": "国务院",
+    "area": "全国",
+    "article": "国务院令第844号修订，住房公积金管理条例第十五、二十四、二十五、三十一、四十九条",
+    "start": "2026-09-20",
+    "verified": "2026-12-15"
+  },
+  "fjFundDoc": {
+    "agency": "福建省住建厅等三部门",
+    "area": "福建省",
+    "article": "闽建〔2024〕2号附件第十八至二十、二十三、三十四及四十八条",
+    "start": "2024-02-01",
+    "verified": "2026-12-15"
+  },
+  "localFundffj": {
+    "agency": "福建省住建厅等三部门",
+    "area": "福建省",
+    "article": "闽建〔2024〕2号第十八至二十、二十三、三十四及四十八条",
+    "start": "2024-02-01",
+    "verified": "2026-12-15"
+  },
+  "localFundfheb": {
+    "agency": "河北省住房和城乡建设厅",
+    "area": "河北省",
+    "article": "冀建法改〔2024〕3号第十七、三十至三十二、三十四、四十七、五十七至五十八条",
+    "start": "2024-04-01",
+    "verified": "2026-12-15"
+  },
+  "localFundfhb": {
+    "agency": "湖北省人民政府",
+    "area": "湖北省",
+    "article": "省政府令第272号第十四、四十一条",
+    "start": "2005-02-01",
+    "verified": "2026-12-15"
+  },
+  "localFundfhe": {
+    "agency": "河南省人大常委会",
+    "area": "河南省",
+    "article": "第十九条、第二十七至二十八条",
+    "start": "2004-10-01",
+    "verified": "2026-12-15"
+  },
+  "localFundfln": {
+    "agency": "辽宁省人民政府",
+    "area": "辽宁省",
+    "article": "省政府令第81号，2019年修正文本第八、十五条",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "localFundfnm": {
+    "agency": "内蒙古自治区人民政府办公厅",
+    "area": "内蒙古自治区",
+    "article": "内政办发〔2022〕92号第二十三至二十五条",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "localFundfhl": {
+    "agency": "黑龙江省住房和城乡建设厅",
+    "area": "黑龙江省",
+    "article": "第二、六、三十七条",
+    "start": "2020-05-01",
+    "verified": "2026-12-15"
+  },
+  "localFundfgd2": {
+    "agency": "河源市政府公开平台",
+    "area": "广东省",
+    "article": "全省21市接入全国异地转移接续平台及转入申请流程",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "localFundfsc2": {
+    "agency": "盘锦市住建局网站转载四川年度报告报道",
+    "area": "四川省",
+    "article": "四川21个市州均已开展灵活缴存业务",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "localFundfjxn": {
+    "agency": "江西省住房和城乡建设厅等",
+    "area": "江西省",
+    "article": "创新推进缴存扩面 · 全省设区市已建立灵活就业人员缴存制度",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "localFundflza": {
+    "agency": "兰州市政务服务网",
+    "area": "兰州",
+    "article": "2026住房公积金年度缴存基数和缴存比例",
+    "start": "2026-07-01",
+    "verified": "2026-12-15"
+  },
+  "localFundfnxa": {
+    "agency": "宁夏回族自治区工业和信息化厅网站",
+    "area": "银川",
+    "article": "银川市试点及灵活就业人员业务渠道",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "localFundfgya": {
+    "agency": "中国就业网转载人民网",
+    "area": "贵阳",
+    "article": "贵阳贵安灵活就业人员住房公积金管理办法（暂行）解读 · 终止缴存",
+    "start": "2024-01-01",
+    "verified": "2026-12-15"
+  },
+  "localFundfynn": {
+    "agency": "云南省住房城乡建设厅等",
+    "area": "云南省",
+    "article": "全面推进灵活就业人员缴存住房公积金制度 · 昆明及其余15个州市",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "localFundfjsu": {
+    "agency": "江苏省新闻发布平台",
+    "area": "江苏省",
+    "article": "2025年8月发布会，省内13个设区市政策覆盖说明",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "localFundfgsa": {
+    "agency": "甘肃政务服务网转载甘肃日报",
+    "area": "甘肃省",
+    "article": "全省16家中心对接灵活就业人员缴存模块",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "localFundfsda": {
+    "agency": "山东省住房城乡建设厅等",
+    "area": "山东省",
+    "article": "全面优化跨域使用政策 · 异地缴存互贷互认",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "localFundfhuna": {
+    "agency": "湖南省住房城乡建设厅等",
+    "area": "湖南省",
+    "article": "优化住房公积金使用政策及跨省通办",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "localFundfsna": {
+    "agency": "陕西省住建厅等",
+    "area": "陕西省",
+    "article": "陕建发〔2025〕61号，报告第11至12页，住房公积金政策调整",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "localFundflv": {
+    "agency": "吕梁市住房公积金管理中心",
+    "area": "吕梁",
+    "article": "政策调整 · 灵活就业人员缴存使用实施细则（暂行）",
+    "start": null,
+    "verified": "2026-12-15"
+  },
+  "localFundfjs": {
+    "agency": "晋城市住房公积金管理委员会",
+    "area": "晋城",
+    "article": "第十九、二十一条",
+    "start": "2023-07-30",
+    "verified": "2026-12-15"
+  },
+  "jsFlex26": {
+    "agency": "江苏省住房和城乡建设厅转载交汇点",
+    "area": "江苏省",
+    "article": "2026年8月7日 · 13个设区市均已开放灵活就业人员缴存通道",
+    "start": null,
+    "verified": "2026-12-15"
   }
 }

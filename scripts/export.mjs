@@ -280,7 +280,7 @@ const summary = `<!-- coverage -->
 |---|---:|---:|
 ${totals.map((n, i) => `| ${labels[i]} | ${n} | ${((100 * n) / regions.length).toFixed(1)}% |`).join("\n")}
 
-${conditionalSummary()}其余险种按至少一项地方规则计，统筹区为普通地方职工参考。
+${conditionalSummary()}公积金按至少一项地方规则计，含封存、转移、贷款或自愿缴存。提取资格另核。统筹区仅作参考。
 <!-- /coverage -->`;
 const doc = readFileSync("README.md", "utf8");
 const updated = doc.replace(
