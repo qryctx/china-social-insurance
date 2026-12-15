@@ -41,3 +41,17 @@ test("领金医保代缴与转居民医保等待期分别核对", () => {
   assert(current(birth, "2026-01-01"));
   assert(!current(birth, "2031-01-01"));
 });
+
+test("医保统筹区参考保留独立证据，区分自治区、兵团和省直", () => {
+  const lookup = (name) => regions.find((c) => c.name === name);
+  assert.equal(lookup("济源").pool, "济源产城融合示范区");
+  assert.equal(lookup("白杨").pool, "兵团第九师");
+  assert.equal(lookup("石河子").pool, "兵团第八师");
+  assert.equal(lookup("克拉玛依").pool, "克拉玛依市");
+  for (const r of regions) {
+    if (!r.pool) continue;
+    assert(r.poolVerified && r.poolRefs);
+    assert(r.poolRefs.split(" ").every((id) => sources[id]));
+    assert.equal(detail(r).医保统筹区参考, "部分核实");
+  }
+});

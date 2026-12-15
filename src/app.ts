@@ -299,7 +299,7 @@ function city(n: string) {
     r = rule(n),
     h = health[n];
   main.innerHTML = `<a href="#cities">‹ 城市一览</a>　<a href="${jump(n)}">查看${n}五险一金</a><div class="bar"><h1>${n}</h1><a class="btn" id="add" href="#compare">加入对比</a></div>
- <p class="muted">${c.province}　·　医保统筹区 ${c.pool || "待核实"} ${c.poolRefs ? links(c.poolRefs) : ""}　·　${r ? "部分核实" : "地方政策待核实"}</p>
+ <p class="muted">${c.province}　·　医保统筹区参考 ${c.pool || "待核实"} ${c.poolRefs ? links(c.poolRefs) : ""}　·　${r ? "部分核实" : "地方政策待核实"}</p>
  <section><div class="bar"><h2>失业保险</h2><label>待遇日期 <input type="date" id="date" max="${snapshot}" value="${snapshot}"/></label></div>
  <div id="history"></div><h3>最新收录的地方规定</h3><p>${r?.note || "市级标准待核实，请先查看下方全国申领条件。"}</p>
  ${r?.region === "广东" ? "<p>前4年每满一年领1个月，超过4年每满半年再领1个月，最长24个月。2025年省条例删除按月求职补贴。</p>" : ""}
@@ -771,7 +771,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
       (district.pool
         ? "<p>普通地方职工医保统筹区参考 · " +
           district.pool +
-          "。省直、行业及单列单位请核对参保记录。</p>" +
+          "。省直、行业及单列单位请核对参保记录。此映射不用于计算报销比例。</p>" +
           links(district.poolRefs!)
         : "") + bridge(n),
     ) +

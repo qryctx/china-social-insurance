@@ -105,7 +105,9 @@
     "name": "长春",
     "search": "changchun cc jilinsheng",
     "batch": 2,
-    "pool": null
+    "pool": "长春市",
+    "poolRefs": "poolJL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "230100",
@@ -113,7 +115,9 @@
     "name": "哈尔滨",
     "search": "haerbin heb heilongjiangsheng",
     "batch": 2,
-    "pool": null
+    "pool": "哈尔滨市",
+    "poolRefs": "poolHL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "320100",
@@ -131,7 +135,9 @@
     "name": "杭州",
     "search": "hangzhou hz zhejiangsheng",
     "batch": 2,
-    "pool": null
+    "pool": "杭州市",
+    "poolRefs": "poolZJ15 poolZJ26",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "330200",
@@ -139,7 +145,9 @@
     "name": "宁波",
     "search": "ningbo nb zhejiangsheng",
     "batch": 2,
-    "pool": null
+    "pool": "宁波市",
+    "poolRefs": "poolZJ15 poolZJ26",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "340100",
@@ -177,7 +185,9 @@
     "name": "南昌",
     "search": "nanchang nc jiangxisheng",
     "batch": 2,
-    "pool": null
+    "pool": "南昌市",
+    "poolRefs": "poolJX15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "370100",
@@ -205,7 +215,9 @@
     "name": "郑州",
     "search": "zhengzhou zz henansheng",
     "batch": 2,
-    "pool": null
+    "pool": "郑州市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "420100",
@@ -213,7 +225,9 @@
     "name": "武汉",
     "search": "wuhan wh hubeisheng",
     "batch": 2,
-    "pool": null
+    "pool": "武汉市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "430100",
@@ -231,7 +245,9 @@
     "name": "南宁",
     "search": "nanning nn guangxizhuangzuzizhiqu",
     "batch": 2,
-    "pool": null
+    "pool": "南宁市",
+    "poolRefs": "poolOld15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "460100",
@@ -269,7 +285,9 @@
     "name": "贵阳",
     "search": "guiyang gy guizhousheng",
     "batch": 2,
-    "pool": null
+    "pool": "贵阳市",
+    "poolRefs": "poolGZ15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "530100",
@@ -277,7 +295,9 @@
     "name": "昆明",
     "search": "kunming km yunnansheng",
     "batch": 2,
-    "pool": null
+    "pool": "昆明市",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "540100",
@@ -285,7 +305,9 @@
     "name": "拉萨",
     "search": "lasa ls xizangzizhiqu",
     "batch": 2,
-    "pool": null
+    "pool": "拉萨市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "610100",
@@ -293,7 +315,9 @@
     "name": "西安",
     "search": "xian xa shanxisheng",
     "batch": 2,
-    "pool": null
+    "pool": "西安市",
+    "poolRefs": "poolSN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "620100",
@@ -301,7 +325,9 @@
     "name": "兰州",
     "search": "lanzhou lz gansusheng",
     "batch": 2,
-    "pool": null
+    "pool": "兰州市",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "630100",
@@ -329,7 +355,9 @@
     "name": "乌鲁木齐",
     "search": "wulumuqi wlmq xinjiangweiwuerzizhiqu",
     "batch": 2,
-    "pool": null
+    "pool": "乌鲁木齐市",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "130200",
@@ -767,7 +795,9 @@
     "name": "吉林",
     "search": "jilin jl jilinsheng",
     "batch": 4,
-    "pool": null
+    "pool": "吉林市",
+    "poolRefs": "poolJL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "220300",
@@ -775,7 +805,9 @@
     "name": "四平",
     "search": "siping sp jilinsheng",
     "batch": 4,
-    "pool": null
+    "pool": "四平市",
+    "poolRefs": "poolJL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "220400",
@@ -783,7 +815,9 @@
     "name": "辽源",
     "search": "liaoyuan ly jilinsheng",
     "batch": 4,
-    "pool": null
+    "pool": "辽源市",
+    "poolRefs": "poolJL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "220500",
@@ -791,7 +825,9 @@
     "name": "通化",
     "search": "tonghua th jilinsheng",
     "batch": 4,
-    "pool": null
+    "pool": "通化市",
+    "poolRefs": "poolJL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "220600",
@@ -799,7 +835,9 @@
     "name": "白山",
     "search": "baishan bs jilinsheng",
     "batch": 4,
-    "pool": null
+    "pool": "白山市",
+    "poolRefs": "poolJL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "220700",
@@ -807,7 +845,9 @@
     "name": "松原",
     "search": "songyuan sy jilinsheng",
     "batch": 4,
-    "pool": null
+    "pool": "松原市",
+    "poolRefs": "poolJL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "220800",
@@ -815,7 +855,9 @@
     "name": "白城",
     "search": "baicheng bc jilinsheng",
     "batch": 4,
-    "pool": null
+    "pool": "白城市",
+    "poolRefs": "poolJL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "222400",
@@ -823,7 +865,9 @@
     "name": "延边朝鲜族自治州",
     "search": "yanbianchaoxianzuzizhizhou ybcxzzzz jilinsheng",
     "batch": 4,
-    "pool": null
+    "pool": "延边朝鲜族自治州",
+    "poolRefs": "poolJL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "230200",
@@ -831,7 +875,9 @@
     "name": "齐齐哈尔",
     "search": "qiqihaer qqhe heilongjiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "齐齐哈尔市",
+    "poolRefs": "poolHL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "230300",
@@ -839,7 +885,9 @@
     "name": "鸡西",
     "search": "jixi jx heilongjiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "鸡西市",
+    "poolRefs": "poolHL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "230400",
@@ -847,7 +895,9 @@
     "name": "鹤岗",
     "search": "hegang hg heilongjiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "鹤岗市",
+    "poolRefs": "poolHL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "230500",
@@ -855,7 +905,9 @@
     "name": "双鸭山",
     "search": "shuangyashan sys heilongjiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "双鸭山市",
+    "poolRefs": "poolHL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "230600",
@@ -863,7 +915,9 @@
     "name": "大庆",
     "search": "daqing dq heilongjiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "大庆市",
+    "poolRefs": "poolHL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "230700",
@@ -871,7 +925,9 @@
     "name": "伊春",
     "search": "yichun yc heilongjiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "伊春市",
+    "poolRefs": "poolHL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "230800",
@@ -879,7 +935,9 @@
     "name": "佳木斯",
     "search": "jiamusi jms heilongjiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "佳木斯市",
+    "poolRefs": "poolHL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "230900",
@@ -887,7 +945,9 @@
     "name": "七台河",
     "search": "qitaihe qth heilongjiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "七台河市",
+    "poolRefs": "poolHL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "231000",
@@ -895,7 +955,9 @@
     "name": "牡丹江",
     "search": "mudanjiang mdj heilongjiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "牡丹江市",
+    "poolRefs": "poolHL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "231100",
@@ -903,7 +965,9 @@
     "name": "黑河",
     "search": "heihe hh heilongjiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "黑河市",
+    "poolRefs": "poolHL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "231200",
@@ -911,7 +975,9 @@
     "name": "绥化",
     "search": "suihua sh heilongjiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "绥化市",
+    "poolRefs": "poolHL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "232700",
@@ -919,7 +985,9 @@
     "name": "大兴安岭地区",
     "search": "daxinganlingdiqu dxaldq heilongjiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "大兴安岭地区",
+    "poolRefs": "poolHL15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "320200",
@@ -1047,7 +1115,9 @@
     "name": "温州",
     "search": "wenzhou wz zhejiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "温州市",
+    "poolRefs": "poolZJ15 poolZJ26",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "330400",
@@ -1055,7 +1125,9 @@
     "name": "嘉兴",
     "search": "jiaxing jx zhejiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "嘉兴市",
+    "poolRefs": "poolZJ15 poolZJ26",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "330500",
@@ -1063,7 +1135,9 @@
     "name": "湖州",
     "search": "huzhou hz zhejiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "湖州市",
+    "poolRefs": "poolZJ15 poolZJ26",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "330600",
@@ -1071,7 +1145,9 @@
     "name": "绍兴",
     "search": "shaoxing sx zhejiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "绍兴市",
+    "poolRefs": "poolZJ15 poolZJ26",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "330700",
@@ -1079,7 +1155,9 @@
     "name": "金华",
     "search": "jinhua jh zhejiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "金华市",
+    "poolRefs": "poolZJ15 poolZJ26",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "330800",
@@ -1087,7 +1165,9 @@
     "name": "衢州",
     "search": "quzhou qz zhejiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "衢州市",
+    "poolRefs": "poolZJ15 poolZJ26",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "330900",
@@ -1095,7 +1175,9 @@
     "name": "舟山",
     "search": "zhoushan zs zhejiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "舟山市",
+    "poolRefs": "poolZJ15 poolZJ26",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "331000",
@@ -1103,7 +1185,9 @@
     "name": "台州",
     "search": "taizhou tz zhejiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "台州市",
+    "poolRefs": "poolZJ15 poolZJ26",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "331100",
@@ -1111,7 +1195,9 @@
     "name": "丽水",
     "search": "lishui ls zhejiangsheng",
     "batch": 4,
-    "pool": null
+    "pool": "丽水市",
+    "poolRefs": "poolZJ15 poolZJ26",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "340200",
@@ -1339,7 +1425,9 @@
     "name": "景德镇",
     "search": "jingdezhen jdz jiangxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "景德镇市",
+    "poolRefs": "poolJX15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "360300",
@@ -1347,7 +1435,9 @@
     "name": "萍乡",
     "search": "pingxiang px jiangxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "萍乡市",
+    "poolRefs": "poolJX15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "360400",
@@ -1355,7 +1445,9 @@
     "name": "九江",
     "search": "jiujiang jj jiangxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "九江市",
+    "poolRefs": "poolJX15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "360500",
@@ -1363,7 +1455,9 @@
     "name": "新余",
     "search": "xinyu xy jiangxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "新余市",
+    "poolRefs": "poolJX15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "360600",
@@ -1371,7 +1465,9 @@
     "name": "鹰潭",
     "search": "yingtan yt jiangxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "鹰潭市",
+    "poolRefs": "poolJX15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "360700",
@@ -1379,7 +1475,9 @@
     "name": "赣州",
     "search": "ganzhou gz jiangxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "赣州市",
+    "poolRefs": "poolJX15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "360800",
@@ -1387,7 +1485,9 @@
     "name": "吉安",
     "search": "jian ja jiangxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "吉安市",
+    "poolRefs": "poolJX15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "360900",
@@ -1395,7 +1495,9 @@
     "name": "宜春",
     "search": "yichun yc jiangxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "宜春市",
+    "poolRefs": "poolJX15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "361000",
@@ -1403,7 +1505,9 @@
     "name": "抚州",
     "search": "fuzhou fz jiangxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "抚州市",
+    "poolRefs": "poolJX15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "361100",
@@ -1411,7 +1515,9 @@
     "name": "上饶",
     "search": "shangrao sr jiangxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "上饶市",
+    "poolRefs": "poolJX15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "370300",
@@ -1559,7 +1665,9 @@
     "name": "开封",
     "search": "kaifeng kf henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "开封市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "410300",
@@ -1567,7 +1675,9 @@
     "name": "洛阳",
     "search": "luoyang ly henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "洛阳市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "410400",
@@ -1575,7 +1685,9 @@
     "name": "平顶山",
     "search": "pingdingshan pds henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "平顶山市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "410500",
@@ -1583,7 +1695,9 @@
     "name": "安阳",
     "search": "anyang ay henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "安阳市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "410600",
@@ -1591,7 +1705,9 @@
     "name": "鹤壁",
     "search": "hebi hb henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "鹤壁市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "410700",
@@ -1599,7 +1715,9 @@
     "name": "新乡",
     "search": "xinxiang xx henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "新乡市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "410800",
@@ -1607,7 +1725,9 @@
     "name": "焦作",
     "search": "jiaozuo jz henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "焦作市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "410900",
@@ -1615,7 +1735,9 @@
     "name": "濮阳",
     "search": "puyang py henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "濮阳市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "411000",
@@ -1623,7 +1745,9 @@
     "name": "许昌",
     "search": "xuchang xc henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "许昌市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "411100",
@@ -1631,7 +1755,9 @@
     "name": "漯河",
     "search": "luohe lh henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "漯河市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "411200",
@@ -1639,7 +1765,9 @@
     "name": "三门峡",
     "search": "sanmenxia smx henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "三门峡市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "411300",
@@ -1647,7 +1775,9 @@
     "name": "南阳",
     "search": "nanyang ny henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "南阳市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "411400",
@@ -1655,7 +1785,9 @@
     "name": "商丘",
     "search": "shangqiu sq henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "商丘市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "411500",
@@ -1663,7 +1795,9 @@
     "name": "信阳",
     "search": "xinyang xy henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "信阳市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "411600",
@@ -1671,7 +1805,9 @@
     "name": "周口",
     "search": "zhoukou zk henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "周口市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "411700",
@@ -1679,7 +1815,9 @@
     "name": "驻马店",
     "search": "zhumadian zmd henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "驻马店市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "419001",
@@ -1687,7 +1825,9 @@
     "name": "济源",
     "search": "jiyuan jy henansheng",
     "batch": 4,
-    "pool": null
+    "pool": "济源产城融合示范区",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "420200",
@@ -1695,7 +1835,9 @@
     "name": "黄石",
     "search": "huangshi hs hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "黄石市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "420300",
@@ -1703,7 +1845,9 @@
     "name": "十堰",
     "search": "shiyan sy hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "十堰市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "420500",
@@ -1711,7 +1855,9 @@
     "name": "宜昌",
     "search": "yichang yc hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "宜昌市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "420600",
@@ -1719,7 +1865,9 @@
     "name": "襄阳",
     "search": "xiangyang xy hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "襄阳市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "420700",
@@ -1727,7 +1875,9 @@
     "name": "鄂州",
     "search": "ezhou ez hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "鄂州市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "420800",
@@ -1735,7 +1885,9 @@
     "name": "荆门",
     "search": "jingmen jm hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "荆门市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "420900",
@@ -1743,7 +1895,9 @@
     "name": "孝感",
     "search": "xiaogan xg hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "孝感市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "421000",
@@ -1751,7 +1905,9 @@
     "name": "荆州",
     "search": "jingzhou jz hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "荆州市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "421100",
@@ -1759,7 +1915,9 @@
     "name": "黄冈",
     "search": "huanggang hg hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "黄冈市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "421200",
@@ -1767,7 +1925,9 @@
     "name": "咸宁",
     "search": "xianning xn hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "咸宁市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "421300",
@@ -1775,7 +1935,9 @@
     "name": "随州",
     "search": "suizhou sz hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "随州市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "422800",
@@ -1783,7 +1945,9 @@
     "name": "恩施土家族苗族自治州",
     "search": "enshitujiazumiaozuzizhizhou estjzmzzzz hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "恩施土家族苗族自治州",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "429004",
@@ -1791,7 +1955,9 @@
     "name": "仙桃",
     "search": "xiantao xt hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "仙桃市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "429005",
@@ -1799,7 +1965,9 @@
     "name": "潜江",
     "search": "qianjiang qj hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "潜江市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "429006",
@@ -1807,7 +1975,9 @@
     "name": "天门",
     "search": "tianmen tm hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "天门市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "429021",
@@ -1815,7 +1985,9 @@
     "name": "神农架林区",
     "search": "shennongjialinqu snjlq hubeisheng",
     "batch": 4,
-    "pool": null
+    "pool": "神农架林区",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "430200",
@@ -2143,7 +2315,9 @@
     "name": "柳州",
     "search": "liuzhou lz guangxizhuangzuzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "柳州市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "450300",
@@ -2151,7 +2325,9 @@
     "name": "桂林",
     "search": "guilin gl guangxizhuangzuzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "桂林市",
+    "poolRefs": "poolOld15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "450400",
@@ -2159,7 +2335,9 @@
     "name": "梧州",
     "search": "wuzhou wz guangxizhuangzuzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "梧州市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "450500",
@@ -2167,7 +2345,9 @@
     "name": "北海",
     "search": "beihai bh guangxizhuangzuzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "北海市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "450600",
@@ -2175,7 +2355,9 @@
     "name": "防城港",
     "search": "fangchenggang fcg guangxizhuangzuzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "防城港市",
+    "poolRefs": "poolOld15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "450700",
@@ -2183,7 +2365,9 @@
     "name": "钦州",
     "search": "qinzhou qz guangxizhuangzuzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "钦州市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "450800",
@@ -2191,7 +2375,9 @@
     "name": "贵港",
     "search": "guigang gg guangxizhuangzuzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "贵港市",
+    "poolRefs": "poolOld15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "450900",
@@ -2199,7 +2385,9 @@
     "name": "玉林",
     "search": "yulin yl guangxizhuangzuzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "玉林市",
+    "poolRefs": "poolOld15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "451000",
@@ -2207,7 +2395,9 @@
     "name": "百色",
     "search": "baise bs guangxizhuangzuzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "百色市",
+    "poolRefs": "poolOld15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "451100",
@@ -2215,7 +2405,9 @@
     "name": "贺州",
     "search": "hezhou hz guangxizhuangzuzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "贺州市",
+    "poolRefs": "poolOld15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "451200",
@@ -2223,7 +2415,9 @@
     "name": "河池",
     "search": "hechi hc guangxizhuangzuzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "河池市",
+    "poolRefs": "poolOld15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "451300",
@@ -2231,7 +2425,9 @@
     "name": "来宾",
     "search": "laibin lb guangxizhuangzuzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "来宾市",
+    "poolRefs": "poolOld15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "451400",
@@ -2239,7 +2435,9 @@
     "name": "崇左",
     "search": "chongzuo cz guangxizhuangzuzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "崇左市",
+    "poolRefs": "poolOld15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "460200",
@@ -2627,7 +2825,9 @@
     "name": "六盘水",
     "search": "liupanshui lps guizhousheng",
     "batch": 4,
-    "pool": null
+    "pool": "六盘水市",
+    "poolRefs": "poolGZ15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "520300",
@@ -2635,7 +2835,9 @@
     "name": "遵义",
     "search": "zunyi zy guizhousheng",
     "batch": 4,
-    "pool": null
+    "pool": "遵义市",
+    "poolRefs": "poolGZ15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "520400",
@@ -2643,7 +2845,9 @@
     "name": "安顺",
     "search": "anshun as guizhousheng",
     "batch": 4,
-    "pool": null
+    "pool": "安顺市",
+    "poolRefs": "poolGZ15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "520500",
@@ -2651,7 +2855,9 @@
     "name": "毕节",
     "search": "bijie bj guizhousheng",
     "batch": 4,
-    "pool": null
+    "pool": "毕节市",
+    "poolRefs": "poolGZ15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "520600",
@@ -2659,7 +2865,9 @@
     "name": "铜仁",
     "search": "tongren tr guizhousheng",
     "batch": 4,
-    "pool": null
+    "pool": "铜仁市",
+    "poolRefs": "poolGZ15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "522300",
@@ -2667,7 +2875,9 @@
     "name": "黔西南布依族苗族自治州",
     "search": "qianxinanbuyizumiaozuzizhizhou qxnbyzmzzzz guizhousheng",
     "batch": 4,
-    "pool": null
+    "pool": "黔西南布依族苗族自治州",
+    "poolRefs": "poolGZ15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "522600",
@@ -2675,7 +2885,9 @@
     "name": "黔东南苗族侗族自治州",
     "search": "qiandongnanmiaozudongzuzizhizhou qdnmzdzzzz guizhousheng",
     "batch": 4,
-    "pool": null
+    "pool": "黔东南苗族侗族自治州",
+    "poolRefs": "poolGZ15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "522700",
@@ -2683,7 +2895,9 @@
     "name": "黔南布依族苗族自治州",
     "search": "qiannanbuyizumiaozuzizhizhou qnbyzmzzzz guizhousheng",
     "batch": 4,
-    "pool": null
+    "pool": "黔南布依族苗族自治州",
+    "poolRefs": "poolOld15 poolGZ15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "530300",
@@ -2691,7 +2905,9 @@
     "name": "曲靖",
     "search": "qujing qj yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "曲靖市",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "530400",
@@ -2699,7 +2915,9 @@
     "name": "玉溪",
     "search": "yuxi yx yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "玉溪市",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "530500",
@@ -2707,7 +2925,9 @@
     "name": "保山",
     "search": "baoshan bs yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "保山市",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "530600",
@@ -2715,7 +2935,9 @@
     "name": "昭通",
     "search": "zhaotong zt yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "昭通市",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "530700",
@@ -2723,7 +2945,9 @@
     "name": "丽江",
     "search": "lijiang lj yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "丽江市",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "530800",
@@ -2731,7 +2955,9 @@
     "name": "普洱",
     "search": "puer pe yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "普洱市",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "530900",
@@ -2739,7 +2965,9 @@
     "name": "临沧",
     "search": "lincang lc yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "临沧市",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "532300",
@@ -2747,7 +2975,9 @@
     "name": "楚雄彝族自治州",
     "search": "chuxiongyizuzizhizhou cxyzzzz yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "楚雄彝族自治州",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "532500",
@@ -2755,7 +2985,9 @@
     "name": "红河哈尼族彝族自治州",
     "search": "honghehanizuyizuzizhizhou hhhnzyzzzz yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "红河哈尼族彝族自治州",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "532600",
@@ -2763,7 +2995,9 @@
     "name": "文山壮族苗族自治州",
     "search": "wenshanzhuangzumiaozuzizhizhou wszzmzzzz yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "文山壮族苗族自治州",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "532800",
@@ -2771,7 +3005,9 @@
     "name": "西双版纳傣族自治州",
     "search": "xishuangbannadaizuzizhizhou xsbndzzzz yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "西双版纳傣族自治州",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "532900",
@@ -2779,7 +3015,9 @@
     "name": "大理白族自治州",
     "search": "dalibaizuzizhizhou dlbzzzz yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "大理白族自治州",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "533100",
@@ -2787,7 +3025,9 @@
     "name": "德宏傣族景颇族自治州",
     "search": "dehongdaizujingpozuzizhizhou dhdzjpzzzz yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "德宏傣族景颇族自治州",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "533300",
@@ -2795,7 +3035,9 @@
     "name": "怒江傈僳族自治州",
     "search": "nujianglisuzuzizhizhou njlszzzz yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "怒江傈僳族自治州",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "533400",
@@ -2803,7 +3045,9 @@
     "name": "迪庆藏族自治州",
     "search": "diqingzangzuzizhizhou dqzzzzz yunnansheng",
     "batch": 4,
-    "pool": null
+    "pool": "迪庆藏族自治州",
+    "poolRefs": "poolYN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "540200",
@@ -2811,7 +3055,9 @@
     "name": "日喀则",
     "search": "rikaze rkz xizangzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "日喀则市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "540300",
@@ -2819,7 +3065,9 @@
     "name": "昌都",
     "search": "changdou cd xizangzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "昌都市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "540400",
@@ -2827,7 +3075,9 @@
     "name": "林芝",
     "search": "linzhi lz xizangzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "林芝市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "540500",
@@ -2835,7 +3085,9 @@
     "name": "山南",
     "search": "shannan sn xizangzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "山南市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "540600",
@@ -2843,7 +3095,9 @@
     "name": "那曲",
     "search": "naqu nq xizangzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "那曲市",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "542500",
@@ -2851,7 +3105,9 @@
     "name": "阿里地区",
     "search": "alidiqu aldq xizangzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "阿里地区",
+    "poolRefs": "pool146",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "610200",
@@ -2859,7 +3115,9 @@
     "name": "铜川",
     "search": "tongchuan tc shanxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "铜川市",
+    "poolRefs": "poolSN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "610300",
@@ -2867,7 +3125,9 @@
     "name": "宝鸡",
     "search": "baoji bj shanxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "宝鸡市",
+    "poolRefs": "poolSN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "610400",
@@ -2875,7 +3135,9 @@
     "name": "咸阳",
     "search": "xianyang xy shanxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "咸阳市",
+    "poolRefs": "poolSN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "610500",
@@ -2883,7 +3145,9 @@
     "name": "渭南",
     "search": "weinan wn shanxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "渭南市",
+    "poolRefs": "poolOld15 poolSN15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "610600",
@@ -2891,7 +3155,9 @@
     "name": "延安",
     "search": "yanan ya shanxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "延安市",
+    "poolRefs": "poolSN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "610700",
@@ -2899,7 +3165,9 @@
     "name": "汉中",
     "search": "hanzhong hz shanxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "汉中市",
+    "poolRefs": "poolSN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "610800",
@@ -2907,7 +3175,9 @@
     "name": "榆林",
     "search": "yulin yl shanxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "榆林市",
+    "poolRefs": "poolSN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "610900",
@@ -2915,7 +3185,9 @@
     "name": "安康",
     "search": "ankang ak shanxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "安康市",
+    "poolRefs": "poolSN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "611000",
@@ -2923,7 +3195,9 @@
     "name": "商洛",
     "search": "shangluo sl shanxisheng",
     "batch": 4,
-    "pool": null
+    "pool": "商洛市",
+    "poolRefs": "poolSN15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "620200",
@@ -2931,7 +3205,9 @@
     "name": "嘉峪关",
     "search": "jiayuguan jyg gansusheng",
     "batch": 4,
-    "pool": null
+    "pool": "嘉峪关市",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "620300",
@@ -2939,7 +3215,9 @@
     "name": "金昌",
     "search": "jinchang jc gansusheng",
     "batch": 4,
-    "pool": null
+    "pool": "金昌市",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "620400",
@@ -2947,7 +3225,9 @@
     "name": "白银",
     "search": "baiyin by gansusheng",
     "batch": 4,
-    "pool": null
+    "pool": "白银市",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "620500",
@@ -2955,7 +3235,9 @@
     "name": "天水",
     "search": "tianshui ts gansusheng",
     "batch": 4,
-    "pool": null
+    "pool": "天水市",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "620600",
@@ -2963,7 +3245,9 @@
     "name": "武威",
     "search": "wuwei ww gansusheng",
     "batch": 4,
-    "pool": null
+    "pool": "武威市",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "620700",
@@ -2971,7 +3255,9 @@
     "name": "张掖",
     "search": "zhangye zy gansusheng",
     "batch": 4,
-    "pool": null
+    "pool": "张掖市",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "620800",
@@ -2979,7 +3265,9 @@
     "name": "平凉",
     "search": "pingliang pl gansusheng",
     "batch": 4,
-    "pool": null
+    "pool": "平凉市",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "620900",
@@ -2987,7 +3275,9 @@
     "name": "酒泉",
     "search": "jiuquan jq gansusheng",
     "batch": 4,
-    "pool": null
+    "pool": "酒泉市",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "621000",
@@ -2995,7 +3285,9 @@
     "name": "庆阳",
     "search": "qingyang qy gansusheng",
     "batch": 4,
-    "pool": null
+    "pool": "庆阳市",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "621100",
@@ -3003,7 +3295,9 @@
     "name": "定西",
     "search": "dingxi dx gansusheng",
     "batch": 4,
-    "pool": null
+    "pool": "定西市",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "621200",
@@ -3011,7 +3305,9 @@
     "name": "陇南",
     "search": "longnan ln gansusheng",
     "batch": 4,
-    "pool": null
+    "pool": "陇南市",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "622900",
@@ -3019,7 +3315,9 @@
     "name": "临夏回族自治州",
     "search": "linxiahuizuzizhizhou lxhzzzz gansusheng",
     "batch": 4,
-    "pool": null
+    "pool": "临夏回族自治州",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "623000",
@@ -3027,7 +3325,9 @@
     "name": "甘南藏族自治州",
     "search": "gannanzangzuzizhizhou gnzzzzz gansusheng",
     "batch": 4,
-    "pool": null
+    "pool": "甘南藏族自治州",
+    "poolRefs": "poolGS15 poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "630200",
@@ -3145,7 +3445,9 @@
     "name": "克拉玛依",
     "search": "kelamayi klmy xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "克拉玛依市",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "650400",
@@ -3153,7 +3455,9 @@
     "name": "吐鲁番",
     "search": "tulufan tlf xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "吐鲁番市",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "650500",
@@ -3161,7 +3465,9 @@
     "name": "哈密",
     "search": "hami hm xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "哈密市",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "652300",
@@ -3169,7 +3475,9 @@
     "name": "昌吉回族自治州",
     "search": "changjihuizuzizhizhou cjhzzzz xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "昌吉回族自治州",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "652700",
@@ -3177,7 +3485,9 @@
     "name": "博尔塔拉蒙古自治州",
     "search": "boertalamengguzizhizhou betlmgzzz xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "博尔塔拉蒙古自治州",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "652800",
@@ -3185,7 +3495,9 @@
     "name": "巴音郭楞蒙古自治州",
     "search": "bayinguolengmengguzizhizhou byglmgzzz xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "巴音郭楞蒙古自治州",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "652900",
@@ -3193,7 +3505,9 @@
     "name": "阿克苏地区",
     "search": "akesudiqu aksdq xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "阿克苏地区",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "653000",
@@ -3201,7 +3515,9 @@
     "name": "克孜勒苏柯尔克孜自治州",
     "search": "kezilesukeerkezizizhizhou kzlskekzzzz xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "克孜勒苏柯尔克孜自治州",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "653100",
@@ -3209,7 +3525,9 @@
     "name": "喀什地区",
     "search": "kashendiqu ksdq xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "喀什地区",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "653200",
@@ -3217,7 +3535,9 @@
     "name": "和田地区",
     "search": "hetiandiqu htdq xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "和田地区",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "654000",
@@ -3225,7 +3545,9 @@
     "name": "伊犁哈萨克自治州",
     "search": "yilihasakezizhizhou ylhskzzz xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "伊犁哈萨克自治州",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "654200",
@@ -3233,7 +3555,9 @@
     "name": "塔城地区",
     "search": "tachengdiqu tcdq xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "塔城地区",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "654300",
@@ -3241,7 +3565,9 @@
     "name": "阿勒泰地区",
     "search": "aletaidiqu altdq xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "阿勒泰地区",
+    "poolRefs": "poolXJ15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "659001",
@@ -3249,7 +3575,9 @@
     "name": "石河子",
     "search": "shihezi shz xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "兵团第八师",
+    "poolRefs": "poolBtOrg poolBtRule poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "659002",
@@ -3257,7 +3585,9 @@
     "name": "阿拉尔",
     "search": "alaer ale xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "兵团第一师",
+    "poolRefs": "poolBtOrg poolBtRule poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "659003",
@@ -3265,7 +3595,9 @@
     "name": "图木舒克",
     "search": "tumushuke tmsk xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "兵团第三师",
+    "poolRefs": "poolBtOrg poolBtRule poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "659004",
@@ -3273,7 +3605,9 @@
     "name": "五家渠",
     "search": "wujiaqu wjq xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "兵团第六师",
+    "poolRefs": "poolBtOrg poolBtRule poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "659005",
@@ -3281,7 +3615,9 @@
     "name": "北屯",
     "search": "beitun bt xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "兵团第十师",
+    "poolRefs": "poolBtOrg poolBtRule poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "659006",
@@ -3289,7 +3625,9 @@
     "name": "铁门关",
     "search": "tiemenguan tmg xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "兵团第二师",
+    "poolRefs": "poolBtOrg poolBtRule poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "659007",
@@ -3297,7 +3635,9 @@
     "name": "双河",
     "search": "shuanghe sh xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "兵团第五师",
+    "poolRefs": "poolBtOrg poolBtRule poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "659008",
@@ -3305,7 +3645,9 @@
     "name": "可克达拉",
     "search": "kekedala kkdl xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "兵团第四师",
+    "poolRefs": "poolBtOrg poolBtRule poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "659009",
@@ -3313,7 +3655,9 @@
     "name": "昆玉",
     "search": "kunyu ky xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "兵团第十四师",
+    "poolRefs": "poolBtOrg poolBtRule poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "659010",
@@ -3321,7 +3665,9 @@
     "name": "胡杨河",
     "search": "huyanghe hyh xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "兵团第七师",
+    "poolRefs": "poolBtOrg poolBtRule poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "659011",
@@ -3329,7 +3675,9 @@
     "name": "新星",
     "search": "xinxing xx xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "兵团第十三师",
+    "poolRefs": "poolBtOrg poolBtRule poolList15",
+    "poolVerified": "2026-12-15"
   },
   {
     "id": "659012",
@@ -3337,6 +3685,8 @@
     "name": "白杨",
     "search": "baiyang by xinjiangweiwuerzizhiqu",
     "batch": 4,
-    "pool": null
+    "pool": "兵团第九师",
+    "poolRefs": "poolBtOrg poolBtRule poolList15",
+    "poolVerified": "2026-12-15"
   }
 ]
