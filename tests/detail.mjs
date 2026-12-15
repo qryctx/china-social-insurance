@@ -67,3 +67,21 @@ test("公积金转移与销户提取分别核实，自治区提取政策不套�
   assert(current(sy, "2026-12-31"));
   assert(!current(sy, "2027-01-01"));
 });
+
+test("工伤认定、津贴调整和七至十级离职补助分开统计", async () => {
+  const { inventory } = await import("../src/coverage.ts");
+  const area = (name) => regions.find((c) => c.name === name);
+  for (const name of ["天津", "海口", "喀什地区", "福州", "合肥", "太原"]) {
+    assert(inventory(area(name))[7].area);
+    assert.equal(detail(area(name)).工伤离职补助标准, "已核实");
+  }
+  for (const name of ["白杨", "石河子", "银川", "贵阳", "哈尔滨"]) {
+    assert.equal(inventory(area(name))[7].area, "");
+    assert.match(inventory(area(name))[7].reason, /缺七至十级/);
+  }
+  const record = (region) =>
+    rights.find((x) => x.area === region && x.topic === "工伤保险");
+  assert.match(record("天津").amount, /8、6、4、2.*12、9、6、3/);
+  assert.match(record("新疆维吾尔自治区").amount, /9、8、7、6.*21、18、15、12/);
+  assert.match(record("新疆生产建设兵团").amount, /师市人社/);
+});

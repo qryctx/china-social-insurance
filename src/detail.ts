@@ -105,6 +105,9 @@ export function detail(c: (typeof regions)[number]) {
     生育津贴: hint(birth, /津贴/),
     生育条件: status(false, birth),
     工伤认定: hint(inj, /认定/),
+    工伤离职补助标准: status(
+      active.some((x) => x.topic === "工伤保险" && x.title.includes("离职补助")),
+    ),
     工伤医疗补助: hint(inj, /医疗补助/),
     工伤就业补助: hint(inj, /就业补助/),
     公积金封存: fundValid ? status(true) : hint(fund, /封存/),

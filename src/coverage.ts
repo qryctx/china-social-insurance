@@ -25,7 +25,7 @@ export const labels = [
   "医保统筹区",
   "养老缴费",
   "生育保险",
-  "工伤待遇",
+  "工伤离职补助",
   "公积金",
 ];
 export const contact = [
@@ -129,14 +129,19 @@ export function inventory(c: (typeof regions)[number]) {
         applies(c, x.area) &&
         (topic !== "养老保险" || x.title === "灵活就业养老缴费"),
     );
-    const item = matches.find((x) => current(x, snapshot));
+    const active = matches.filter((x) => current(x, snapshot));
+    const item = active.find(
+      (x) => topic !== "工伤保险" || x.title.includes("离职补助"),
+    );
     entries.push({
       area: item?.area || "",
       reason: item
         ? ""
-        : matches.length
-          ? "地方条款未完整核实或已过期"
-          : "缺少当地" + topic + "依据",
+        : topic === "工伤保险" && active.length
+          ? "已有" + active[0].title + "，缺七至十级离职补助标准"
+          : matches.length
+            ? "地方条款未完整核实或已过期"
+            : "缺少当地" + topic + "依据",
     });
   }
   return entries;
