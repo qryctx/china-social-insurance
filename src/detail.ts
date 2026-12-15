@@ -1,5 +1,5 @@
 import { applies, policyArea } from "./coverage.ts";
-import { current } from "./exit.ts";
+import { readable } from "./exit.ts";
 import {
   benefit,
   formulaComplete,
@@ -31,7 +31,7 @@ export function detail(c: (typeof regions)[number]) {
   const m = lookup(medical),
     b = lookup(bridge);
   const match = cards.filter((x) => applies(c, x.area));
-  const active = match.filter((x) => current(x, snapshot));
+  const active = match.filter((x) => readable(x, snapshot));
   const a = active.find((x) => x.title === "灵活就业养老缴费");
   const u = benefit(r, 60);
   const status = (v: unknown, part?: unknown) =>
@@ -43,8 +43,20 @@ export function detail(c: (typeof regions)[number]) {
   const verified = (refs: string | undefined, keys: string[]) =>
     refs?.split(" ").some((k) => keys.includes(k));
   const funds = active.filter((x) => x.topic === "住房公积金");
+  const exitConflict = match.some(
+    (x) =>
+      x.topic === "住房公积金" &&
+      x.title === "离职提取条件" &&
+      x.status === "政策冲突",
+  );
   const fundRefs = funds.map((x) => x.refs).join(" ");
+  // 仅列出已核对提取条件、账户限制及办理材料的依据。
   const fundValid = verified(fundRefs, [
+    "ezExit",
+    "syHnExit",
+    "zbExit",
+    "smxExit",
+    "jnExit",
     "exit驻马店",
     "exit淮安",
     "exit云浮",
@@ -55,6 +67,11 @@ export function detail(c: (typeof regions)[number]) {
       .filter((x) => x.topic === topic)
       .map((x) => x.amount)
       .join(" ");
+  const injuryAmounts = active.some(
+    (x) =>
+      x.topic === "工伤保险" &&
+      verified(x.refs, ["injHL14", "nxCourt31", "injXL23"]),
+  );
   const fund = notes("住房公积金"),
     birth = notes("生育保险"),
     inj = notes("工伤保险");
@@ -108,19 +125,21 @@ export function detail(c: (typeof regions)[number]) {
         (x) => x.topic === "工伤保险" && x.title.includes("离职补助"),
       ),
     ),
-    工伤医疗补助: hint(inj, /医疗补助/),
-    工伤就业补助: hint(inj, /就业补助/),
-    公积金离职提取: status(
-      fundValid,
-      funds.some((x) =>
-        [
-          "公积金失业提取",
-          "异地户口离职提取",
-          "北京公积金销户",
-          "离职提取条件",
-        ].includes(x.title),
-      ),
-    ),
+    工伤医疗补助: injuryAmounts ? status(true) : hint(inj, /医疗补助/),
+    工伤就业补助: injuryAmounts ? status(true) : hint(inj, /就业补助/),
+    公积金离职提取: exitConflict
+      ? statuses[3]
+      : status(
+          fundValid,
+          funds.some((x) =>
+            [
+              "公积金失业提取",
+              "异地户口离职提取",
+              "北京公积金销户",
+              "离职提取条件",
+            ].includes(x.title),
+          ),
+        ),
     公积金灵活缴存: status(
       funds.some((x) =>
         ["转灵活就业缴存", "跨市提取与自愿缴存"].includes(x.title),
@@ -135,6 +154,7 @@ export function detail(c: (typeof regions)[number]) {
       ? status(true)
       : hint(fund, /贷款/),
     公积金转移: verified(fundRefs, [
+      "jnExit",
       "exit淮安",
       "fund15hain",
       "fund15tz",

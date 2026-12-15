@@ -273,6 +273,8 @@ writeFileSync(
       .join("\r\n"),
 );
 const totals = counts(matrix);
+const details = regions.map(detail);
+const exitCount = (status) => details.filter((x) => x.公积金离职提取 === status).length;
 const summary = `<!-- coverage -->
 失业金快照 ${snapshot} · 最近补录核实 ${latestReview} · 内地 31 个省级地区 · ${regions.length} 个查询入口
 
@@ -280,7 +282,7 @@ const summary = `<!-- coverage -->
 |---|---:|---:|
 ${totals.map((n, i) => `| ${labels[i]} | ${n} | ${((100 * n) / regions.length).toFixed(1)}% |`).join("\n")}
 
-${conditionalSummary()}公积金按至少一项地方规则计，含封存、转移、贷款或自愿缴存。提取资格另核。统筹区仅作参考。
+${conditionalSummary()}公积金按至少一项地方规则计，含封存、转移、贷款或自愿缴存。离职提取已核实 ${exitCount("已核实")} 地，部分核实 ${exitCount("部分核实")} 地，口径冲突 ${exitCount("政策冲突")} 地。统筹区仅作参考。
 <!-- /coverage -->`;
 const doc = readFileSync("README.md", "utf8");
 const updated = doc.replace(
@@ -320,6 +322,7 @@ download("sources", [
     "原链接",
     "替代来源标识",
     "替代原文",
+    "文件发布日期",
   ],
   ...Object.entries(sources).map(([id, [title, url]]) => {
     const col = (k) =>
@@ -342,6 +345,7 @@ download("sources", [
       check?.previousUrl,
       check?.replacement,
       sources[check?.replacement]?.[1],
+      evidence[id]?.published,
     ];
   }),
 ]);
@@ -363,7 +367,6 @@ download("history", [
     .filter((r) => r.status === "已失效" || (r.end && r.end < snapshot))
     .map((r) => [r.area, r.title, r.start, r.end, r.amount, r.refs]),
 ]);
-const details = regions.map(detail);
 download("coverage", [
   ["代码", "省份", "地区", ...labels, ...Object.keys(details[0])],
   ...regions.map((c, i) => [

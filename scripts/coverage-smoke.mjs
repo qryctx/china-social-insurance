@@ -138,6 +138,13 @@ try {
       );
   }
   for (const [name, text] of [
+    ["哈尔滨", "20、15、10、5"],
+    ["银川", "15、12、9、6"],
+    ["锡林郭勒盟", "16、13、10、7"],
+    ["济宁", "近12个月有上述贷款逾期记录"],
+    ["嘉峪关", "封存满185天"],
+    ["许昌", "离职提取条件部分核实"],
+    ["烟台", "离职提取口径有差异"],
     ["天津", "8、6、4、2"],
     ["晋城", "缴存时间合并计算"],
     ["福州", "封存期间正常计息"],
@@ -157,6 +164,10 @@ try {
       (text) => document.querySelector(".six")?.textContent.includes(text),
       text,
     );
+    if (["哈尔滨", "银川", "锡林郭勒盟", "济宁", "嘉峪关"].includes(name)) {
+      const main = await page.locator(".six .benefit > :not(details)").allTextContents();
+      assert(main.join("").includes(text), name);
+    }
     if (name === "白杨")
       assert.doesNotMatch(await page.locator(".six").textContent(), /本中心未结清的公积金或贴息贷款/);
   }

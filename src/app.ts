@@ -181,7 +181,7 @@ function citations(ids: string) {
       const v = evidence[id as keyof typeof evidence];
       if (!v) return [];
       return [
-        `<details><summary>${v.area} · ${v.article}</summary>${rows({ 文件: (sources as Record<string, string[]>)[id][0], 发文机关: v.agency || "待核实", 适用地区: v.area, 条款: v.article, 生效日期: v.start || "待核实", 核实日期: v.verified })} ${links(id)}</details>`,
+        `<details><summary>${v.area} · ${v.article}</summary>${rows({ 文件: (sources as Record<string, string[]>)[id][0], 发文机关: v.agency || "待核实", 适用地区: v.area, 条款: v.article, ...("published" in v ? { 发布日期: v.published } : {}), 生效日期: v.start || "待核实", 核实日期: v.verified })} ${links(id)}</details>`,
       ];
     })
     .join("");
@@ -624,7 +624,7 @@ function bridge(n: string) {
   );
 }
 import cards from "../data/rights.json";
-import { eligibility, gap, current, fundTiming, monthlyPension } from "./exit";
+import { eligibility, gap, current, readable, fundTiming, monthlyPension } from "./exit";
 const active = (c: (typeof cards)[number]) => current(c, snapshot);
 function topics(n: string, personal = false, count = 0, stop = "") {
   const r = rule(n),
@@ -681,18 +681,26 @@ function topics(n: string, personal = false, count = 0, stop = "") {
   const birth = localCards.find(
     (c) => c.area !== "全国" && c.topic === "生育保险" && active(c),
   );
-  const jobInjury = localCards.find(
+  const injuries = localCards.filter(
     (c) => c.area !== "全国" && c.topic === "工伤保险" && active(c),
   );
+  const jobInjury =
+    injuries.find((c) => c.title.includes("离职补助")) ?? injuries[0];
   const funds = cards.filter(
     (c) => applies(fund, c) && c.topic === "住房公积金",
   );
-  const localFunds = funds.filter((c) => c.area !== "全国" && active(c));
-  const fundGuide = fund === "广州" ? undefined :
+  const localFunds = funds.filter(
+    (c) => c.area !== "全国" && readable(c, snapshot),
+  );
+  const conflict = funds.find(
+    (c) => c.area === fund && c.title === "离职提取条件" && c.status === "政策冲突",
+  );
+  const fundGuide = conflict ?? (fund === "广州" ? undefined :
     localFunds.find((c) => c.area === fund && c.title === "离职提取条件") ??
-    localFunds.find((c) => c.area === fund) ?? localFunds[0];
+    localFunds.find((c) => c.area === fund) ?? localFunds[0]);
   const fundNational = funds.find((c) => c.area === "全国" && active(c));
-  const canEstimate = funds.some((c) => c.area === fund && active(c));
+  const canEstimate = !conflict && fundGuide?.status !== "部分核实" &&
+    funds.some((c) => c.area === fund && active(c));
   const timing =
     personal && canEstimate
       ? fundTiming(
@@ -732,7 +740,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
     ).sort((a, b) => Number(a.area === "全国") - Number(b.area === "全国"));
     const proof = [
       refs,
-      ...details.filter((c) => active(c)).map((c) => c.refs),
+      ...details.filter((c) => readable(c, snapshot) || c === conflict).map((c) => c.refs),
     ].join(" ");
     return `<details class="benefit" ${personal ? "open" : ""}><summary><strong>${title}</strong><span>${what}</span></summary>${rows({ 金额及期限: amount, 申请条件: criteria, 办理方式: apply })}<details><summary>官方依据与细则</summary>${links(proof)}${citations(proof)}${more}${details.map((c) => `<details><summary>${c.title} · ${c.status === "已失效" || (c.end && c.end < snapshot) ? "历史政策" : c.status}</summary><p>${c.who}。${c.amount}</p><p>${c.duration} · ${c.deadline}。${c.apply} ${c.processing || ""}</p><small>${c.area} · ${c.article} ${c.start || ""} ${c.end ? "至 " + c.end : ""} · 核实 ${c.verified || "待核实"}</small><div>${links(c.refs)}</div></details>`).join("")}</details></details>`;
   };
@@ -811,7 +819,11 @@ function topics(n: string, personal = false, count = 0, stop = "") {
     ) +
     draw(
       "住房公积金",
-      fund + " · 可核查提取或转移，本人余额不计补贴。",
+      fund + (conflict
+        ? " · 离职提取口径有差异，需中心确认。"
+        : fundGuide?.status === "部分核实"
+          ? " · 离职提取条件部分核实，请向缴存中心确认。"
+          : " · 可核查提取或转移，本人余额不计补贴。"),
       (timing ? timing + " " + (fundGuide?.amount || "") : "") ||
         fundGuide?.amount ||
         (["广州", "北京", "上海"].includes(fund)

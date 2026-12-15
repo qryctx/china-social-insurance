@@ -1,5 +1,5 @@
 import { detail } from "../src/detail.ts";
-import { monthlyPension, current } from "../src/exit.ts";
+import { monthlyPension, current, readable } from "../src/exit.ts";
 import regions from "../data/regions/index.json" with { type: "json" };
 import rights from "../data/rights.json" with { type: "json" };
 import sources from "../data/sources/index.json" with { type: "json" };
@@ -73,11 +73,21 @@ test("公积金转移与销户提取分别核实，自治区提取政策不套�
 test("工伤认定、津贴调整和七至十级离职补助分开统计", async () => {
   const { inventory } = await import("../src/coverage.ts");
   const area = (name) => regions.find((c) => c.name === name);
-  for (const name of ["天津", "海口", "喀什地区", "福州", "合肥", "太原"]) {
+  for (const name of [
+    "天津",
+    "海口",
+    "喀什地区",
+    "福州",
+    "合肥",
+    "太原",
+    "银川",
+    "哈尔滨",
+    "锡林郭勒盟",
+  ]) {
     assert(inventory(area(name))[7].area);
     assert.equal(detail(area(name)).工伤离职补助标准, "已核实");
   }
-  for (const name of ["白杨", "石河子", "银川", "贵阳", "哈尔滨"]) {
+  for (const name of ["白杨", "石河子", "呼和浩特", "贵阳", "通辽"]) {
     assert.equal(inventory(area(name))[7].area, "");
     assert.match(inventory(area(name))[7].reason, /缺七至十级/);
   }
@@ -99,4 +109,58 @@ test("公积金分开核对缴存、封存、转移和提取，过期停止适�
   const hebei = rights.find((r) => r.refs === "localFundfheb");
   assert(current(hebei, "2029-03-31"));
   assert(!current(hebei, "2029-04-01"));
+});
+
+test("工伤补助按当地证据适用，月数是计价倍数", () => {
+  const local = (name) => detail(regions.find((c) => c.name === name));
+  const standard = (key) => rights.find((r) => r.refs.split(" ").includes(key));
+  assert.match(standard("injHL14").amount, /20、15、10、5.*12、10、8、6.*10%/);
+  assert.match(
+    standard("nxCourt31").amount,
+    /缴费工资.*15、12、9、6.*30%.*20%/,
+  );
+  assert.match(standard("injXL23").amount, /16、13、10、7.*职业病.*20%/);
+  assert.equal(standard("injXL23").area, "锡林郭勒盟");
+  assert.equal(local("包头").工伤离职补助标准, "待核实");
+  assert.equal(local("中卫").工伤离职补助标准, "已核实");
+});
+
+test("离职提取区分材料、期限、历史和冲突，不能按省内其他城市补齐", () => {
+  const local = (name) => detail(regions.find((c) => c.name === name));
+  const byRef = (key) => rights.find((r) => r.refs.split(" ").includes(key));
+  for (const name of ["烟台", "沈阳"]) {
+    assert.equal(local(name).公积金离职提取, "政策冲突");
+    const r = rights.find((r) => r.area === name && r.status === "政策冲突");
+    assert(!current(r, "2026-12-14"));
+    assert.equal(r.refs.split(" ").length, 2);
+  }
+  assert.equal(local("济宁").公积金离职提取, "已核实");
+  assert.equal(local("济宁").地方历史版本, "历史政策");
+  assert(!current(byRef("jnPrev"), "2025-12-01"));
+  assert(!current(byRef("jnExit"), "2025-11-30"));
+  assert(current(byRef("jnExit"), "2025-12-01"));
+  for (const id of [
+    "tmExit",
+    "jygExit",
+    "xcExit",
+    "szsExit",
+    "lxExit",
+    "yxExit",
+    "mzExit",
+  ]) {
+    const card = byRef(id);
+    assert.equal(card.status, "部分核实");
+    assert.equal(local(card.area).公积金离职提取, card.status);
+    assert(readable(card, "2026-12-14"));
+    assert(!current(card, "2026-12-14"));
+  }
+  assert(readable(byRef("lxExit"), "2028-03-31"));
+  assert(!readable(byRef("lxExit"), "2028-04-01"));
+  assert.match(byRef("jygExit").amount, /185天/);
+  assert.match(byRef("syHnExit").apply, /封存满6个月免交/);
+  assert.equal(local("许昌").公积金离职提取, "部分核实");
+  assert.equal(local("鄂州").公积金离职提取, "已核实");
+  assert.equal(local("兰州").公积金离职提取, "待核实");
+  assert.equal(evidence.yxExit.start, "2023-10-16");
+  assert.equal(evidence.yxExit.published, "2023-10-19");
 });

@@ -6,7 +6,7 @@ import {
   snapshot,
   type Rule,
 } from "./rules.ts";
-import { current } from "./exit.ts";
+import { readable } from "./exit.ts";
 import regions from "../data/regions/index.json" with { type: "json" };
 import cards from "../data/rights.json" with { type: "json" };
 import bridge from "../data/medical/bridge.json" with { type: "json" };
@@ -83,6 +83,12 @@ export function conditionalSummary() {
   }
   return `首次缴满五年，${direct} 地可直接计算合计。另有 ${district} 地需选辖区或档位、${wage} 地需确认当地最低工资、${base} 地需输入个人缴费基数并按需选档。补齐这些信息后，${monthly + district + wage + base} 地可算首月，${direct + district + wage + base} 地可算合计，不含手填核定期限。`;
 }
+// 认定流程、短期用工基数或单一盟市的问答不能证明其他地区的补助倍数。
+const injuryGaps: Record<string, string> = {
+  新疆生产建设兵团: "兵团认定规程未列计发倍数，不套用自治区标准",
+  内蒙古自治区: "锡林郭勒盟问答尚无全区适用依据，需核参保盟市标准",
+  贵州省: "省条例仅核到短期用工等条款，未核到补助倍数及退休减额文件",
+};
 export function inventory(c: (typeof regions)[number]) {
   const { n, p, u, rule } = ruleFor(c),
     b = benefit(rule, 60);
@@ -129,7 +135,7 @@ export function inventory(c: (typeof regions)[number]) {
         applies(c, x.area) &&
         (topic !== "养老保险" || x.title === "灵活就业养老缴费"),
     );
-    const active = matches.filter((x) => current(x, snapshot));
+    const active = matches.filter((x) => readable(x, snapshot));
     const item = active.find(
       (x) => topic !== "工伤保险" || x.title.includes("离职补助"),
     );
@@ -138,7 +144,8 @@ export function inventory(c: (typeof regions)[number]) {
       reason: item
         ? ""
         : topic === "工伤保险" && active.length
-          ? "已有" + active[0].title + "，缺七至十级离职补助标准"
+          ? "缺七至十级离职补助标准，" +
+            (injuryGaps[p] || "已有" + active[0].title)
           : matches.length
             ? "地方条款未完整核实或已过期"
             : "缺少当地" + topic + "依据",

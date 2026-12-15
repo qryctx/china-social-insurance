@@ -309,10 +309,10 @@
   },
   "tjCheck5": {
     "area": "天津市",
-    "article": "津人社办发〔2021〕84号第一项",
+    "article": "津人社办发〔2021〕84号（2021年11月25日落款）第一项第（一）、（四）款，核定领取期限仍引条例",
     "agency": "天津市人力资源和社会保障局",
     "start": null,
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   "btCheck5": {
     "area": "新疆生产建设兵团",
@@ -670,14 +670,16 @@
     "agency": "天津市人力资源和社会保障局",
     "article": "津人社局发〔2015〕5号，第一条第（一）项，仅引用核定依据。旧申领时限不适用。",
     "verified": "2026-12-15",
-    "start": null
+    "start": null,
+    "published": "2015-01-19"
   },
   "tjService": {
     "area": "天津市",
     "agency": "天津市人力资源和社会保障局",
     "article": "津人社局函〔2024〕63号，第一条，欠缴确认、起领月及补缴年限。印发之日起执行。",
     "verified": "2026-12-15",
-    "start": null
+    "start": null,
+    "published": "2024-09-27"
   },
   "tjMonthly": {
     "area": "天津市",
@@ -685,7 +687,8 @@
     "article": "津人社局函〔2025〕78号，第一、二条，按月申领、补发和停发。有效至2028-12-31。",
     "verified": "2026-12-15",
     "start": "2026-01-01",
-    "end": "2028-12-31"
+    "end": "2028-12-31",
+    "published": "2025-12-19"
   },
   "tjDesk": {
     "area": "天津市",
@@ -1337,5 +1340,183 @@
     "article": "2026年8月7日 · 13个设区市均已开放灵活就业人员缴存通道",
     "start": null,
     "verified": "2026-12-15"
+  },
+  "injHL14": {
+    "agency": "黑龙江省人民政府",
+    "area": "黑龙江省",
+    "article": "黑政发〔2016〕5号第十四、二十五条",
+    "start": "2016-05-01",
+    "verified": "2026-12-15",
+    "published": "2016-02-07"
+  },
+  "injXL22": {
+    "agency": "锡林郭勒盟人社局",
+    "area": "锡林郭勒盟",
+    "article": "第十九问，七至十级伤残待遇",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2022-06-21"
+  },
+  "injXL23": {
+    "agency": "锡林郭勒盟人社局",
+    "area": "锡林郭勒盟",
+    "article": "第十九问，七至十级伤残待遇",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2023-03-14"
+  },
+  "nxCourt32": {
+    "agency": "银川市西夏区人民法院",
+    "area": "宁夏回族自治区",
+    "article": "引自治区实施《工伤保险条例》办法第三十二条第二款",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2022-09-16"
+  },
+  "nxCourt31": {
+    "agency": "银川市兴庆区人民法院",
+    "area": "宁夏回族自治区",
+    "article": "文末所引《宁夏回族自治区实施〈工伤保险条例〉办法》第三十一、三十二条",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2025-11-04"
+  },
+  "ezExit": {
+    "agency": "鄂州市住房公积金中心",
+    "area": "鄂州",
+    "article": "离职提取第1至3项",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2025-02-05"
+  },
+  "tmExit": {
+    "agency": "天门市住房保障服务中心",
+    "area": "天门",
+    "article": "终止劳动关系提取第1、2项",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2025-05-30"
+  },
+  "jygExit": {
+    "agency": "嘉峪关市住房公积金管理中心",
+    "area": "嘉峪关",
+    "article": "长期封存账户清理，办理前提及步骤一至六",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2026-10-30"
+  },
+  "xcExit": {
+    "agency": "许昌市政府政策问答平台",
+    "area": "许昌",
+    "article": "市行政审批和政务信息管理局栏目，离职提取问答",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2025-04-22"
+  },
+  "szsExit": {
+    "agency": "石嘴山市住房公积金管理中心",
+    "area": "石嘴山",
+    "article": "解除劳动关系提取问答",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2023-10-25"
+  },
+  "syHnExit": {
+    "agency": "邵阳市住房公积金管理委员会",
+    "area": "邵阳",
+    "article": "邵金管字〔2024〕1号第七项，PDF 第11–12页，施行条款第20页",
+    "start": "2024-06-01",
+    "verified": "2026-12-15"
+  },
+  "zbExit": {
+    "agency": "淄博市住房公积金管理中心",
+    "area": "淄博",
+    "article": "淄住发〔2024〕31号第五、七至九、十四、十七、二十八、四十八条，PDF 第3–6、9、13页",
+    "start": "2024-10-21",
+    "verified": "2026-12-15"
+  },
+  "lxExit": {
+    "agency": "临夏州住房公积金管理委员会",
+    "area": "临夏回族自治州",
+    "article": "临州公积金管委会〔2026〕1号第二、四至六、十四条",
+    "start": "2026-04-01",
+    "verified": "2026-12-15"
+  },
+  "smxExit": {
+    "agency": "三门峡市住房公积金管理中心",
+    "area": "三门峡",
+    "article": "提取约定事项及终止劳动关系提取第（十一）项",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2025-06-05"
+  },
+  "yxExit": {
+    "agency": "玉溪市住房公积金管理中心",
+    "area": "玉溪",
+    "article": "玉市金发〔2023〕43号，发文日起执行",
+    "start": "2023-10-16",
+    "verified": "2026-12-15",
+    "published": "2023-10-19"
+  },
+  "mzExit": {
+    "agency": "梅州市住房公积金管理委员会",
+    "area": "梅州",
+    "article": "梅市公积金委〔2024〕4号第二、三、五、六、十八、十九、二十六条，市政府公报2024年第8期第19页起见离职条件",
+    "start": "2024-06-10",
+    "verified": "2026-12-15"
+  },
+  "jnPrev": {
+    "agency": "济宁市住房公积金管理中心",
+    "area": "济宁",
+    "article": "济住发〔2024〕41号，PDF 第11、15页",
+    "start": "2025-01-13",
+    "verified": "2026-12-15"
+  },
+  "jnExplain": {
+    "agency": "济宁市住房公积金管理中心",
+    "area": "济宁",
+    "article": "提取情形调整及咨询渠道",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2025-11-30"
+  },
+  "jnExit": {
+    "agency": "济宁市住房公积金管理中心",
+    "area": "济宁",
+    "article": "济住发〔2025〕43号第七条、第八条第八项、第九至十条、第十六条",
+    "start": "2025-12-01",
+    "verified": "2026-12-15",
+    "published": "2025-11-30"
+  },
+  "syOldLaw": {
+    "agency": "沈阳市人大常委会",
+    "area": "沈阳",
+    "article": "第二十四条第八项、第四十二条（中心所载版本）",
+    "start": "2004-01-01",
+    "verified": "2026-12-15"
+  },
+  "syConflict": {
+    "agency": "沈阳市政府网站，辽宁省政府转载",
+    "area": "沈阳",
+    "article": "集中封存提取问答",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2022-10-27"
+  },
+  "ytPrev": {
+    "agency": "烟台市住房公积金管理中心",
+    "area": "烟台",
+    "article": "解除或终止劳动关系未再就业提取",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2024-10-25"
+  },
+  "ytConflict": {
+    "agency": "烟台市住房公积金管理中心",
+    "area": "烟台",
+    "article": "提取情形第十、十一项",
+    "start": null,
+    "verified": "2026-12-15",
+    "published": "2026-06-09"
   }
 }

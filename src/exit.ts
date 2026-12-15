@@ -12,14 +12,21 @@ export function gap(continuous: string, interruption: number) {
   return "需查转入地等待期。居民非集中期或断保再参保通常有3个月固定等待期，另有加期和例外。";
 }
 
-export function current(
-  c: { status: string; start: string | null; end: string | null },
-  date: string,
-) {
+type DatedPolicy = { status: string; start: string | null; end: string | null };
+
+function inPeriod(c: DatedPolicy, date: string) {
+  return (!c.start || c.start <= date) && (!c.end || date <= c.end);
+}
+
+export function current(c: DatedPolicy, date: string) {
+  return c.status === "已核实" && inPeriod(c, date);
+}
+
+// 离职提取可以仅展示核实过的部分条件，测算仍须通过 current。
+export function readable(c: DatedPolicy & { title: string }, date: string) {
   return (
-    c.status === "已核实" &&
-    (!c.start || c.start <= date) &&
-    (!c.end || date <= c.end)
+    current(c, date) ||
+    (c.title === "离职提取条件" && c.status === "部分核实" && inPeriod(c, date))
   );
 }
 export function fundTiming(
