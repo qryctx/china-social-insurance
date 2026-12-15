@@ -106,7 +106,10 @@ try {
     );
     if (id === "120000") {
       assert.match(await page.innerText("#numbers"), /待核实/);
+      assert.match(await page.innerText("#numbers"), /30,900 元，仅作上限参考/);
+      assert.doesNotMatch(await page.innerText("#numbers"), /代缴职工医保 18/);
       await page.selectOption("#zone .approved", "13");
+      assert.doesNotMatch(await page.innerText("#numbers"), /上限参考/);
       assert.match(await page.innerText("#numbers"), /22,450/);
       await page.selectOption("#zone .approved", "");
     }

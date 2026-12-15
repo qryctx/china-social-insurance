@@ -17,6 +17,7 @@ export type Rule = {
   rateEnd?: string;
   annualIncrease?: { afterYears: number; amount: number; below: number };
   wageOnly?: boolean;
+  claimGuide?: string;
   termCaps?: number[][];
   currentOnly?: boolean;
   status?: string;
@@ -185,6 +186,13 @@ export function benefit(
         Math.max(0, duration - 12) * (rule?.later ?? rate)
       : null;
   return { duration, rate: m < 12 ? null : rate, total };
+}
+// 期限上限的情景金额与实发估算分开，不能写入 benefit、医保期限或覆盖统计。
+export function capScenario(rule: Rule | undefined, m: number) {
+  const months = termLimit(rule, m);
+  if (!months || benefit(rule, m).duration != null) return null;
+  const { total } = benefit(rule, m, snapshot, months);
+  return total == null ? null : { months, total };
 }
 export function supplement(city: string, date: string, region?: string) {
   if (city === "广州") {

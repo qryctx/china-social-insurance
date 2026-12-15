@@ -15,6 +15,7 @@ import {
   chooseTier,
   termHint,
   termLimit,
+  capScenario,
   resolvePolicy,
   periods,
   supplement,
@@ -68,7 +69,7 @@ function zonePicker(name: string, m: number, personal = false) {
   const limit = termLimit(r, m);
   if (personal && limit) {
     const key = approvalKey(name, m);
-    return `<label>首次申领核定月数（选填）<select class="approved" data-key="${key}"><option value="">按经办核定结果选择</option>${Array.from({ length: limit }, (_, i) => `<option value="${i + 1}" ${approvals.get(key) === i + 1 ? "selected" : ""}>${i + 1} 个月</option>`).join("")}</select></label><small>缴费年限只确定上限（${limit} 个月）。请按待遇核定单填写，未核定请留空。</small>`;
+    return `<label>首次申领核定月数（选填）<select class="approved" data-key="${key}"><option value="">按经办核定结果选择</option>${Array.from({ length: limit }, (_, i) => `<option value="${i + 1}" ${approvals.get(key) === i + 1 ? "selected" : ""}>${i + 1} 个月</option>`).join("")}</select></label><small>按天津人力社保APP或社保分中心核定结果填写。未核定请留空，最长 ${limit} 个月。</small>`;
   }
   if (r?.formula)
     return (
@@ -130,6 +131,12 @@ const money = (n?: number | null) =>
     ? "待核实"
     : n.toLocaleString("zh-CN", { maximumFractionDigits: 2 }) + " 元";
 const jump = (n: string) => "#city/" + byName.get(n)!.id;
+function capText(r: Rule | undefined, m: number) {
+  const x = capScenario(r, m);
+  return x
+    ? `按现行标准领满 ${x.months} 个月共 ${money(x.total)}，仅作上限参考。`
+    : "";
+}
 function links(ids: string) {
   return [...new Set(ids.trim().split(/ +/).filter(Boolean))]
     .map((k) => {
@@ -329,7 +336,7 @@ function compare() {
         money(v.rate),
         supplement(n, snapshot, r?.region),
         v.duration ? v.duration + "个月" : termHint(r, count),
-        money(v.total),
+        capText(r, count) || money(v.total),
         h?.pay,
         h?.out,
         h?.hospital,
@@ -638,7 +645,7 @@ function topics(n: string, personal = false, count = 0, stop = "") {
                 b.duration +
                 " 个月，合计 " +
                 money(b.total)
-              : "，" + termHint(r, count))
+              : "，" + termHint(r, count) + "。" + capText(r, count))
           : "当地金额待核实" +
             (b.duration ? "，" + "可领 " + b.duration + " 个月" : "");
   const birth = localCards.find(
@@ -704,9 +711,10 @@ function topics(n: string, personal = false, count = 0, stop = "") {
       stop ? "本次未估算失业金。" : "按月领取现金，重新就业须停领。",
       (zones.get(n) && !stop ? zones.get(n) + " · " : "") + rateText,
       stop || "首次申领一般需缴满1年、非本人意愿失业，已登记且有求职要求。",
-      isGz
-        ? "<a href='https://si.12333.gov.cn/' target='_blank' rel='noopener'>国家社保平台 ↗</a> 或粤省事 → 社保就业 → 失业 → 失业保障。按月核对资格，审批通过次月15日前发放，节假日顺延。"
-        : "停保后尽快通过电子社保卡或<a href='https://si.12333.gov.cn/' target='_blank' rel='noopener'>国家社保平台 ↗</a>申领。核对收款账户。",
+      r?.claimGuide ??
+        (isGz
+          ? "<a href='https://si.12333.gov.cn/' target='_blank' rel='noopener'>国家社保平台 ↗</a> 或粤省事 → 社保就业 → 失业 → 失业保障。按月核对资格，审批通过次月15日前发放，节假日顺延。"
+          : "停保后尽快通过电子社保卡或<a href='https://si.12333.gov.cn/' target='_blank' rel='noopener'>国家社保平台 ↗</a>申领。核对收款账户。"),
       (r?.refs || "law") + " rx5 move",
       "<p>不得仅因超过60日拒发。" +
         (r?.note || "地方标准待核实。") +
@@ -1103,9 +1111,10 @@ function overview(n: string) {
       " · 累计缴费 " +
       time +
       " · 首次申领估算";
+    const scenario = b.duration ? "" : capText(r, m);
     get("numbers").innerHTML = short
       ? "<p>缴费不满一年，通常不符合首次申领条件。</p>"
-      : `<div class="metrics">${metric("首月失业金", yuan(b.rate))}${metric(r?.termCaps && b.duration ? "所填核定期" : "领取期限", b.duration ? b.duration + " 个月" : termHint(r, m))}${metric("预计合计", yuan(b.total))}</div><p>领金期间由失业保险基金代缴职工医保${b.duration ? " " + b.duration + " 个月" : ""}。</p>`;
+      : `<div class="metrics">${metric("首月失业金", yuan(b.rate))}${metric(r?.termCaps && b.duration ? "所填核定期" : "领取期限", b.duration ? b.duration + " 个月" : termHint(r, m))}${metric("预计合计", yuan(b.total))}</div>${scenario ? `<p>${scenario}</p>` : ""}<p>领金期间由失业保险基金代缴职工医保${b.duration ? " " + b.duration + " 个月" : ""}。</p>`;
     get("formula").textContent =
       "按非本人意愿失业、已办理失业登记且有求职要求估算。跨省或曾申领请用完整测算。" +
       (r?.formula && r.average
@@ -1181,7 +1190,13 @@ function quickInfo(
     : termHint(r, m);
   const cash = "首月 " + money(b.rate) + "，" + period;
   return [
-    [cash, cash + "，合计 " + money(b.total)],
+    [
+      cash,
+      cash +
+        "，合计 " +
+        money(b.total) +
+        (b.duration ? "" : "。" + capText(r, m)),
+    ],
     [
       "领金期间由基金代缴" + (b.duration ? " " + b.duration + " 个月" : ""),
       "个人免缴，代缴" +

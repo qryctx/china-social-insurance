@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { benefit, resolvePolicy, snapshot, termLimit } from "../src/rules.ts";
+import {
+  capScenario,
+  benefit,
+  resolvePolicy,
+  snapshot,
+  termLimit,
+} from "../src/rules.ts";
 import { policyArea } from "../src/coverage.ts";
 import cities from "../data/regions/index.json" with { type: "json" };
 import local from "../data/unemployment/index.json" with { type: "json" };
@@ -88,4 +94,28 @@ test("南通低保标准到期后保留期限，暂停金额", () => {
     total: null,
     duration: 10,
   });
+});
+
+test("天津上限参考分段计价，不能代入实发期限、合计或医保", () => {
+  const r = resolvePolicy(local.天津, provinces.天津市);
+  for (const [m, months, total] of [
+    [12, 6, 10380],
+    [35, 6, 10380],
+    [36, 12, 20760],
+    [59, 12, 20760],
+    [60, 18, 30900],
+    [119, 18, 30900],
+    [120, 24, 41040],
+  ]) {
+    assert.deepEqual(capScenario(r, m), { months, total });
+    assert.deepEqual(benefit(r, m), {
+      duration: null,
+      rate: 1730,
+      total: null,
+    });
+  }
+  assert.equal(capScenario(r, 11), null);
+  assert.equal(capScenario({ ...r, status: "政策冲突" }, 60), null);
+  assert.equal(capScenario({ ...r, rates: undefined }, 60), null);
+  assert.equal(capScenario(local.广州, 60), null);
 });
