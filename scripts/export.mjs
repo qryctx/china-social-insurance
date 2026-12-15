@@ -165,6 +165,15 @@ writeFileSync(
 );
 
 for (const [n, p] of Object.entries({ ...provinces, ...unemployment })) {
+  if (p.offices) {
+    assert.equal(new Set(p.offices.map((o) => o.name)).size, p.offices.length);
+    for (const o of p.offices) {
+      assert(o.name && o.address && !/[<>&"]/.test(o.name + o.address));
+      assert(
+        o.phones.length && o.phones.every((t) => /^0\d{2,3}-\d{7,8}$/.test(t)),
+      );
+    }
+  }
   if (p.formula) {
     const f = p.formula;
     assert(

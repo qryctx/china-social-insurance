@@ -108,7 +108,25 @@ try {
       assert.match(await page.innerText("#numbers"), /待核实/);
       assert.match(await page.innerText("#numbers"), /30,900 元，仅作上限参考/);
       assert.doesNotMatch(await page.innerText("#numbers"), /代缴职工医保 18/);
+      await page.click("#zone .office summary");
+      const offices = unemployment.天津.offices;
+      assert.equal(offices.length, 21);
+      for (const office of offices) {
+        await page.selectOption("[data-office]", office.name);
+        assert((await page.innerText(".office")).includes(office.address));
+        assert.deepEqual(
+          await page
+            .locator(".office a[href^='tel:']")
+            .evaluateAll((els) => els.map((el) => el.getAttribute("href"))),
+          office.phones.map((t) => "tel:" + t),
+        );
+        assert(
+          await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+        );
+      }
+      assert.match(await page.innerText("#numbers"), /待核实/);
       await page.selectOption("#zone .approved", "13");
+      assert.equal(await page.inputValue("[data-office]"), offices.at(-1).name);
       assert.doesNotMatch(await page.innerText("#numbers"), /上限参考/);
       assert.match(await page.innerText("#numbers"), /22,450/);
       await page.selectOption("#zone .approved", "");

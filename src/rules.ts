@@ -18,6 +18,7 @@ export type Rule = {
   annualIncrease?: { afterYears: number; amount: number; below: number };
   wageOnly?: boolean;
   claimGuide?: string;
+  offices?: { name: string; address: string; phones: string[] }[];
   termCaps?: number[][];
   currentOnly?: boolean;
   status?: string;

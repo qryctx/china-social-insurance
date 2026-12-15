@@ -64,12 +64,29 @@ function rule(name: string) {
       }
     : r;
 }
+// 经办地点仅用于咨询，不改变参保地、核定月数或待遇。
+let branchName = "";
+function officePicker(r: Rule | undefined, months: number) {
+  if (!r?.offices) return "";
+  const active = r.offices.find((x) => x.name === branchName);
+  const phones = active?.phones
+    .map((t) => `<a href="tel:${t}">${t}</a>`)
+    .join(" · ");
+  return `<details class="office" ${active ? "open" : ""}><summary>如何确认核定月数？</summary>
+ <p>向社保分中心确认「首次申领，累计缴费 ${months} 个月，核定能领几个月？从哪月开始？有无未计入的缴费记录？」</p>
+ <label>查询社保分中心<select data-office><option value="">请选择分中心</option>${options(
+   r.offices.map((x) => x.name),
+   branchName,
+ )}</select></label>
+ <div aria-live="polite">${active ? `<p>${active.name} · ${active.address}</p><p>${phones}</p>` : ""}</div>
+ <small>地址及电话取自市人社局 2025 年 3 月通讯录，前往前请电话确认。 ${links("tjOffice")}</small></details>`;
+}
 function zonePicker(name: string, m: number, personal = false) {
   const r = rawRule(name);
   const limit = termLimit(r, m);
   if (personal && limit) {
     const key = approvalKey(name, m);
-    return `<label>首次申领核定月数（选填）<select class="approved" data-key="${key}"><option value="">按经办核定结果选择</option>${Array.from({ length: limit }, (_, i) => `<option value="${i + 1}" ${approvals.get(key) === i + 1 ? "selected" : ""}>${i + 1} 个月</option>`).join("")}</select></label><small>按天津人力社保APP或社保分中心核定结果填写。未核定请留空，最长 ${limit} 个月。</small>`;
+    return `<label>首次申领核定月数（选填）<select class="approved" data-key="${key}"><option value="">按经办核定结果选择</option>${Array.from({ length: limit }, (_, i) => `<option value="${i + 1}" ${approvals.get(key) === i + 1 ? "selected" : ""}>${i + 1} 个月</option>`).join("")}</select></label><small>按天津人力社保APP或社保分中心核定结果填写。未核定请留空，最长 ${limit} 个月。</small>${officePicker(r, m)}`;
   }
   if (r?.formula)
     return (
@@ -95,6 +112,19 @@ function zonePicker(name: string, m: number, personal = false) {
   return `<label>${name}${r.wageOnly ? " · 仅选已核实的参保地最低工资档（非个人工资）" : "参保辖区"} <select class="tier" data-city="${name}"><option value="">请选择 ${range}</option>${options(Object.keys(r.tiers), zones.get(name))}</select></label>`;
 }
 function bindZones(fn: () => void) {
+  const office = main.querySelector<HTMLSelectElement>("select[data-office]");
+  if (office)
+    office.onchange = () => {
+      branchName = office.value;
+      fn();
+      const current = main.querySelector<HTMLSelectElement>(
+        "select[data-office]",
+      );
+      if (current) {
+        current.closest("details")!.open = true;
+        current.focus({ preventScroll: true });
+      }
+    };
   for (const el of main.querySelectorAll<HTMLSelectElement>("select.approved"))
     el.onchange = () => {
       const key = el.dataset.key!;
