@@ -785,3 +785,14 @@ th {
 :root[data-theme="dark"] :is(dialog, #theme > div, nav.show) {
   background: var(--panel);
 }
+
+#seek, #seekCompare { margin: 18px 0 }
+#seek summary, #seekCompare summary { cursor: pointer; padding: 12px 0 }
+#seek [hidden], #seekCompare [hidden] { display: none }
+#seek table { min-width: 0 }
+#seek td, #seek th { min-width: 0; padding: 8px 4px; white-space: normal; font-size: 14px }
+@media print {
+  #seek .fields { display: none }
+  #seek .scroll { overflow: visible }
+  #seek tr { break-inside: avoid }
+}

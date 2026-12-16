@@ -195,20 +195,7 @@ export function capScenario(rule: Rule | undefined, m: number) {
   const { total } = benefit(rule, m, snapshot, months);
   return total == null ? null : { months, total };
 }
-export function supplement(city: string, date: string, region?: string) {
-  if (city === "广州") {
-    if (date >= "2014-07-01" && date < "2025-01-12")
-      return "原平均缴费工资的15%，最多6个月";
-    if (date >= "2025-01-12" && date < "2025-03-01") return "过渡期需核定";
-  }
-  if (city === "深圳" && date < "2025-02-01") return "旧案需核定";
-  return date >= "2025-03-01" &&
-    date <= snapshot &&
-    (region === "广东" ||
-      ["广州", "深圳", "北京", "上海", "珠海", "佛山", "东莞"].includes(city))
-    ? "无普发月补贴"
-    : "待核实";
-}
+export { supplement } from "./supplements.ts";
 function serial(v: string) {
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(v)) throw Error("请填完整起止年月");
   const [y, m] = v.split("-").map(Number);

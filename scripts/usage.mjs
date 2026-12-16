@@ -9,16 +9,14 @@ export const usage = new Map();
 function add(ids, area, topic, record = {}) {
   for (const id of (ids || "").split(" ").filter(Boolean)) {
     if (!usage.has(id)) usage.set(id, []);
-    usage
-      .get(id)
-      .push({
-        area,
-        topic,
-        article: record.article,
-        start: record.start,
-        end: record.end,
-        verified: record.verified,
-      });
+    usage.get(id).push({
+      area,
+      topic,
+      article: record.article,
+      start: record.start,
+      end: record.end,
+      verified: record.verified,
+    });
   }
 }
 for (const [topic, data] of [
@@ -42,3 +40,18 @@ for (const r of regions)
   add(r.poolRefs, r.name, "医保统筹区参考", { verified: r.poolVerified });
 for (const r of rights) add(r.refs, r.area, r.topic + " · " + r.title, r);
 for (const [title, , ids] of common) add(ids, "全国", title);
+
+import supplements from "../data/unemployment/supplements.json" with { type: "json" };
+for (const p of [
+  ...supplements.monthly,
+  ...supplements.exceptions,
+  supplements.assistance,
+  ...supplements.oneTimeStops,
+  ...supplements.localChecks,
+  ...supplements.special,
+  ...supplements.archive,
+])
+  add(p.refs, p.city || p.area, p.title || "失业期间求职补贴", {
+    verified: supplements.verified,
+    ...p,
+  });

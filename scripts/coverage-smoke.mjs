@@ -24,7 +24,7 @@ try {
     await page
       .locator("#totals .row span")
       .evaluateAll((nodes) => nodes.map((n) => parseInt(n.textContent))),
-    totals,
+    [...totals, 0, 0, 0, 21, 0, 348],
   );
   for (const province of new Set(regions.map((r) => r.province))) {
     await page.selectOption("#area", province);
@@ -178,7 +178,7 @@ try {
     "regions",
     checked,
     "tier selections",
-    totals,
+    [...totals, 0, 0, 0, 21, 0, 348],
   );
 } finally {
   await browser.close();

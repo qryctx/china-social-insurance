@@ -39,6 +39,8 @@ writeFileSync(
   JSON.stringify(
     {
       rights,
+      supplements,
+      seekReview: review,
       snapshot,
       regions,
       unemployment,
@@ -54,6 +56,98 @@ writeFileSync(
     2,
   ),
 );
+import review from "../data/unemployment/seek-review.json" with { type: "json" };
+import supplements from "../data/unemployment/supplements.json" with { type: "json" };
+import {
+  lookup,
+  schedule,
+  seekCounts,
+  seekStatus,
+  oneTimeStatus,
+} from "../src/supplements.ts";
+const seekHeader = [
+  "按月同领状态",
+  "同领条件",
+  "求职补贴月数",
+  "求职补贴合计",
+  "首月现金合计",
+  "全期现金合计",
+  "历史计发",
+  "过渡说明",
+  "按月依据",
+  "特殊项目（不计入）",
+  "专项检索日",
+  "登记失业与就业困难人员",
+  "地方专项现金同领",
+  "援助依据",
+  "地方专项核查说明",
+  "地方核查原文",
+  "失业基金一次性求职补贴",
+  "旧案过渡",
+  "停发原文",
+  "待遇记录核查",
+];
+const seekRows = [];
+const seekTotals = seekCounts(regions.map((c) => c.name));
+function seekFields(city, u) {
+  const { rule, exception, special, closed, checks, refs } = lookup(city);
+  const s = schedule(city, u, 60);
+  const urls = (ids) =>
+    ids
+      .split(" ")
+      .filter(Boolean)
+      .map((id) => sources[id][1])
+      .join(" ");
+  return [
+    s.policy.state,
+    s.policy.note,
+    s.months ?? "待核实",
+    s.extra ?? "待核实",
+    s.rows[0]?.cash ?? "待核实",
+    s.cash ?? "待核实",
+    rule
+      ? rule.start +
+        " 至 " +
+        rule.end +
+        " 失业前" +
+        rule.averageMonths +
+        "个月平均缴费工资×" +
+        rule.percent +
+        "%，最多" +
+        rule.maxMonths +
+        "个月，退休年龄次月停发"
+      : "",
+    [rule?.caseGuide, rule?.transition, exception?.note, rule?.apply].filter(Boolean).join(" "),
+    urls(refs),
+    [...special, ...closed]
+      .map((p) =>
+        [
+          p.area,
+          closed.includes(p) ? `申报已结束（${p.start ? p.start + " 至 " : "截至 "}${p.end}）${p.title}` : p.title,
+          p.who,
+          p.amount,
+          p.apply,
+          p.concurrent,
+          urls(p.refs),
+        ].join(" "),
+      )
+      .join(" / "),
+    supplements.verified,
+    [
+      supplements.assistance.who,
+      supplements.assistance.apply,
+      supplements.assistance.condition,
+    ].join(" "),
+    supplements.assistance.concurrent,
+    urls(supplements.assistance.refs),
+    checks.map(p => p.area + "：" + p.note).join(" / "),
+    urls(checks.map(p => p.refs).join(" ")),
+    oneTimeStatus(city),
+    [lookup(city).oneTimeStop?.caseGuide, lookup(city).oneTimeStop?.transition].filter(Boolean).join(" "),
+    urls(lookup(city).oneTimeStop?.refs || ""),
+    supplements.assistance.review,
+  ];
+}
 const rows = [
   [
     "区划索引",
@@ -74,6 +168,7 @@ const rows = [
     "参保辖区与首月金额_缴费五年",
     "统筹区依据",
     "统筹区资料核对日",
+    ...seekHeader,
   ],
 ];
 for (const r of regions) {
@@ -85,6 +180,8 @@ for (const r of regions) {
   const u = resolvePolicy(unemployment[r.name], provinces[policyArea(r)]),
     m = medical[r.name];
   const b = benefit(u, 60);
+  const fields = seekFields(r.name, u);
+  seekRows.push([r.id, r.province, r.name, ...fields]);
   rows.push([
     r.id,
     r.province,
@@ -125,6 +222,7 @@ for (const r of regions) {
       .map((k) => sources[k][1])
       .join(" "),
     r.poolVerified,
+    ...fields,
   ]);
 }
 writeFileSync(
@@ -223,7 +321,9 @@ for (const p of Object.values(unemployment))
       (p.start || p.currentOnly) && p.verified && p.rates.every((r) => r > 0),
     );
 
-const reviewDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(new Date());
+const reviewDate = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Asia/Shanghai",
+}).format(new Date());
 for (const name of Object.keys(bridge))
   assert(
     regions.some((c) => c.name === name || policyArea(c) === name),
@@ -274,13 +374,16 @@ writeFileSync(
 );
 const totals = counts(matrix);
 const details = regions.map(detail);
-const exitCount = (status) => details.filter((x) => x.公积金离职提取 === status).length;
+const exitCount = (status) =>
+  details.filter((x) => x.公积金离职提取 === status).length;
 const summary = `<!-- coverage -->
 失业金快照 ${snapshot} · 最近补录核实 ${latestReview} · 内地 31 个省级地区 · ${regions.length} 个查询入口
 
 | 地方政策 | 覆盖地区 | 比例 |
 |---|---:|---:|
 ${totals.map((n, i) => `| ${labels[i]} | ${n} | ${((100 * n) / regions.length).toFixed(1)}% |`).join("\n")}
+
+[按月求职补贴](docs/supplements-20261216.md) · 旧制取消 ${seekTotals.历史取消} 地，待核实 ${seekTotals.待核实} 地。
 
 ${conditionalSummary()}公积金按至少一项地方规则计，含封存、转移、贷款或自愿缴存。离职提取已核实 ${exitCount("已核实")} 地，部分核实 ${exitCount("部分核实")} 地，口径冲突 ${exitCount("政策冲突")} 地。统筹区仅作参考。
 <!-- /coverage -->`;
@@ -301,6 +404,45 @@ function download(name, records) {
   );
 }
 for (const id of usage.keys()) assert(sources[id], id);
+download("supplements", [
+  ["代码", "省份", "城市（缴费5年，按快照新申请）", ...seekHeader],
+  ...seekRows,
+]);
+const reviewed = regions.filter(r => r.province !== "广东省");
+assert.equal(Object.keys(review.regions).length, reviewed.length);
+download("seek-projects", [
+  ["适用地区", "专项", "申请对象", "标准", "次数", "申请方式与限制", "同领说明", "记录起日", "记录止日（申报期或政策期见办理说明）", "核验日期", "依据及原文"],
+  ...supplements.special.map(p => [
+    p.area, p.title, p.who, p.amount, p.times, p.apply, p.concurrent, p.start, p.end, p.verified,
+    p.refs.split(" ").map(id => {
+      const e = evidence[id];
+      return [sources[id][0], e.agency, e.article, e.published, sources[id][1]].filter(Boolean).join(" ");
+    }).join(" / "),
+  ]),
+]);
+download("seek-review", [
+  ["区划代码", "地区", "查询城市", "检索日期", "检索轮次", "官方域名候选链接", "摘要含地名", "尝试读取", "提取文本", "文本含地名和补贴词（非资格证明）", "按月同领状态", "一次性项目停发记录", "地方核查说明（含特定人群及历史）", "核查依据（非同领证明）", "其他地方专项（不计入合计）", "已结束申报", "专项依据", "专项核验日期"],
+  ...reviewed.map(r => {
+    const x = review.regions[r.id];
+    assert(x && x.mentions <= x.parsed && x.parsed <= x.attempts && x.attempts <= x.results, r.id);
+    const { checks, oneTimeStop, special, closed } = lookup(r.name);
+    const local = special.filter(p => p.area !== "全国" && p.audience !== "training");
+    const all = [...special, ...closed].filter(p => p.area !== "全国");
+    const describe = p => [p.title, p.who, p.amount, p.apply, p.concurrent].join(" ");
+    const individual = special.filter(p => p.audience === "training");
+    const refs = [oneTimeStop, ...checks, ...individual].flatMap(p => p?.refs.split(" ") || []);
+    return [r.id, policyArea(r), r.name, review.date, x.rounds, x.results, x.named,
+      x.attempts, x.parsed, x.mentions, seekStatus(r.name).state,
+      oneTimeStop?.note, [...checks.map(p => p.area + "：" + p.note),
+        ...individual.map(describe),
+      ].join(" / ") || "尚无针对普通人员的市级同领结论，不能据此推定没有补贴",
+      [...new Set(refs)].map(id => sources[id][1]).join(" "),
+      local.map(describe).join(" / "),
+      closed.map(p => p.end + " 截止 " + describe(p)).join(" / "),
+      [...new Set(all.flatMap(p => p.refs.split(" ")))].map(id => sources[id][1]).join(" "),
+      [...new Set(all.map(p => p.verified))].join(" / ")];
+  }),
+]);
 download("sources", [
   [
     "标识",
@@ -368,12 +510,20 @@ download("history", [
     .map((r) => [r.area, r.title, r.start, r.end, r.amount, r.refs]),
 ]);
 download("coverage", [
-  ["代码", "省份", "地区", ...labels, ...Object.keys(details[0])],
+  [
+    "代码",
+    "省份",
+    "地区",
+    ...labels,
+    ...Object.keys(details[0]),
+    "按月求职补贴状态",
+  ],
   ...regions.map((c, i) => [
     c.id,
     c.province,
     c.name,
     ...matrix[i].map((x) => x.area || x.reason),
     ...Object.values(details[i]),
+    seekRows[i][3],
   ]),
 ]);

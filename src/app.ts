@@ -1,3 +1,11 @@
+import {
+  lookup,
+  seekStatus,
+  schedule,
+  seekCounts,
+  oneTimeStatus,
+  type SeekInput,
+} from "./supplements";
 import evidence from "../data/sources/evidence.json" with { type: "json" };
 import { detail, statuses } from "./detail.ts";
 import bridgeData from "../data/medical/bridge.json";
@@ -300,7 +308,7 @@ function city(n: string) {
     h = health[n];
   main.innerHTML = `<a href="#cities">‹ 城市一览</a>　<a href="${jump(n)}">查看${n}五险一金</a><div class="bar"><h1>${n}</h1><a class="btn" id="add" href="#compare">加入对比</a></div>
  <p class="muted">${c.province}　·　医保统筹区参考 ${c.pool || "待核实"} ${c.poolRefs ? links(c.poolRefs) : ""}　·　${r ? "部分核实" : "地方政策待核实"}</p>
- <section><div class="bar"><h2>失业保险</h2><label>待遇日期 <input type="date" id="date" max="${snapshot}" value="${snapshot}"/></label></div>
+ <section><div class="bar"><h2>失业保险</h2><label>申请日期 <input type="date" id="date" max="${snapshot}" value="${snapshot}"/></label></div>
  <div id="history"></div><h3>最新收录的地方规定</h3><p>${r?.note || "市级标准待核实，请先查看下方全国申领条件。"}</p>
  ${r?.region === "广东" ? "<p>前4年每满一年领1个月，超过4年每满半年再领1个月，最长24个月。2025年省条例删除按月求职补贴。</p>" : ""}
  ${c.province === "湖北省" ? "<p>" + training + "</p>" + links("training") : ""}
@@ -320,7 +328,7 @@ function city(n: string) {
     const v = benefit(r, 60, d);
     get("history").innerHTML = rows({
       缴满5年首月: money(v.rate),
-      按月求职补贴: supplement(n, d, r?.region),
+      按月求职补贴: supplement(n, d, r?.region) + links(lookup(n).refs),
       所选月标准版本起点: v.rate
         ? (r?.history?.find(([a, b]) => a <= d && d <= b)?.[0] ??
           r?.start ??
@@ -338,10 +346,127 @@ function city(n: string) {
   get("date").onchange = history;
   history();
 }
+function seekInputs(compare = false) {
+  return `<div class="fields">
+  <label>申请日<input type="date" id="seekDate" min="2014-07-01" max="${snapshot}" value="${snapshot}"></label>
+  <label>核定起领月（默认申请月）<input type="month" id="seekFirst" max="${snapshot.slice(0, 7)}"></label>
+  <label id="seekWage" hidden>失业前12个月平均失业保险缴费工资（元）<input type="number" step=".01" min=".01" id="seekAvg"></label>
+  ${
+    compare
+      ? ""
+      : `<label>待遇类型<select id="seekType"><option>按月领取</option><option>一次性失业保险金</option></select></label>
+  <label>本次已领失业金（月）<input type="number" id="seekPaid" value="0" min="0" max="24"></label>
+  <label id="seekUsed" hidden>本次已领求职补贴（月）<input type="number" id="seekSub" min="0" max="6" value="0"></label>
+  <label id="seekRetire" hidden>达到法定退休年龄月份（选填）<input type="month" id="seekRet"></label>
+  <label>重新就业等首个停领月（选填）<input type="month" id="seekStop"></label>`
+  }</div>`;
+}
+function localSeekDetails(city: string) {
+  const { special, closed, checks } = lookup(city);
+  const projects = [...special, ...closed].filter(p => p.area !== "全国");
+  if (!projects.length && !checks.length) return "地方专项待核实";
+  return `<details><summary>查看地方记录（${projects.length + checks.length}）</summary>
+    ${projects.map(p => `<h3>${closed.includes(p) ? "申报已结束 · " : ""}${p.title}</h3>
+      <p>${p.who}${p.amount}，限一次。${p.apply}${p.concurrent}。</p>${links(p.refs)}`).join("")}
+    ${checks.map(p => `<h3>${p.title}</h3><p>${p.note}</p>${links(p.refs)}`).join("")}</details>`;
+}
+function seekPanel(n: string, stop = "") {
+  const {
+    rule: r,
+    special,
+    closed,
+    checks,
+    oneTimeStop,
+    assistance: aid,
+  } = lookup(n);
+  const training = special.filter(p => p.audience === "training");
+  const other = special.filter(p => p.audience !== "training");
+  return `<details id="seek"><summary>求职补贴 · ${r ? "旧制已取消 · 查看历史测算" : oneTimeStop ? "原一次性补贴已停发" : "同领待核实"}</summary>
+ ${oneTimeStop ? `<p><b>${oneTimeStatus(n)}</b></p><p>${oneTimeStop.note}</p><p>${oneTimeStop.caseGuide}</p><p>${oneTimeStop.transition}</p>${links(oneTimeStop.refs)}` : ""}
+ <p>按月同领 · ${seekStatus(n).note}</p>
+ ${r ? `<details><summary>修法前已核定，剩余月份还能领吗？</summary><p>${r.caseGuide}</p><p>${r.transition}</p><p>${r.apply}</p><p>${lookup(n).exception?.note || ""}</p>${links(lookup(n).refs)}</details>` : ""}
+ ${stop ? "<p>先核定本次失业金资格和剩余期限。</p>" : `<p>本栏单独复核本次待遇，按核定起领月计，不按离职日或银行到账日计。上方保留快照估算。</p>${r ? seekInputs() : ""}<div id="seekResult" aria-live="polite"></div>`}
+ ${training.length ? `<details><summary>培训合格后的求职补贴 · 同领待核实</summary>${training.map(p => `<h3>${p.title}</h3><p>${p.who}${p.amount}，限一次。${p.apply}${p.concurrent}。</p>${links(p.refs)}`).join("")}</details>` : ""}
+ ${checks.map(p => `<details><summary>${p.area} · 地方求职补贴核查（不计入合计）</summary><p>${p.note}</p>${links(p.refs)}</details>`).join("")}
+ <details><summary>已核定但少发，如何申请核查？</summary><p>${aid.review}</p>${links("seekRecords seekQuery")}</details>
+ <details><summary>${aid.title}</summary><p>${aid.who}${aid.apply}</p><p>${aid.condition}</p><p>${aid.concurrent}</p>${links(aid.refs)}</details>
+ ${closed.length ? `<details><summary>已结束的申报窗口 · 不计入合计</summary>${closed.map(x => `<h3>${x.title}</h3><p>${x.start ? x.start + " 至 " : "截至 "}${x.end}。申请期已过。</p><p>${x.who}${x.amount}，限一次。${x.apply}${x.concurrent}。</p>${links(x.refs)}`).join("")}</details>` : ""}
+ <details><summary>其他求职补贴 · 单独申请，不计入合计</summary>${other.map((x) => `<h3>${x.title}</h3><p>${x.who}${x.amount}，限一次。${x.apply}${x.concurrent}。</p>${links(x.refs)}`).join("")}<p>其他困难人员及异地求职交通项目请向当地公共就业服务机构确认。</p></details></details>`;
+}
+function readSeek(names: string[]) {
+  const date = value("seekDate");
+  if (!date) throw Error("请填写申请日");
+  const once = !!get("seekType") && value("seekType") === "一次性失业保险金";
+  for (const id of ["seekFirst", "seekPaid", "seekStop"]) {
+    const label = get(id)?.closest("label");
+    if (label) label.hidden = once;
+  }
+  const show = names.some(
+    (n) => seekStatus(n, date, once).state === "允许同时领取",
+  );
+  for (const id of ["seekWage", "seekUsed", "seekRetire"])
+    if (get(id)) get(id).hidden = !show;
+  return {
+    applied: date,
+    first: once ? undefined : value("seekFirst") || undefined,
+    average: show && value("seekAvg") ? numeric("seekAvg") : undefined,
+    once,
+    paid: !once && get("seekPaid") ? numeric("seekPaid") : 0,
+    subPaid: show && get("seekSub") ? numeric("seekSub") : 0,
+    retirement:
+      show && get("seekRet") ? value("seekRet") || undefined : undefined,
+    stop: !once && get("seekStop") ? value("seekStop") || undefined : undefined,
+  };
+}
+function updateSeek(n: string, m: number) {
+  const out = get("seekResult");
+  if (!out) return;
+  get("seek").oninput = () => updateSeek(n, m);
+  try {
+    const q: SeekInput = get("seekDate")
+      ? readSeek([n])
+      : { applied: snapshot };
+    const s = schedule(n, rule(n), m, {
+      ...q,
+      approved: approvals.get(approvalKey(n, m)),
+    });
+    const info = lookup(n);
+    const old = s.policy.state === "允许同时领取";
+    const citation = links(
+      [
+        s.policy.refs,
+        rule(n)?.refs,
+        ...(rule(n)?.history || [])
+          .filter(([start, end]) =>
+            s.rows.some(
+              (x) =>
+                x.period >= start.slice(0, 7) && x.period <= end.slice(0, 7),
+            ),
+          )
+          .map((h) => h[3]),
+      ]
+        .filter(Boolean)
+        .join(" "),
+    );
+    if (q.once || !s.rows.length) {
+      out.innerHTML = `<p>${s.policy.note} ${q.once ? "一次性待遇不按月测算。" : s.cash === 0 ? "本次无剩余月份。" : "请先确认申领资格和核定期限。"}</p>${citation}`;
+      return;
+    }
+    out.innerHTML = `<p>${q.applied} 申请 · ${s.rows[0].period} 起剩余 ${s.rows.length} 个月。未来月份按快照标准估算。</p>
+  ${old && q.average ? "<p>平均缴费工资 " + money(q.average) + "</p>" : ""}
+  ${old ? `<p>${s.policy.note}达到法定退休年龄次月停发。${info.rule?.apply}</p>` : s.policy.state === "待核实" && q.applied !== snapshot ? "<p>" + s.policy.note + "</p>" : ""}
+  ${rows({ 剩余失业金: money(s.insurance), 求职补贴: s.policy.state === "历史取消" ? "旧制已取消" : money(s.extra) + (s.months != null ? " · " + s.months + "个月" : ""), 首个未领月合计: money(s.rows[0].cash), 剩余现金合计: money(s.cash) })}
+  <div class="scroll"><table><thead><tr><th>待遇月</th><th>失业金</th><th>求职补贴</th><th>合计</th></tr></thead><tbody>${s.rows.map((x) => `<tr><td>${x.period}</td><td>${money(x.insurance)}</td><td>${x.extra === null || x.extra === 0 ? x.status : money(x.extra)}</td><td>${money(x.cash)}</td></tr>`).join("")}</tbody></table></div>
+  <small>合计仅含失业金与按月求职补贴，缺少金额或资格时不合计。</small><div>${citation}</div>`;
+  } catch (e) {
+    out.textContent = (e as Error).message;
+  }
+}
+
 function compare() {
   main.innerHTML =
     intro("城市对比", "选择 2—5 个地区，按同一缴费时间比较首次申领。") +
-    `<section><div id="selectors"></div><button class="quiet" id="plus">＋ 添加城市</button> <label>累计缴费（月） <input type="number" min="12" max="720" id="duration" value="${quick}"/></label><div id="comparison" class="scroll"></div></section>`;
+    `<section><div id="selectors"></div><button class="quiet" id="plus">＋ 添加城市</button> <label>累计缴费（月） <input type="number" min="12" max="720" id="duration" value="${quick}"/></label><details id="seekCompare"><summary>按申请日比较求职补贴</summary>${seekInputs(true)}<small>历史测算按首次按月申领。累计月份相同，未核实的月标准不参与合计。</small></details><div id="comparison" class="scroll"></div></section>`;
   function draw() {
     const count = numeric("duration");
     if (
@@ -357,16 +482,33 @@ function compare() {
       return;
     }
     setMonths(count);
+    let q;
+    try {
+      q = readSeek(selected);
+      schedule(selected[0], rule(selected[0]), count, q);
+    } catch (e) {
+      get("comparison").textContent = (e as Error).message;
+      return;
+    }
     const values = selected.map((n) => {
       const r = rule(n),
-        v = benefit(r, count),
+        v = benefit(r, count, q.applied),
+        cash = schedule(n, r, count, q),
         h = health[n];
       return [
         `<a href="${jump(n)}">${n} ↗</a>${zonePicker(n, count)}`,
-        money(v.rate),
-        supplement(n, snapshot, r?.region),
+        money(cash.rows.length ? cash.rows[0].insurance : v.rate),
+        cash.policy.note,
+        oneTimeStatus(n, q.applied) + links(lookup(n).oneTimeStop?.refs || ""),
         v.duration ? v.duration + "个月" : termHint(r, count),
-        capText(r, count) || money(v.total),
+        (q.applied === snapshot && capText(r, count)) || money(cash.insurance),
+        cash.policy.state,
+        cash.months == null ? "待核实" : cash.months + "个月",
+        money(cash.extra),
+        money(cash.rows[0]?.cash),
+        money(cash.cash),
+        links(cash.policy.refs),
+        localSeekDetails(n),
         h?.pay,
         h?.out,
         h?.hospital,
@@ -378,9 +520,17 @@ function compare() {
       [
         "城市",
         "首月失业金",
-        "求职补贴",
+        "按月求职补贴",
+        "失业基金一次性求职补贴（申请日口径）",
         "领取期限",
         "失业金合计",
+        "同领资格及状态",
+        "补贴期限",
+        "补贴合计",
+        "首月现金合计",
+        "全期现金合计",
+        "求职补贴依据",
+        "地方专项与历史核查（资料快照，不计入合计）",
         "医保缴费",
         "在职门诊",
         "在职住院",
@@ -420,6 +570,7 @@ function compare() {
     selected.push(cities.find((c) => !selected.includes(c.name))!.name);
     setup();
   };
+  get("seekCompare").oninput = draw;
   get("duration").oninput = draw;
   setup();
 }
@@ -493,7 +644,9 @@ function job() {
             : "") +
           "</p>" +
           (stop ? "" : zonePicker(n, count, true)) +
-          topics(n, true, count, stop);
+          topics(n, true, count, stop) +
+          seekPanel(n, stop);
+        updateSeek(n, count);
         bindZones(show);
       };
       input("payCity").onchange = show;
@@ -624,7 +777,14 @@ function bridge(n: string) {
   );
 }
 import cards from "../data/rights.json";
-import { eligibility, gap, current, readable, fundTiming, monthlyPension } from "./exit";
+import {
+  eligibility,
+  gap,
+  current,
+  readable,
+  fundTiming,
+  monthlyPension,
+} from "./exit";
 const active = (c: (typeof cards)[number]) => current(c, snapshot);
 function topics(n: string, personal = false, count = 0, stop = "") {
   const r = rule(n),
@@ -693,13 +853,22 @@ function topics(n: string, personal = false, count = 0, stop = "") {
     (c) => c.area !== "全国" && readable(c, snapshot),
   );
   const conflict = funds.find(
-    (c) => c.area === fund && c.title === "离职提取条件" && c.status === "政策冲突",
+    (c) =>
+      c.area === fund && c.title === "离职提取条件" && c.status === "政策冲突",
   );
-  const fundGuide = conflict ?? (fund === "广州" ? undefined :
-    localFunds.find((c) => c.area === fund && c.title === "离职提取条件") ??
-    localFunds.find((c) => c.area === fund) ?? localFunds[0]);
+  const fundGuide =
+    conflict ??
+    (fund === "广州"
+      ? undefined
+      : (localFunds.find(
+          (c) => c.area === fund && c.title === "离职提取条件",
+        ) ??
+        localFunds.find((c) => c.area === fund) ??
+        localFunds[0]));
   const fundNational = funds.find((c) => c.area === "全国" && active(c));
-  const canEstimate = !conflict && fundGuide?.status !== "部分核实" &&
+  const canEstimate =
+    !conflict &&
+    fundGuide?.status !== "部分核实" &&
     funds.some((c) => c.area === fund && active(c));
   const timing =
     personal && canEstimate
@@ -740,7 +909,9 @@ function topics(n: string, personal = false, count = 0, stop = "") {
     ).sort((a, b) => Number(a.area === "全国") - Number(b.area === "全国"));
     const proof = [
       refs,
-      ...details.filter((c) => readable(c, snapshot) || c === conflict).map((c) => c.refs),
+      ...details
+        .filter((c) => readable(c, snapshot) || c === conflict)
+        .map((c) => c.refs),
     ].join(" ");
     return `<details class="benefit" ${personal ? "open" : ""}><summary><strong>${title}</strong><span>${what}</span></summary>${rows({ 金额及期限: amount, 申请条件: criteria, 办理方式: apply })}<details><summary>官方依据与细则</summary>${links(proof)}${citations(proof)}${more}${details.map((c) => `<details><summary>${c.title} · ${c.status === "已失效" || (c.end && c.end < snapshot) ? "历史政策" : c.status}</summary><p>${c.who}。${c.amount}</p><p>${c.duration} · ${c.deadline}。${c.apply} ${c.processing || ""}</p><small>${c.area} · ${c.article} ${c.start || ""} ${c.end ? "至 " + c.end : ""} · 核实 ${c.verified || "待核实"}</small><div>${links(c.refs)}</div></details>`).join("")}</details></details>`;
   };
@@ -819,11 +990,12 @@ function topics(n: string, personal = false, count = 0, stop = "") {
     ) +
     draw(
       "住房公积金",
-      fund + (conflict
-        ? " · 离职提取口径有差异，需中心确认。"
-        : fundGuide?.status === "部分核实"
-          ? " · 离职提取条件部分核实，请向缴存中心确认。"
-          : " · 可核查提取或转移，本人余额不计补贴。"),
+      fund +
+        (conflict
+          ? " · 离职提取口径有差异，需中心确认。"
+          : fundGuide?.status === "部分核实"
+            ? " · 离职提取条件部分核实，请向缴存中心确认。"
+            : " · 可核查提取或转移，本人余额不计补贴。"),
       (timing ? timing + " " + (fundGuide?.amount || "") : "") ||
         fundGuide?.amount ||
         (["广州", "北京", "上海"].includes(fund)
@@ -847,13 +1019,14 @@ function topics(n: string, personal = false, count = 0, stop = "") {
 function actions() {
   return '<div class="buttons"><button id="save" class="quiet">导出清单</button><button id="print" class="quiet">打印 / 存为 PDF</button></div>';
 }
+function closedReportSections() {
+  return Array.from(main.querySelectorAll<HTMLDetailsElement>(
+    "#report .benefit:not([open]), #report #seek:not([open]), #report #seek details:not([open])",
+  ));
+}
 let printClosed: HTMLDetailsElement[] = [];
 window.addEventListener("beforeprint", () => {
-  printClosed = [
-    ...main.querySelectorAll<HTMLDetailsElement>(
-      "#report .benefit:not([open])",
-    ),
-  ];
+  printClosed = closedReportSections();
   for (const detail of printClosed) detail.open = true;
 });
 window.addEventListener("afterprint", () => {
@@ -862,11 +1035,7 @@ window.addEventListener("afterprint", () => {
 });
 function bindActions() {
   const withDetails = (fn: () => void) => {
-    const closed = Array.from(
-      get("report").querySelectorAll<HTMLDetailsElement>(
-        ".benefit:not([open])",
-      ),
-    );
+    const closed = closedReportSections();
     closed.forEach((d) => (d.open = true));
     try {
       fn();
@@ -1095,6 +1264,7 @@ function overview(n: string) {
  <div id="report"><div id="zone"></div><div class="summary"><div id="context"></div><div id="numbers" aria-live="polite"></div>
  <div class="bar controls"><a class="btn" href="#job/${c.id}">按实际缴费经历测算</a><button class="text" id="explain" aria-expanded="false">查看计算依据</button></div>
  <div id="basis" hidden><p id="formula"></p>${r?.note || "地方规则待核实。"}<div>${links((r?.refs || "law") + " jobMedical")}</div></div></div>
+ ${seekPanel(n)}
  <div class="bar heading"><h2>五险一金权益</h2><button id="all" class="text">全部展开</button></div>
  ${topics(n, false, quick)}</div>
  <div class="buttons"><a href="#detail/${c.id}">历史标准及医保明细</a><a href="#compare" id="add">加入对比</a></div>${actions()}`;
@@ -1156,7 +1326,7 @@ function overview(n: string) {
     const scenario = b.duration ? "" : capText(r, m);
     get("numbers").innerHTML = short
       ? "<p>缴费不满一年，通常不符合首次申领条件。</p>"
-      : `<div class="metrics">${metric("首月失业金", yuan(b.rate))}${metric(r?.termCaps && b.duration ? "所填核定期" : "领取期限", b.duration ? b.duration + " 个月" : termHint(r, m))}${metric("预计合计", yuan(b.total))}</div>${scenario ? `<p>${scenario}</p>` : ""}<p>领金期间由失业保险基金代缴职工医保${b.duration ? " " + b.duration + " 个月" : ""}。</p>`;
+      : `<div class="metrics">${metric("首月失业金", yuan(b.rate))}${metric(r?.termCaps && b.duration ? "所填核定期" : "领取期限", b.duration ? b.duration + " 个月" : termHint(r, m))}${metric("失业金合计", yuan(b.total))}</div>${scenario ? `<p>${scenario}</p>` : ""}<p>领金期间由失业保险基金代缴职工医保${b.duration ? " " + b.duration + " 个月" : ""}。</p>`;
     get("formula").textContent =
       "按非本人意愿失业、已办理失业登记且有求职要求估算。跨省或曾申领请用完整测算。" +
       (r?.formula && r.average
@@ -1175,6 +1345,7 @@ function overview(n: string) {
           " = " +
           money(b.total)
         : "");
+    updateSeek(n, m);
     const info = quickInfo(b, m, r);
     if (r?.formula && !r.average && m >= 12) {
       info[0][0] =
@@ -1281,6 +1452,23 @@ function stats() {
             ]),
           ),
         );
+      get("totals").innerHTML +=
+        "<h2>失业金与按月求职补贴</h2>" +
+        rows(
+          Object.fromEntries(
+            Object.entries(seekCounts(selected.map((c) => c.name))).map(
+              ([k, v]) => [k, String(v) + " 地"],
+            ),
+          ),
+        ) +
+        "<p>按快照日新申请统计。历史取消仅指已核实的旧制。特殊人群一次性补贴另列。</p>" +
+        `<p>另计：原失业基金一次性求职补贴停止执行 ${selected.filter((c) => lookup(c.name).oneTimeStop).length} 地。</p>` +
+        `<p>有地方专项记录（含已结束申报）${selected.filter(c => {
+          const { special, closed } = lookup(c.name);
+          return [...special, ...closed].some(p => p.area !== "全国");
+        }).length} 地。含区县限定项目，不代表全市可领或可与失业金同领。</p>` +
+        (city ? seekStatus(city.name).note : "") +
+        ' <a href="./supplements.csv" download>全国求职补贴对照 CSV</a> · <a href="./seek-review.csv" download>逐地核查记录 CSV</a> · <a href="./seek-projects.csv" download>专项条件与出处 CSV</a>';
       const records = selected.map(detail);
       get("totals").innerHTML +=
         `<details><summary>地方政策明细</summary><p>按地区计。部分核实包括参考映射和条文关键词线索，不能据此计算。待核实也包含未采用该计发方式的地区。历史版本单列。</p><div style="overflow:auto"><table><thead><tr><th>项目</th>${statuses.map((s) => `<th>${s}</th>`).join("")}</tr></thead><tbody>${Object.keys(

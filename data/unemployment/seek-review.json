@@ -1,0 +1,2789 @@
+{
+  "date": "2026-12-16",
+  "regions": {
+    "110000": {
+      "rounds": 1,
+      "results": 15,
+      "named": 11,
+      "attempts": 14,
+      "parsed": 14,
+      "mentions": 1
+    },
+    "120000": {
+      "rounds": 1,
+      "results": 16,
+      "named": 6,
+      "attempts": 9,
+      "parsed": 8,
+      "mentions": 3
+    },
+    "130100": {
+      "rounds": 1,
+      "results": 14,
+      "named": 4,
+      "attempts": 9,
+      "parsed": 4,
+      "mentions": 0
+    },
+    "130200": {
+      "rounds": 1,
+      "results": 15,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 3,
+      "mentions": 0
+    },
+    "130300": {
+      "rounds": 1,
+      "results": 14,
+      "named": 1,
+      "attempts": 5,
+      "parsed": 4,
+      "mentions": 0
+    },
+    "130400": {
+      "rounds": 1,
+      "results": 14,
+      "named": 2,
+      "attempts": 7,
+      "parsed": 6,
+      "mentions": 2
+    },
+    "130500": {
+      "rounds": 1,
+      "results": 13,
+      "named": 2,
+      "attempts": 6,
+      "parsed": 5,
+      "mentions": 2
+    },
+    "130600": {
+      "rounds": 1,
+      "results": 14,
+      "named": 2,
+      "attempts": 8,
+      "parsed": 7,
+      "mentions": 1
+    },
+    "130700": {
+      "rounds": 2,
+      "results": 21,
+      "named": 4,
+      "attempts": 11,
+      "parsed": 10,
+      "mentions": 2
+    },
+    "130800": {
+      "rounds": 1,
+      "results": 14,
+      "named": 2,
+      "attempts": 7,
+      "parsed": 6,
+      "mentions": 2
+    },
+    "130900": {
+      "rounds": 2,
+      "results": 25,
+      "named": 8,
+      "attempts": 17,
+      "parsed": 15,
+      "mentions": 1
+    },
+    "131000": {
+      "rounds": 1,
+      "results": 14,
+      "named": 7,
+      "attempts": 12,
+      "parsed": 11,
+      "mentions": 6
+    },
+    "131100": {
+      "rounds": 2,
+      "results": 27,
+      "named": 2,
+      "attempts": 18,
+      "parsed": 14,
+      "mentions": 1
+    },
+    "140100": {
+      "rounds": 2,
+      "results": 25,
+      "named": 11,
+      "attempts": 15,
+      "parsed": 13,
+      "mentions": 1
+    },
+    "140200": {
+      "rounds": 2,
+      "results": 24,
+      "named": 5,
+      "attempts": 13,
+      "parsed": 11,
+      "mentions": 2
+    },
+    "140300": {
+      "rounds": 2,
+      "results": 21,
+      "named": 5,
+      "attempts": 11,
+      "parsed": 9,
+      "mentions": 4
+    },
+    "140400": {
+      "rounds": 1,
+      "results": 14,
+      "named": 2,
+      "attempts": 5,
+      "parsed": 3,
+      "mentions": 1
+    },
+    "140500": {
+      "rounds": 2,
+      "results": 27,
+      "named": 1,
+      "attempts": 10,
+      "parsed": 8,
+      "mentions": 0
+    },
+    "140600": {
+      "rounds": 2,
+      "results": 23,
+      "named": 7,
+      "attempts": 10,
+      "parsed": 8,
+      "mentions": 1
+    },
+    "140700": {
+      "rounds": 2,
+      "results": 26,
+      "named": 1,
+      "attempts": 5,
+      "parsed": 4,
+      "mentions": 0
+    },
+    "140800": {
+      "rounds": 2,
+      "results": 25,
+      "named": 6,
+      "attempts": 11,
+      "parsed": 9,
+      "mentions": 2
+    },
+    "140900": {
+      "rounds": 2,
+      "results": 20,
+      "named": 3,
+      "attempts": 9,
+      "parsed": 7,
+      "mentions": 3
+    },
+    "141000": {
+      "rounds": 2,
+      "results": 16,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 4,
+      "mentions": 0
+    },
+    "141100": {
+      "rounds": 2,
+      "results": 25,
+      "named": 5,
+      "attempts": 14,
+      "parsed": 12,
+      "mentions": 3
+    },
+    "150100": {
+      "rounds": 2,
+      "results": 26,
+      "named": 11,
+      "attempts": 15,
+      "parsed": 14,
+      "mentions": 1
+    },
+    "150200": {
+      "rounds": 1,
+      "results": 15,
+      "named": 1,
+      "attempts": 5,
+      "parsed": 5,
+      "mentions": 1
+    },
+    "150300": {
+      "rounds": 2,
+      "results": 26,
+      "named": 4,
+      "attempts": 10,
+      "parsed": 9,
+      "mentions": 1
+    },
+    "150400": {
+      "rounds": 2,
+      "results": 26,
+      "named": 12,
+      "attempts": 18,
+      "parsed": 15,
+      "mentions": 12
+    },
+    "150500": {
+      "rounds": 1,
+      "results": 14,
+      "named": 5,
+      "attempts": 8,
+      "parsed": 4,
+      "mentions": 0
+    },
+    "150600": {
+      "rounds": 1,
+      "results": 15,
+      "named": 2,
+      "attempts": 8,
+      "parsed": 5,
+      "mentions": 1
+    },
+    "150700": {
+      "rounds": 2,
+      "results": 26,
+      "named": 12,
+      "attempts": 15,
+      "parsed": 15,
+      "mentions": 0
+    },
+    "150800": {
+      "rounds": 2,
+      "results": 19,
+      "named": 4,
+      "attempts": 8,
+      "parsed": 6,
+      "mentions": 0
+    },
+    "150900": {
+      "rounds": 2,
+      "results": 27,
+      "named": 5,
+      "attempts": 13,
+      "parsed": 12,
+      "mentions": 2
+    },
+    "152200": {
+      "rounds": 1,
+      "results": 14,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 4,
+      "mentions": 1
+    },
+    "152500": {
+      "rounds": 1,
+      "results": 13,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 3
+    },
+    "152900": {
+      "rounds": 2,
+      "results": 18,
+      "named": 2,
+      "attempts": 7,
+      "parsed": 5,
+      "mentions": 0
+    },
+    "210100": {
+      "rounds": 1,
+      "results": 13,
+      "named": 2,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 6
+    },
+    "210200": {
+      "rounds": 1,
+      "results": 12,
+      "named": 1,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 0
+    },
+    "210300": {
+      "rounds": 2,
+      "results": 24,
+      "named": 8,
+      "attempts": 16,
+      "parsed": 16,
+      "mentions": 8
+    },
+    "210400": {
+      "rounds": 1,
+      "results": 12,
+      "named": 2,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 2
+    },
+    "210500": {
+      "rounds": 1,
+      "results": 12,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 1
+    },
+    "210600": {
+      "rounds": 1,
+      "results": 12,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 1
+    },
+    "210700": {
+      "rounds": 2,
+      "results": 16,
+      "named": 4,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 3
+    },
+    "210800": {
+      "rounds": 1,
+      "results": 11,
+      "named": 2,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 2
+    },
+    "210900": {
+      "rounds": 1,
+      "results": 12,
+      "named": 1,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 1
+    },
+    "211000": {
+      "rounds": 2,
+      "results": 20,
+      "named": 6,
+      "attempts": 14,
+      "parsed": 14,
+      "mentions": 7
+    },
+    "211100": {
+      "rounds": 1,
+      "results": 13,
+      "named": 3,
+      "attempts": 8,
+      "parsed": 8,
+      "mentions": 3
+    },
+    "211200": {
+      "rounds": 2,
+      "results": 25,
+      "named": 9,
+      "attempts": 18,
+      "parsed": 18,
+      "mentions": 5
+    },
+    "211300": {
+      "rounds": 2,
+      "results": 26,
+      "named": 13,
+      "attempts": 19,
+      "parsed": 7,
+      "mentions": 1
+    },
+    "211400": {
+      "rounds": 2,
+      "results": 18,
+      "named": 5,
+      "attempts": 11,
+      "parsed": 11,
+      "mentions": 3
+    },
+    "220100": {
+      "rounds": 1,
+      "results": 15,
+      "named": 4,
+      "attempts": 8,
+      "parsed": 8,
+      "mentions": 4
+    },
+    "220200": {
+      "rounds": 1,
+      "results": 16,
+      "named": 6,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 6
+    },
+    "220300": {
+      "rounds": 2,
+      "results": 21,
+      "named": 4,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 1
+    },
+    "220400": {
+      "rounds": 2,
+      "results": 15,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 1
+    },
+    "220500": {
+      "rounds": 2,
+      "results": 19,
+      "named": 1,
+      "attempts": 9,
+      "parsed": 9,
+      "mentions": 0
+    },
+    "220600": {
+      "rounds": 2,
+      "results": 27,
+      "named": 12,
+      "attempts": 19,
+      "parsed": 19,
+      "mentions": 7
+    },
+    "220700": {
+      "rounds": 2,
+      "results": 17,
+      "named": 2,
+      "attempts": 9,
+      "parsed": 9,
+      "mentions": 1
+    },
+    "220800": {
+      "rounds": 2,
+      "results": 16,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 1
+    },
+    "222400": {
+      "rounds": 2,
+      "results": 16,
+      "named": 1,
+      "attempts": 9,
+      "parsed": 9,
+      "mentions": 1
+    },
+    "230100": {
+      "rounds": 2,
+      "results": 24,
+      "named": 5,
+      "attempts": 17,
+      "parsed": 16,
+      "mentions": 8
+    },
+    "230200": {
+      "rounds": 1,
+      "results": 14,
+      "named": 2,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 4
+    },
+    "230300": {
+      "rounds": 2,
+      "results": 19,
+      "named": 4,
+      "attempts": 10,
+      "parsed": 7,
+      "mentions": 2
+    },
+    "230400": {
+      "rounds": 2,
+      "results": 25,
+      "named": 3,
+      "attempts": 15,
+      "parsed": 13,
+      "mentions": 2
+    },
+    "230500": {
+      "rounds": 2,
+      "results": 21,
+      "named": 1,
+      "attempts": 8,
+      "parsed": 8,
+      "mentions": 2
+    },
+    "230600": {
+      "rounds": 2,
+      "results": 20,
+      "named": 0,
+      "attempts": 11,
+      "parsed": 9,
+      "mentions": 4
+    },
+    "230700": {
+      "rounds": 1,
+      "results": 15,
+      "named": 1,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 3
+    },
+    "230800": {
+      "rounds": 2,
+      "results": 19,
+      "named": 6,
+      "attempts": 12,
+      "parsed": 12,
+      "mentions": 3
+    },
+    "230900": {
+      "rounds": 1,
+      "results": 14,
+      "named": 1,
+      "attempts": 9,
+      "parsed": 9,
+      "mentions": 2
+    },
+    "231000": {
+      "rounds": 2,
+      "results": 15,
+      "named": 3,
+      "attempts": 11,
+      "parsed": 11,
+      "mentions": 2
+    },
+    "231100": {
+      "rounds": 2,
+      "results": 20,
+      "named": 8,
+      "attempts": 16,
+      "parsed": 16,
+      "mentions": 6
+    },
+    "231200": {
+      "rounds": 1,
+      "results": 10,
+      "named": 6,
+      "attempts": 8,
+      "parsed": 6,
+      "mentions": 6
+    },
+    "232700": {
+      "rounds": 1,
+      "results": 12,
+      "named": 1,
+      "attempts": 8,
+      "parsed": 8,
+      "mentions": 3
+    },
+    "310000": {
+      "rounds": 1,
+      "results": 13,
+      "named": 6,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 5
+    },
+    "320100": {
+      "rounds": 1,
+      "results": 12,
+      "named": 4,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 4
+    },
+    "320200": {
+      "rounds": 1,
+      "results": 9,
+      "named": 3,
+      "attempts": 5,
+      "parsed": 5,
+      "mentions": 2
+    },
+    "320300": {
+      "rounds": 1,
+      "results": 13,
+      "named": 2,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 1
+    },
+    "320400": {
+      "rounds": 1,
+      "results": 12,
+      "named": 1,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 5
+    },
+    "320500": {
+      "rounds": 1,
+      "results": 13,
+      "named": 5,
+      "attempts": 11,
+      "parsed": 11,
+      "mentions": 5
+    },
+    "320600": {
+      "rounds": 1,
+      "results": 14,
+      "named": 1,
+      "attempts": 11,
+      "parsed": 11,
+      "mentions": 3
+    },
+    "320700": {
+      "rounds": 2,
+      "results": 22,
+      "named": 7,
+      "attempts": 19,
+      "parsed": 19,
+      "mentions": 10
+    },
+    "320800": {
+      "rounds": 1,
+      "results": 11,
+      "named": 3,
+      "attempts": 7,
+      "parsed": 6,
+      "mentions": 2
+    },
+    "320900": {
+      "rounds": 1,
+      "results": 12,
+      "named": 1,
+      "attempts": 9,
+      "parsed": 9,
+      "mentions": 4
+    },
+    "321000": {
+      "rounds": 2,
+      "results": 25,
+      "named": 11,
+      "attempts": 20,
+      "parsed": 20,
+      "mentions": 5
+    },
+    "321100": {
+      "rounds": 1,
+      "results": 12,
+      "named": 2,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 4
+    },
+    "321200": {
+      "rounds": 2,
+      "results": 26,
+      "named": 11,
+      "attempts": 22,
+      "parsed": 15,
+      "mentions": 6
+    },
+    "321300": {
+      "rounds": 1,
+      "results": 12,
+      "named": 2,
+      "attempts": 9,
+      "parsed": 9,
+      "mentions": 4
+    },
+    "330100": {
+      "rounds": 1,
+      "results": 16,
+      "named": 2,
+      "attempts": 12,
+      "parsed": 11,
+      "mentions": 5
+    },
+    "330200": {
+      "rounds": 2,
+      "results": 28,
+      "named": 6,
+      "attempts": 22,
+      "parsed": 21,
+      "mentions": 9
+    },
+    "330300": {
+      "rounds": 1,
+      "results": 14,
+      "named": 1,
+      "attempts": 9,
+      "parsed": 8,
+      "mentions": 2
+    },
+    "330400": {
+      "rounds": 1,
+      "results": 15,
+      "named": 2,
+      "attempts": 10,
+      "parsed": 9,
+      "mentions": 5
+    },
+    "330500": {
+      "rounds": 2,
+      "results": 20,
+      "named": 5,
+      "attempts": 15,
+      "parsed": 13,
+      "mentions": 3
+    },
+    "330600": {
+      "rounds": 2,
+      "results": 24,
+      "named": 9,
+      "attempts": 17,
+      "parsed": 15,
+      "mentions": 4
+    },
+    "330700": {
+      "rounds": 2,
+      "results": 20,
+      "named": 5,
+      "attempts": 16,
+      "parsed": 16,
+      "mentions": 3
+    },
+    "330800": {
+      "rounds": 2,
+      "results": 24,
+      "named": 7,
+      "attempts": 18,
+      "parsed": 16,
+      "mentions": 5
+    },
+    "330900": {
+      "rounds": 2,
+      "results": 21,
+      "named": 7,
+      "attempts": 15,
+      "parsed": 14,
+      "mentions": 3
+    },
+    "331000": {
+      "rounds": 2,
+      "results": 18,
+      "named": 1,
+      "attempts": 8,
+      "parsed": 7,
+      "mentions": 2
+    },
+    "331100": {
+      "rounds": 2,
+      "results": 19,
+      "named": 3,
+      "attempts": 12,
+      "parsed": 12,
+      "mentions": 3
+    },
+    "340100": {
+      "rounds": 2,
+      "results": 26,
+      "named": 5,
+      "attempts": 20,
+      "parsed": 16,
+      "mentions": 6
+    },
+    "340200": {
+      "rounds": 1,
+      "results": 13,
+      "named": 2,
+      "attempts": 9,
+      "parsed": 7,
+      "mentions": 2
+    },
+    "340300": {
+      "rounds": 1,
+      "results": 11,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 1
+    },
+    "340400": {
+      "rounds": 1,
+      "results": 11,
+      "named": 5,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 5
+    },
+    "340500": {
+      "rounds": 1,
+      "results": 14,
+      "named": 1,
+      "attempts": 8,
+      "parsed": 7,
+      "mentions": 1
+    },
+    "340600": {
+      "rounds": 1,
+      "results": 11,
+      "named": 10,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 9
+    },
+    "340700": {
+      "rounds": 1,
+      "results": 13,
+      "named": 1,
+      "attempts": 9,
+      "parsed": 8,
+      "mentions": 1
+    },
+    "340800": {
+      "rounds": 1,
+      "results": 12,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 5,
+      "mentions": 1
+    },
+    "341000": {
+      "rounds": 2,
+      "results": 22,
+      "named": 6,
+      "attempts": 16,
+      "parsed": 14,
+      "mentions": 3
+    },
+    "341100": {
+      "rounds": 2,
+      "results": 19,
+      "named": 6,
+      "attempts": 13,
+      "parsed": 12,
+      "mentions": 2
+    },
+    "341200": {
+      "rounds": 2,
+      "results": 25,
+      "named": 6,
+      "attempts": 15,
+      "parsed": 13,
+      "mentions": 2
+    },
+    "341300": {
+      "rounds": 2,
+      "results": 20,
+      "named": 3,
+      "attempts": 11,
+      "parsed": 10,
+      "mentions": 0
+    },
+    "341500": {
+      "rounds": 1,
+      "results": 12,
+      "named": 7,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 8
+    },
+    "341600": {
+      "rounds": 1,
+      "results": 14,
+      "named": 3,
+      "attempts": 10,
+      "parsed": 8,
+      "mentions": 2
+    },
+    "341700": {
+      "rounds": 2,
+      "results": 25,
+      "named": 9,
+      "attempts": 19,
+      "parsed": 17,
+      "mentions": 5
+    },
+    "341800": {
+      "rounds": 1,
+      "results": 13,
+      "named": 9,
+      "attempts": 10,
+      "parsed": 6,
+      "mentions": 5
+    },
+    "350100": {
+      "rounds": 1,
+      "results": 13,
+      "named": 4,
+      "attempts": 6,
+      "parsed": 5,
+      "mentions": 4
+    },
+    "350200": {
+      "rounds": 1,
+      "results": 14,
+      "named": 2,
+      "attempts": 5,
+      "parsed": 4,
+      "mentions": 1
+    },
+    "350300": {
+      "rounds": 2,
+      "results": 27,
+      "named": 8,
+      "attempts": 16,
+      "parsed": 16,
+      "mentions": 11
+    },
+    "350400": {
+      "rounds": 2,
+      "results": 28,
+      "named": 10,
+      "attempts": 19,
+      "parsed": 18,
+      "mentions": 17
+    },
+    "350500": {
+      "rounds": 1,
+      "results": 12,
+      "named": 3,
+      "attempts": 4,
+      "parsed": 4,
+      "mentions": 3
+    },
+    "350600": {
+      "rounds": 2,
+      "results": 27,
+      "named": 7,
+      "attempts": 18,
+      "parsed": 18,
+      "mentions": 14
+    },
+    "350700": {
+      "rounds": 1,
+      "results": 12,
+      "named": 2,
+      "attempts": 3,
+      "parsed": 3,
+      "mentions": 2
+    },
+    "350800": {
+      "rounds": 1,
+      "results": 12,
+      "named": 2,
+      "attempts": 4,
+      "parsed": 4,
+      "mentions": 4
+    },
+    "350900": {
+      "rounds": 2,
+      "results": 28,
+      "named": 7,
+      "attempts": 17,
+      "parsed": 16,
+      "mentions": 11
+    },
+    "360100": {
+      "rounds": 1,
+      "results": 9,
+      "named": 4,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 4
+    },
+    "360200": {
+      "rounds": 1,
+      "results": 11,
+      "named": 1,
+      "attempts": 5,
+      "parsed": 5,
+      "mentions": 1
+    },
+    "360300": {
+      "rounds": 2,
+      "results": 24,
+      "named": 12,
+      "attempts": 18,
+      "parsed": 18,
+      "mentions": 0
+    },
+    "360400": {
+      "rounds": 1,
+      "results": 11,
+      "named": 1,
+      "attempts": 5,
+      "parsed": 4,
+      "mentions": 1
+    },
+    "360500": {
+      "rounds": 1,
+      "results": 12,
+      "named": 1,
+      "attempts": 4,
+      "parsed": 4,
+      "mentions": 1
+    },
+    "360600": {
+      "rounds": 2,
+      "results": 21,
+      "named": 3,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 0
+    },
+    "360700": {
+      "rounds": 1,
+      "results": 13,
+      "named": 5,
+      "attempts": 9,
+      "parsed": 8,
+      "mentions": 4
+    },
+    "360800": {
+      "rounds": 1,
+      "results": 10,
+      "named": 2,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 2
+    },
+    "360900": {
+      "rounds": 2,
+      "results": 24,
+      "named": 10,
+      "attempts": 13,
+      "parsed": 13,
+      "mentions": 2
+    },
+    "361000": {
+      "rounds": 2,
+      "results": 23,
+      "named": 2,
+      "attempts": 15,
+      "parsed": 15,
+      "mentions": 2
+    },
+    "361100": {
+      "rounds": 2,
+      "results": 24,
+      "named": 12,
+      "attempts": 18,
+      "parsed": 18,
+      "mentions": 9
+    },
+    "370100": {
+      "rounds": 1,
+      "results": 15,
+      "named": 9,
+      "attempts": 13,
+      "parsed": 12,
+      "mentions": 7
+    },
+    "370200": {
+      "rounds": 1,
+      "results": 16,
+      "named": 3,
+      "attempts": 10,
+      "parsed": 9,
+      "mentions": 1
+    },
+    "370300": {
+      "rounds": 1,
+      "results": 14,
+      "named": 4,
+      "attempts": 9,
+      "parsed": 7,
+      "mentions": 3
+    },
+    "370400": {
+      "rounds": 2,
+      "results": 24,
+      "named": 7,
+      "attempts": 16,
+      "parsed": 14,
+      "mentions": 0
+    },
+    "370500": {
+      "rounds": 2,
+      "results": 24,
+      "named": 6,
+      "attempts": 15,
+      "parsed": 14,
+      "mentions": 1
+    },
+    "370600": {
+      "rounds": 1,
+      "results": 18,
+      "named": 1,
+      "attempts": 11,
+      "parsed": 10,
+      "mentions": 0
+    },
+    "370700": {
+      "rounds": 1,
+      "results": 17,
+      "named": 1,
+      "attempts": 9,
+      "parsed": 7,
+      "mentions": 0
+    },
+    "370800": {
+      "rounds": 1,
+      "results": 13,
+      "named": 1,
+      "attempts": 5,
+      "parsed": 4,
+      "mentions": 1
+    },
+    "370900": {
+      "rounds": 1,
+      "results": 14,
+      "named": 2,
+      "attempts": 8,
+      "parsed": 8,
+      "mentions": 1
+    },
+    "371000": {
+      "rounds": 2,
+      "results": 30,
+      "named": 12,
+      "attempts": 23,
+      "parsed": 19,
+      "mentions": 5
+    },
+    "371100": {
+      "rounds": 2,
+      "results": 28,
+      "named": 11,
+      "attempts": 20,
+      "parsed": 19,
+      "mentions": 3
+    },
+    "371300": {
+      "rounds": 1,
+      "results": 16,
+      "named": 3,
+      "attempts": 11,
+      "parsed": 9,
+      "mentions": 2
+    },
+    "371400": {
+      "rounds": 2,
+      "results": 24,
+      "named": 4,
+      "attempts": 16,
+      "parsed": 14,
+      "mentions": 0
+    },
+    "371500": {
+      "rounds": 2,
+      "results": 19,
+      "named": 1,
+      "attempts": 7,
+      "parsed": 6,
+      "mentions": 0
+    },
+    "371600": {
+      "rounds": 1,
+      "results": 16,
+      "named": 1,
+      "attempts": 9,
+      "parsed": 8,
+      "mentions": 0
+    },
+    "371700": {
+      "rounds": 1,
+      "results": 16,
+      "named": 1,
+      "attempts": 8,
+      "parsed": 7,
+      "mentions": 0
+    },
+    "410100": {
+      "rounds": 2,
+      "results": 20,
+      "named": 9,
+      "attempts": 17,
+      "parsed": 15,
+      "mentions": 9
+    },
+    "410200": {
+      "rounds": 2,
+      "results": 24,
+      "named": 9,
+      "attempts": 18,
+      "parsed": 18,
+      "mentions": 6
+    },
+    "410300": {
+      "rounds": 2,
+      "results": 24,
+      "named": 5,
+      "attempts": 17,
+      "parsed": 14,
+      "mentions": 5
+    },
+    "410400": {
+      "rounds": 1,
+      "results": 12,
+      "named": 1,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 2
+    },
+    "410500": {
+      "rounds": 1,
+      "results": 13,
+      "named": 1,
+      "attempts": 9,
+      "parsed": 7,
+      "mentions": 0
+    },
+    "410600": {
+      "rounds": 1,
+      "results": 15,
+      "named": 1,
+      "attempts": 10,
+      "parsed": 9,
+      "mentions": 1
+    },
+    "410700": {
+      "rounds": 2,
+      "results": 24,
+      "named": 4,
+      "attempts": 18,
+      "parsed": 17,
+      "mentions": 5
+    },
+    "410800": {
+      "rounds": 2,
+      "results": 23,
+      "named": 12,
+      "attempts": 19,
+      "parsed": 19,
+      "mentions": 4
+    },
+    "410900": {
+      "rounds": 2,
+      "results": 25,
+      "named": 12,
+      "attempts": 20,
+      "parsed": 19,
+      "mentions": 11
+    },
+    "411000": {
+      "rounds": 1,
+      "results": 13,
+      "named": 4,
+      "attempts": 11,
+      "parsed": 11,
+      "mentions": 4
+    },
+    "411100": {
+      "rounds": 2,
+      "results": 17,
+      "named": 6,
+      "attempts": 14,
+      "parsed": 13,
+      "mentions": 4
+    },
+    "411200": {
+      "rounds": 2,
+      "results": 24,
+      "named": 11,
+      "attempts": 20,
+      "parsed": 20,
+      "mentions": 8
+    },
+    "411300": {
+      "rounds": 1,
+      "results": 14,
+      "named": 4,
+      "attempts": 11,
+      "parsed": 11,
+      "mentions": 4
+    },
+    "411400": {
+      "rounds": 2,
+      "results": 16,
+      "named": 4,
+      "attempts": 11,
+      "parsed": 10,
+      "mentions": 2
+    },
+    "411500": {
+      "rounds": 2,
+      "results": 27,
+      "named": 12,
+      "attempts": 22,
+      "parsed": 21,
+      "mentions": 7
+    },
+    "411600": {
+      "rounds": 1,
+      "results": 11,
+      "named": 5,
+      "attempts": 9,
+      "parsed": 9,
+      "mentions": 3
+    },
+    "411700": {
+      "rounds": 2,
+      "results": 17,
+      "named": 6,
+      "attempts": 14,
+      "parsed": 13,
+      "mentions": 4
+    },
+    "419001": {
+      "rounds": 1,
+      "results": 12,
+      "named": 2,
+      "attempts": 7,
+      "parsed": 6,
+      "mentions": 1
+    },
+    "420100": {
+      "rounds": 1,
+      "results": 12,
+      "named": 4,
+      "attempts": 9,
+      "parsed": 8,
+      "mentions": 5
+    },
+    "420200": {
+      "rounds": 2,
+      "results": 26,
+      "named": 12,
+      "attempts": 18,
+      "parsed": 17,
+      "mentions": 12
+    },
+    "420300": {
+      "rounds": 2,
+      "results": 23,
+      "named": 4,
+      "attempts": 12,
+      "parsed": 12,
+      "mentions": 4
+    },
+    "420500": {
+      "rounds": 2,
+      "results": 24,
+      "named": 9,
+      "attempts": 17,
+      "parsed": 17,
+      "mentions": 8
+    },
+    "420600": {
+      "rounds": 1,
+      "results": 13,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 5,
+      "mentions": 1
+    },
+    "420700": {
+      "rounds": 1,
+      "results": 13,
+      "named": 5,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 5
+    },
+    "420800": {
+      "rounds": 2,
+      "results": 26,
+      "named": 7,
+      "attempts": 14,
+      "parsed": 14,
+      "mentions": 7
+    },
+    "420900": {
+      "rounds": 2,
+      "results": 21,
+      "named": 4,
+      "attempts": 13,
+      "parsed": 13,
+      "mentions": 4
+    },
+    "421000": {
+      "rounds": 2,
+      "results": 24,
+      "named": 2,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 4
+    },
+    "421100": {
+      "rounds": 2,
+      "results": 25,
+      "named": 4,
+      "attempts": 17,
+      "parsed": 17,
+      "mentions": 5
+    },
+    "421200": {
+      "rounds": 2,
+      "results": 20,
+      "named": 4,
+      "attempts": 9,
+      "parsed": 9,
+      "mentions": 4
+    },
+    "421300": {
+      "rounds": 1,
+      "results": 13,
+      "named": 3,
+      "attempts": 10,
+      "parsed": 9,
+      "mentions": 2
+    },
+    "422800": {
+      "rounds": 2,
+      "results": 13,
+      "named": 1,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 1
+    },
+    "429004": {
+      "rounds": 2,
+      "results": 18,
+      "named": 4,
+      "attempts": 11,
+      "parsed": 11,
+      "mentions": 3
+    },
+    "429005": {
+      "rounds": 1,
+      "results": 13,
+      "named": 5,
+      "attempts": 9,
+      "parsed": 9,
+      "mentions": 6
+    },
+    "429006": {
+      "rounds": 1,
+      "results": 15,
+      "named": 2,
+      "attempts": 9,
+      "parsed": 9,
+      "mentions": 3
+    },
+    "429021": {
+      "rounds": 1,
+      "results": 12,
+      "named": 2,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 3
+    },
+    "430100": {
+      "rounds": 1,
+      "results": 13,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 2
+    },
+    "430200": {
+      "rounds": 2,
+      "results": 21,
+      "named": 2,
+      "attempts": 7,
+      "parsed": 6,
+      "mentions": 1
+    },
+    "430300": {
+      "rounds": 2,
+      "results": 22,
+      "named": 6,
+      "attempts": 10,
+      "parsed": 9,
+      "mentions": 4
+    },
+    "430400": {
+      "rounds": 2,
+      "results": 19,
+      "named": 3,
+      "attempts": 6,
+      "parsed": 3,
+      "mentions": 0
+    },
+    "430500": {
+      "rounds": 2,
+      "results": 19,
+      "named": 2,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 1
+    },
+    "430600": {
+      "rounds": 1,
+      "results": 12,
+      "named": 2,
+      "attempts": 4,
+      "parsed": 4,
+      "mentions": 2
+    },
+    "430700": {
+      "rounds": 1,
+      "results": 13,
+      "named": 1,
+      "attempts": 5,
+      "parsed": 5,
+      "mentions": 0
+    },
+    "430800": {
+      "rounds": 2,
+      "results": 22,
+      "named": 3,
+      "attempts": 9,
+      "parsed": 8,
+      "mentions": 4
+    },
+    "430900": {
+      "rounds": 1,
+      "results": 13,
+      "named": 1,
+      "attempts": 5,
+      "parsed": 5,
+      "mentions": 1
+    },
+    "431000": {
+      "rounds": 2,
+      "results": 23,
+      "named": 7,
+      "attempts": 12,
+      "parsed": 10,
+      "mentions": 3
+    },
+    "431100": {
+      "rounds": 1,
+      "results": 13,
+      "named": 3,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 3
+    },
+    "431200": {
+      "rounds": 1,
+      "results": 12,
+      "named": 2,
+      "attempts": 5,
+      "parsed": 4,
+      "mentions": 0
+    },
+    "431300": {
+      "rounds": 2,
+      "results": 19,
+      "named": 2,
+      "attempts": 6,
+      "parsed": 5,
+      "mentions": 1
+    },
+    "433100": {
+      "rounds": 2,
+      "results": 15,
+      "named": 2,
+      "attempts": 5,
+      "parsed": 5,
+      "mentions": 2
+    },
+    "450100": {
+      "rounds": 2,
+      "results": 27,
+      "named": 10,
+      "attempts": 17,
+      "parsed": 16,
+      "mentions": 6
+    },
+    "450200": {
+      "rounds": 2,
+      "results": 28,
+      "named": 11,
+      "attempts": 17,
+      "parsed": 16,
+      "mentions": 2
+    },
+    "450300": {
+      "rounds": 2,
+      "results": 26,
+      "named": 7,
+      "attempts": 14,
+      "parsed": 12,
+      "mentions": 0
+    },
+    "450400": {
+      "rounds": 2,
+      "results": 28,
+      "named": 11,
+      "attempts": 18,
+      "parsed": 16,
+      "mentions": 2
+    },
+    "450500": {
+      "rounds": 2,
+      "results": 26,
+      "named": 6,
+      "attempts": 13,
+      "parsed": 11,
+      "mentions": 2
+    },
+    "450600": {
+      "rounds": 2,
+      "results": 22,
+      "named": 8,
+      "attempts": 15,
+      "parsed": 14,
+      "mentions": 3
+    },
+    "450700": {
+      "rounds": 2,
+      "results": 19,
+      "named": 0,
+      "attempts": 5,
+      "parsed": 4,
+      "mentions": 2
+    },
+    "450800": {
+      "rounds": 2,
+      "results": 24,
+      "named": 4,
+      "attempts": 9,
+      "parsed": 8,
+      "mentions": 2
+    },
+    "450900": {
+      "rounds": 2,
+      "results": 22,
+      "named": 3,
+      "attempts": 10,
+      "parsed": 9,
+      "mentions": 3
+    },
+    "451000": {
+      "rounds": 2,
+      "results": 20,
+      "named": 4,
+      "attempts": 9,
+      "parsed": 8,
+      "mentions": 1
+    },
+    "451100": {
+      "rounds": 2,
+      "results": 26,
+      "named": 5,
+      "attempts": 14,
+      "parsed": 13,
+      "mentions": 0
+    },
+    "451200": {
+      "rounds": 2,
+      "results": 18,
+      "named": 3,
+      "attempts": 7,
+      "parsed": 6,
+      "mentions": 0
+    },
+    "451300": {
+      "rounds": 2,
+      "results": 27,
+      "named": 7,
+      "attempts": 15,
+      "parsed": 14,
+      "mentions": 5
+    },
+    "451400": {
+      "rounds": 2,
+      "results": 20,
+      "named": 2,
+      "attempts": 7,
+      "parsed": 5,
+      "mentions": 0
+    },
+    "460100": {
+      "rounds": 2,
+      "results": 27,
+      "named": 9,
+      "attempts": 17,
+      "parsed": 17,
+      "mentions": 1
+    },
+    "460200": {
+      "rounds": 1,
+      "results": 16,
+      "named": 2,
+      "attempts": 9,
+      "parsed": 8,
+      "mentions": 0
+    },
+    "460300": {
+      "rounds": 2,
+      "results": 20,
+      "named": 0,
+      "attempts": 8,
+      "parsed": 8,
+      "mentions": 0
+    },
+    "460400": {
+      "rounds": 1,
+      "results": 15,
+      "named": 2,
+      "attempts": 8,
+      "parsed": 7,
+      "mentions": 1
+    },
+    "469001": {
+      "rounds": 2,
+      "results": 18,
+      "named": 3,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 0
+    },
+    "469002": {
+      "rounds": 2,
+      "results": 26,
+      "named": 6,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 0
+    },
+    "469005": {
+      "rounds": 2,
+      "results": 23,
+      "named": 7,
+      "attempts": 12,
+      "parsed": 10,
+      "mentions": 7
+    },
+    "469006": {
+      "rounds": 2,
+      "results": 19,
+      "named": 0,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 1
+    },
+    "469007": {
+      "rounds": 2,
+      "results": 26,
+      "named": 0,
+      "attempts": 13,
+      "parsed": 11,
+      "mentions": 3
+    },
+    "469021": {
+      "rounds": 2,
+      "results": 26,
+      "named": 0,
+      "attempts": 13,
+      "parsed": 11,
+      "mentions": 0
+    },
+    "469022": {
+      "rounds": 2,
+      "results": 17,
+      "named": 0,
+      "attempts": 7,
+      "parsed": 6,
+      "mentions": 0
+    },
+    "469023": {
+      "rounds": 2,
+      "results": 19,
+      "named": 2,
+      "attempts": 10,
+      "parsed": 9,
+      "mentions": 1
+    },
+    "469024": {
+      "rounds": 2,
+      "results": 19,
+      "named": 0,
+      "attempts": 7,
+      "parsed": 6,
+      "mentions": 0
+    },
+    "469025": {
+      "rounds": 2,
+      "results": 14,
+      "named": 0,
+      "attempts": 4,
+      "parsed": 3,
+      "mentions": 0
+    },
+    "469026": {
+      "rounds": 2,
+      "results": 14,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 5,
+      "mentions": 0
+    },
+    "469027": {
+      "rounds": 2,
+      "results": 13,
+      "named": 0,
+      "attempts": 5,
+      "parsed": 3,
+      "mentions": 0
+    },
+    "469028": {
+      "rounds": 2,
+      "results": 13,
+      "named": 0,
+      "attempts": 5,
+      "parsed": 4,
+      "mentions": 0
+    },
+    "469029": {
+      "rounds": 2,
+      "results": 12,
+      "named": 0,
+      "attempts": 4,
+      "parsed": 3,
+      "mentions": 0
+    },
+    "469030": {
+      "rounds": 2,
+      "results": 13,
+      "named": 0,
+      "attempts": 2,
+      "parsed": 1,
+      "mentions": 0
+    },
+    "500000": {
+      "rounds": 1,
+      "results": 12,
+      "named": 9,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 9
+    },
+    "510100": {
+      "rounds": 2,
+      "results": 26,
+      "named": 6,
+      "attempts": 17,
+      "parsed": 12,
+      "mentions": 7
+    },
+    "510300": {
+      "rounds": 2,
+      "results": 26,
+      "named": 9,
+      "attempts": 19,
+      "parsed": 17,
+      "mentions": 0
+    },
+    "510400": {
+      "rounds": 2,
+      "results": 23,
+      "named": 10,
+      "attempts": 15,
+      "parsed": 15,
+      "mentions": 0
+    },
+    "510500": {
+      "rounds": 2,
+      "results": 23,
+      "named": 9,
+      "attempts": 16,
+      "parsed": 15,
+      "mentions": 2
+    },
+    "510600": {
+      "rounds": 2,
+      "results": 20,
+      "named": 3,
+      "attempts": 14,
+      "parsed": 13,
+      "mentions": 2
+    },
+    "510700": {
+      "rounds": 2,
+      "results": 18,
+      "named": 0,
+      "attempts": 9,
+      "parsed": 9,
+      "mentions": 1
+    },
+    "510800": {
+      "rounds": 2,
+      "results": 21,
+      "named": 7,
+      "attempts": 15,
+      "parsed": 14,
+      "mentions": 0
+    },
+    "510900": {
+      "rounds": 2,
+      "results": 17,
+      "named": 3,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 0
+    },
+    "511000": {
+      "rounds": 2,
+      "results": 16,
+      "named": 2,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 0
+    },
+    "511100": {
+      "rounds": 1,
+      "results": 12,
+      "named": 2,
+      "attempts": 4,
+      "parsed": 3,
+      "mentions": 1
+    },
+    "511300": {
+      "rounds": 2,
+      "results": 18,
+      "named": 3,
+      "attempts": 9,
+      "parsed": 8,
+      "mentions": 3
+    },
+    "511400": {
+      "rounds": 2,
+      "results": 25,
+      "named": 10,
+      "attempts": 16,
+      "parsed": 16,
+      "mentions": 1
+    },
+    "511500": {
+      "rounds": 2,
+      "results": 25,
+      "named": 6,
+      "attempts": 13,
+      "parsed": 13,
+      "mentions": 4
+    },
+    "511600": {
+      "rounds": 1,
+      "results": 14,
+      "named": 2,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 1
+    },
+    "511700": {
+      "rounds": 2,
+      "results": 27,
+      "named": 10,
+      "attempts": 18,
+      "parsed": 18,
+      "mentions": 3
+    },
+    "511800": {
+      "rounds": 2,
+      "results": 18,
+      "named": 4,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 1
+    },
+    "511900": {
+      "rounds": 1,
+      "results": 13,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 1
+    },
+    "512000": {
+      "rounds": 1,
+      "results": 14,
+      "named": 1,
+      "attempts": 9,
+      "parsed": 9,
+      "mentions": 1
+    },
+    "513200": {
+      "rounds": 1,
+      "results": 13,
+      "named": 3,
+      "attempts": 9,
+      "parsed": 8,
+      "mentions": 1
+    },
+    "513300": {
+      "rounds": 2,
+      "results": 15,
+      "named": 3,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 0
+    },
+    "513400": {
+      "rounds": 2,
+      "results": 14,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 0
+    },
+    "520100": {
+      "rounds": 2,
+      "results": 25,
+      "named": 8,
+      "attempts": 17,
+      "parsed": 16,
+      "mentions": 10
+    },
+    "520200": {
+      "rounds": 2,
+      "results": 24,
+      "named": 8,
+      "attempts": 18,
+      "parsed": 16,
+      "mentions": 5
+    },
+    "520300": {
+      "rounds": 2,
+      "results": 25,
+      "named": 9,
+      "attempts": 17,
+      "parsed": 16,
+      "mentions": 4
+    },
+    "520400": {
+      "rounds": 2,
+      "results": 26,
+      "named": 12,
+      "attempts": 18,
+      "parsed": 16,
+      "mentions": 4
+    },
+    "520500": {
+      "rounds": 2,
+      "results": 26,
+      "named": 1,
+      "attempts": 17,
+      "parsed": 15,
+      "mentions": 2
+    },
+    "520600": {
+      "rounds": 2,
+      "results": 26,
+      "named": 6,
+      "attempts": 16,
+      "parsed": 15,
+      "mentions": 10
+    },
+    "522300": {
+      "rounds": 2,
+      "results": 14,
+      "named": 0,
+      "attempts": 6,
+      "parsed": 4,
+      "mentions": 0
+    },
+    "522600": {
+      "rounds": 2,
+      "results": 15,
+      "named": 2,
+      "attempts": 7,
+      "parsed": 5,
+      "mentions": 0
+    },
+    "522700": {
+      "rounds": 2,
+      "results": 13,
+      "named": 1,
+      "attempts": 7,
+      "parsed": 5,
+      "mentions": 1
+    },
+    "530100": {
+      "rounds": 2,
+      "results": 24,
+      "named": 2,
+      "attempts": 15,
+      "parsed": 10,
+      "mentions": 6
+    },
+    "530300": {
+      "rounds": 2,
+      "results": 23,
+      "named": 6,
+      "attempts": 14,
+      "parsed": 11,
+      "mentions": 5
+    },
+    "530400": {
+      "rounds": 1,
+      "results": 12,
+      "named": 4,
+      "attempts": 7,
+      "parsed": 5,
+      "mentions": 5
+    },
+    "530500": {
+      "rounds": 1,
+      "results": 9,
+      "named": 2,
+      "attempts": 4,
+      "parsed": 3,
+      "mentions": 1
+    },
+    "530600": {
+      "rounds": 2,
+      "results": 25,
+      "named": 0,
+      "attempts": 11,
+      "parsed": 7,
+      "mentions": 4
+    },
+    "530700": {
+      "rounds": 2,
+      "results": 15,
+      "named": 1,
+      "attempts": 8,
+      "parsed": 5,
+      "mentions": 1
+    },
+    "530800": {
+      "rounds": 2,
+      "results": 23,
+      "named": 2,
+      "attempts": 13,
+      "parsed": 8,
+      "mentions": 6
+    },
+    "530900": {
+      "rounds": 2,
+      "results": 22,
+      "named": 3,
+      "attempts": 11,
+      "parsed": 7,
+      "mentions": 4
+    },
+    "532300": {
+      "rounds": 2,
+      "results": 14,
+      "named": 2,
+      "attempts": 7,
+      "parsed": 4,
+      "mentions": 0
+    },
+    "532500": {
+      "rounds": 2,
+      "results": 23,
+      "named": 11,
+      "attempts": 16,
+      "parsed": 13,
+      "mentions": 10
+    },
+    "532600": {
+      "rounds": 2,
+      "results": 13,
+      "named": 4,
+      "attempts": 8,
+      "parsed": 7,
+      "mentions": 2
+    },
+    "532800": {
+      "rounds": 1,
+      "results": 11,
+      "named": 1,
+      "attempts": 4,
+      "parsed": 3,
+      "mentions": 0
+    },
+    "532900": {
+      "rounds": 2,
+      "results": 12,
+      "named": 1,
+      "attempts": 4,
+      "parsed": 1,
+      "mentions": 0
+    },
+    "533100": {
+      "rounds": 2,
+      "results": 12,
+      "named": 0,
+      "attempts": 4,
+      "parsed": 2,
+      "mentions": 0
+    },
+    "533300": {
+      "rounds": 2,
+      "results": 13,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 3,
+      "mentions": 0
+    },
+    "533400": {
+      "rounds": 2,
+      "results": 16,
+      "named": 2,
+      "attempts": 4,
+      "parsed": 4,
+      "mentions": 2
+    },
+    "540100": {
+      "rounds": 2,
+      "results": 26,
+      "named": 8,
+      "attempts": 15,
+      "parsed": 13,
+      "mentions": 9
+    },
+    "540200": {
+      "rounds": 2,
+      "results": 27,
+      "named": 2,
+      "attempts": 13,
+      "parsed": 12,
+      "mentions": 6
+    },
+    "540300": {
+      "rounds": 1,
+      "results": 13,
+      "named": 1,
+      "attempts": 3,
+      "parsed": 3,
+      "mentions": 1
+    },
+    "540400": {
+      "rounds": 2,
+      "results": 28,
+      "named": 10,
+      "attempts": 16,
+      "parsed": 15,
+      "mentions": 9
+    },
+    "540500": {
+      "rounds": 1,
+      "results": 13,
+      "named": 1,
+      "attempts": 3,
+      "parsed": 3,
+      "mentions": 1
+    },
+    "540600": {
+      "rounds": 2,
+      "results": 26,
+      "named": 8,
+      "attempts": 16,
+      "parsed": 14,
+      "mentions": 7
+    },
+    "542500": {
+      "rounds": 2,
+      "results": 27,
+      "named": 12,
+      "attempts": 16,
+      "parsed": 16,
+      "mentions": 11
+    },
+    "610100": {
+      "rounds": 1,
+      "results": 13,
+      "named": 3,
+      "attempts": 8,
+      "parsed": 6,
+      "mentions": 1
+    },
+    "610200": {
+      "rounds": 1,
+      "results": 14,
+      "named": 5,
+      "attempts": 9,
+      "parsed": 7,
+      "mentions": 5
+    },
+    "610300": {
+      "rounds": 1,
+      "results": 15,
+      "named": 5,
+      "attempts": 10,
+      "parsed": 8,
+      "mentions": 5
+    },
+    "610400": {
+      "rounds": 2,
+      "results": 25,
+      "named": 12,
+      "attempts": 18,
+      "parsed": 16,
+      "mentions": 0
+    },
+    "610500": {
+      "rounds": 2,
+      "results": 22,
+      "named": 7,
+      "attempts": 14,
+      "parsed": 12,
+      "mentions": 2
+    },
+    "610600": {
+      "rounds": 2,
+      "results": 17,
+      "named": 1,
+      "attempts": 7,
+      "parsed": 5,
+      "mentions": 0
+    },
+    "610700": {
+      "rounds": 2,
+      "results": 27,
+      "named": 12,
+      "attempts": 21,
+      "parsed": 11,
+      "mentions": 5
+    },
+    "610800": {
+      "rounds": 2,
+      "results": 19,
+      "named": 1,
+      "attempts": 7,
+      "parsed": 4,
+      "mentions": 1
+    },
+    "610900": {
+      "rounds": 1,
+      "results": 14,
+      "named": 2,
+      "attempts": 8,
+      "parsed": 6,
+      "mentions": 2
+    },
+    "611000": {
+      "rounds": 2,
+      "results": 18,
+      "named": 4,
+      "attempts": 10,
+      "parsed": 8,
+      "mentions": 0
+    },
+    "620100": {
+      "rounds": 1,
+      "results": 12,
+      "named": 4,
+      "attempts": 10,
+      "parsed": 8,
+      "mentions": 6
+    },
+    "620200": {
+      "rounds": 1,
+      "results": 13,
+      "named": 1,
+      "attempts": 7,
+      "parsed": 6,
+      "mentions": 0
+    },
+    "620300": {
+      "rounds": 2,
+      "results": 18,
+      "named": 4,
+      "attempts": 11,
+      "parsed": 9,
+      "mentions": 2
+    },
+    "620400": {
+      "rounds": 1,
+      "results": 12,
+      "named": 2,
+      "attempts": 6,
+      "parsed": 5,
+      "mentions": 2
+    },
+    "620500": {
+      "rounds": 2,
+      "results": 23,
+      "named": 11,
+      "attempts": 16,
+      "parsed": 13,
+      "mentions": 5
+    },
+    "620600": {
+      "rounds": 2,
+      "results": 24,
+      "named": 5,
+      "attempts": 18,
+      "parsed": 11,
+      "mentions": 3
+    },
+    "620700": {
+      "rounds": 1,
+      "results": 12,
+      "named": 5,
+      "attempts": 7,
+      "parsed": 5,
+      "mentions": 4
+    },
+    "620800": {
+      "rounds": 1,
+      "results": 12,
+      "named": 3,
+      "attempts": 8,
+      "parsed": 7,
+      "mentions": 4
+    },
+    "620900": {
+      "rounds": 2,
+      "results": 27,
+      "named": 14,
+      "attempts": 20,
+      "parsed": 17,
+      "mentions": 1
+    },
+    "621000": {
+      "rounds": 2,
+      "results": 27,
+      "named": 10,
+      "attempts": 18,
+      "parsed": 15,
+      "mentions": 3
+    },
+    "621100": {
+      "rounds": 2,
+      "results": 20,
+      "named": 3,
+      "attempts": 11,
+      "parsed": 9,
+      "mentions": 2
+    },
+    "621200": {
+      "rounds": 2,
+      "results": 18,
+      "named": 2,
+      "attempts": 8,
+      "parsed": 7,
+      "mentions": 1
+    },
+    "622900": {
+      "rounds": 2,
+      "results": 16,
+      "named": 4,
+      "attempts": 8,
+      "parsed": 6,
+      "mentions": 2
+    },
+    "623000": {
+      "rounds": 2,
+      "results": 13,
+      "named": 1,
+      "attempts": 4,
+      "parsed": 3,
+      "mentions": 1
+    },
+    "630100": {
+      "rounds": 2,
+      "results": 27,
+      "named": 12,
+      "attempts": 16,
+      "parsed": 16,
+      "mentions": 1
+    },
+    "630200": {
+      "rounds": 2,
+      "results": 24,
+      "named": 8,
+      "attempts": 13,
+      "parsed": 12,
+      "mentions": 7
+    },
+    "632200": {
+      "rounds": 2,
+      "results": 19,
+      "named": 4,
+      "attempts": 8,
+      "parsed": 8,
+      "mentions": 0
+    },
+    "632300": {
+      "rounds": 2,
+      "results": 13,
+      "named": 1,
+      "attempts": 4,
+      "parsed": 4,
+      "mentions": 0
+    },
+    "632500": {
+      "rounds": 2,
+      "results": 16,
+      "named": 1,
+      "attempts": 5,
+      "parsed": 5,
+      "mentions": 0
+    },
+    "632600": {
+      "rounds": 2,
+      "results": 16,
+      "named": 2,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 0
+    },
+    "632700": {
+      "rounds": 2,
+      "results": 16,
+      "named": 0,
+      "attempts": 4,
+      "parsed": 4,
+      "mentions": 0
+    },
+    "632800": {
+      "rounds": 2,
+      "results": 13,
+      "named": 0,
+      "attempts": 5,
+      "parsed": 4,
+      "mentions": 0
+    },
+    "640100": {
+      "rounds": 2,
+      "results": 28,
+      "named": 11,
+      "attempts": 16,
+      "parsed": 15,
+      "mentions": 5
+    },
+    "640200": {
+      "rounds": 2,
+      "results": 29,
+      "named": 9,
+      "attempts": 14,
+      "parsed": 12,
+      "mentions": 2
+    },
+    "640300": {
+      "rounds": 2,
+      "results": 25,
+      "named": 3,
+      "attempts": 8,
+      "parsed": 7,
+      "mentions": 1
+    },
+    "640400": {
+      "rounds": 2,
+      "results": 24,
+      "named": 5,
+      "attempts": 10,
+      "parsed": 9,
+      "mentions": 1
+    },
+    "640500": {
+      "rounds": 2,
+      "results": 30,
+      "named": 15,
+      "attempts": 18,
+      "parsed": 17,
+      "mentions": 4
+    },
+    "650100": {
+      "rounds": 1,
+      "results": 14,
+      "named": 1,
+      "attempts": 3,
+      "parsed": 3,
+      "mentions": 0
+    },
+    "650200": {
+      "rounds": 2,
+      "results": 21,
+      "named": 4,
+      "attempts": 10,
+      "parsed": 10,
+      "mentions": 2
+    },
+    "650400": {
+      "rounds": 2,
+      "results": 18,
+      "named": 1,
+      "attempts": 6,
+      "parsed": 5,
+      "mentions": 1
+    },
+    "650500": {
+      "rounds": 2,
+      "results": 24,
+      "named": 6,
+      "attempts": 12,
+      "parsed": 12,
+      "mentions": 7
+    },
+    "652300": {
+      "rounds": 2,
+      "results": 14,
+      "named": 0,
+      "attempts": 3,
+      "parsed": 3,
+      "mentions": 0
+    },
+    "652700": {
+      "rounds": 2,
+      "results": 18,
+      "named": 2,
+      "attempts": 6,
+      "parsed": 6,
+      "mentions": 3
+    },
+    "652800": {
+      "rounds": 2,
+      "results": 17,
+      "named": 3,
+      "attempts": 7,
+      "parsed": 7,
+      "mentions": 2
+    },
+    "652900": {
+      "rounds": 2,
+      "results": 18,
+      "named": 3,
+      "attempts": 8,
+      "parsed": 7,
+      "mentions": 1
+    },
+    "653000": {
+      "rounds": 2,
+      "results": 19,
+      "named": 5,
+      "attempts": 10,
+      "parsed": 8,
+      "mentions": 2
+    },
+    "653100": {
+      "rounds": 2,
+      "results": 20,
+      "named": 4,
+      "attempts": 8,
+      "parsed": 7,
+      "mentions": 4
+    },
+    "653200": {
+      "rounds": 2,
+      "results": 23,
+      "named": 4,
+      "attempts": 8,
+      "parsed": 8,
+      "mentions": 2
+    },
+    "654000": {
+      "rounds": 2,
+      "results": 22,
+      "named": 5,
+      "attempts": 9,
+      "parsed": 8,
+      "mentions": 3
+    },
+    "654200": {
+      "rounds": 1,
+      "results": 13,
+      "named": 1,
+      "attempts": 2,
+      "parsed": 2,
+      "mentions": 1
+    },
+    "654300": {
+      "rounds": 2,
+      "results": 17,
+      "named": 3,
+      "attempts": 5,
+      "parsed": 5,
+      "mentions": 3
+    },
+    "659001": {
+      "rounds": 2,
+      "results": 17,
+      "named": 2,
+      "attempts": 6,
+      "parsed": 5,
+      "mentions": 1
+    },
+    "659002": {
+      "rounds": 2,
+      "results": 19,
+      "named": 0,
+      "attempts": 6,
+      "parsed": 3,
+      "mentions": 0
+    },
+    "659003": {
+      "rounds": 1,
+      "results": 15,
+      "named": 1,
+      "attempts": 4,
+      "parsed": 3,
+      "mentions": 1
+    },
+    "659004": {
+      "rounds": 2,
+      "results": 15,
+      "named": 0,
+      "attempts": 3,
+      "parsed": 2,
+      "mentions": 0
+    },
+    "659005": {
+      "rounds": 2,
+      "results": 23,
+      "named": 0,
+      "attempts": 7,
+      "parsed": 5,
+      "mentions": 0
+    },
+    "659006": {
+      "rounds": 2,
+      "results": 16,
+      "named": 0,
+      "attempts": 5,
+      "parsed": 3,
+      "mentions": 0
+    },
+    "659007": {
+      "rounds": 2,
+      "results": 22,
+      "named": 1,
+      "attempts": 7,
+      "parsed": 5,
+      "mentions": 1
+    },
+    "659008": {
+      "rounds": 2,
+      "results": 14,
+      "named": 0,
+      "attempts": 4,
+      "parsed": 3,
+      "mentions": 0
+    },
+    "659009": {
+      "rounds": 2,
+      "results": 17,
+      "named": 1,
+      "attempts": 4,
+      "parsed": 3,
+      "mentions": 1
+    },
+    "659010": {
+      "rounds": 2,
+      "results": 15,
+      "named": 0,
+      "attempts": 4,
+      "parsed": 3,
+      "mentions": 0
+    },
+    "659011": {
+      "rounds": 2,
+      "results": 22,
+      "named": 1,
+      "attempts": 10,
+      "parsed": 9,
+      "mentions": 7
+    },
+    "659012": {
+      "rounds": 2,
+      "results": 15,
+      "named": 0,
+      "attempts": 4,
+      "parsed": 2,
+      "mentions": 0
+    }
+  }
+}

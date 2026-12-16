@@ -1,3 +1,4 @@
+import supplements from "../data/unemployment/supplements.json" with { type: "json" };
 import audit from "../data/sources/audit.json" with { type: "json" };
 import { usage } from "./usage.mjs";
 import provinces from "../data/unemployment/provinces.json" with { type: "json" };
@@ -16,6 +17,7 @@ const next = { ...old },
   report = [];
 for (const c of [
   ...rights,
+  ...supplements.special,
   ...[local, provinces, bridge, medical]
     .flatMap((data) => Object.entries(data))
     .map(([title, r]) => ({ title, ...r })),
@@ -58,7 +60,7 @@ const urls = [
 const seen = new Set(urls);
 const documents = /\.(?:png|jpe?g|pdf|pptx?|docx?|xlsx?|zip|ofd)(?:[?#]|$)/i;
 const titles =
-  /补贴|失业保险|医疗保险|住房公积金|医保|生育保险|工伤|养老保险|缴费基数|最低工资|低保标准|最低生活保障|社会救助标准|灵活就业|参保缴费|社保缴费|缴费标准|缴存基数/;
+  /求职补贴|求职补助|求职交通补贴|异地求职|求职津贴|补贴|失业保险|医疗保险|住房公积金|医保|生育保险|工伤|养老保险|缴费基数|最低工资|低保标准|最低生活保障|社会救助标准|灵活就业|参保缴费|社保缴费|缴费标准|缴存基数/;
 
 for (let i = 0; i < urls.length; i += 5)
   await Promise.all(

@@ -13,7 +13,7 @@ test("期限边界与总额", () => {
   assert.equal(benefit(policies.北京, 60).total, 2156 * 12 + 2129);
   assert.equal(benefit(policies.广州, 60, "2025-01-01").rate, 2070);
   assert.match(supplement("广州", "2024-10-01"), /15%/);
-  assert.match(supplement("广州", "2026-01-01"), /无普发/);
+  assert.match(supplement("广州", "2026-01-01"), /原按月求职补贴已取消/);
   assert.equal(benefit(undefined, 60).total, null);
 });
 test("跨省与重复参保", () => {
@@ -54,7 +54,7 @@ test("广东省全部地市计发及版本边界", () => {
   assert.equal(benefit(policies.中山, 60).rate, 2070);
   assert.equal(benefit(policies.汕头, 60).rate, 1836);
   assert.equal(benefit(policies.汕头, 60, "2026-08-31").rate, null);
-  assert.match(supplement("汕头", "2026-12-01", "广东"), /无普发/);
+  assert.match(supplement("汕头", "2026-12-01", "广东"), /原按月求职补贴已取消/);
 });
 import provinces from "../data/unemployment/provinces.json" with { type: "json" };
 import { resolvePolicy } from "../src/rules.ts";

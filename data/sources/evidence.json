@@ -1518,5 +1518,1061 @@
     "start": null,
     "verified": "2026-12-15",
     "published": "2026-06-09"
+  },
+  "go": {
+    "agency": "广州市人社局",
+    "area": "广州",
+    "article": "失业保险知识解读第7问（历史）",
+    "verified": "2026-12-16",
+    "start": "2014-07-01",
+    "published": "2019-03-11",
+    "end": "2025-01-11"
+  },
+  "seekgdOld": {
+    "agency": "广东省人大常委会（中山人社转载）",
+    "area": "广东省",
+    "article": "第二十、五十条，旧制按月随失业金发放",
+    "verified": "2026-12-16",
+    "start": "2014-07-01",
+    "published": "2018-09-11",
+    "end": "2025-01-11"
+  },
+  "gd": {
+    "agency": "广东省人大常委会（中山人社转载）",
+    "area": "广东省",
+    "article": "2025年修改后条例第三章，原第二十条已删除",
+    "verified": "2026-12-16",
+    "start": "2025-01-12",
+    "published": "2025-02-20"
+  },
+  "amend": {
+    "agency": "广东省人大常委会",
+    "area": "广东省",
+    "article": "第45号公告及修改决定第二部分，公报2025年第1号 PDF 第11–13页",
+    "verified": "2026-12-16",
+    "start": "2025-01-12",
+    "published": "2025-01-12"
+  },
+  "zs": {
+    "agency": "深圳市社会保险基金管理局",
+    "area": "深圳",
+    "article": "2025年2月8日申请失业金的问答，按申请日判断",
+    "verified": "2026-12-16",
+    "start": "2025-02-01",
+    "published": "2025-02-25"
+  },
+  "seekszold": {
+    "agency": "深圳市人力资源和社会保障局",
+    "area": "深圳",
+    "article": "答复编号3180000，2025年1月12日前申请个案，明确一次性待遇不含求职补贴",
+    "verified": "2026-12-16",
+    "start": null,
+    "published": "2025-06-13"
+  },
+  "seekgrad": {
+    "agency": "财政部、人力资源社会保障部",
+    "area": "全国",
+    "article": "财社〔2026〕1号第七、九、二十六条，困难毕业生及同项目不得重复享受",
+    "verified": "2026-12-16",
+    "start": null,
+    "published": "2026-01-19"
+  },
+  "seekgdGrad": {
+    "agency": "广东省人社厅、财政厅（越秀区转载）",
+    "area": "广东省",
+    "article": "粤人社规〔2026〕20号第一部分第（三）项及实施期限",
+    "verified": "2026-12-16",
+    "start": "2026-06-17",
+    "published": "2026-07-21",
+    "end": "2031-06-16"
+  },
+  "seekjn": {
+    "agency": "济南市人社局",
+    "area": "济南",
+    "article": "市政府人事人才类问答，院校范围、申报材料与标准",
+    "verified": "2026-12-16",
+    "start": null,
+    "published": "2026-07-20"
+  },
+  "seekxf": {
+    "agency": "信丰县政府信息公开平台",
+    "area": "赣州 · 仅信丰县",
+    "article": "赣市府办发〔2026〕6号，县办理说明第2–6项",
+    "verified": "2026-12-16",
+    "start": null,
+    "published": "2026-05-18",
+    "end": "2027-12-31"
+  },
+  "seekGDProcedure": {
+    "area": "广东省",
+    "agency": "广东省人社厅、省医保局、国家税务总局广东省税务局",
+    "article": "粤人社规〔2022〕18号第20、27、31、33、70、71、111条，少发漏发重核与停发异议，新规定优先。",
+    "published": "2022-06-30",
+    "start": "2022-07-01",
+    "end": "2027-06-30",
+    "verified": "2026-12-16"
+  },
+  "seekGZCase": {
+    "area": "广州",
+    "agency": "广州市人力资源和社会保障局",
+    "article": "问题三至五及案例B，仅说明历史跨月支付",
+    "published": "2020-11-04",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekJM": {
+    "agency": "江门市社会保险基金管理局",
+    "area": "江门",
+    "article": "第六、三十八条",
+    "published": "2017-07-04",
+    "start": "2014-07-01",
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekZJ": {
+    "agency": "湛江市政府门户网站",
+    "area": "湛江",
+    "article": "失业待遇第2项求职补贴",
+    "published": "2014-04-15",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekAid": {
+    "agency": "人社部、财政部、民政部、中国残联",
+    "area": "全国",
+    "article": "人社部发〔2024〕84号第二部分（一）（二）（四）",
+    "published": "2024-12-10",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekSZChange": {
+    "agency": "深圳市社会保险基金管理局",
+    "area": "深圳",
+    "article": "待遇取消清单，未说明已核定人员续发",
+    "published": "2025-03-25",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekCY": {
+    "agency": "朝阳市双塔区人民政府",
+    "area": "朝阳",
+    "article": "辽人社〔2024〕15号相关指南（二）至（五）",
+    "published": "2025-12-28",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekWS": {
+    "agency": "万盛经开区管委会",
+    "area": "重庆",
+    "article": "万盛经开发〔2018〕50号清单33项",
+    "published": "2018-11-02",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekWX": {
+    "agency": "无锡市人社局",
+    "area": "无锡",
+    "article": "就业困难人员求职补贴操作办法工作任务（4）",
+    "published": "2015-04-10",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekJDZ": {
+    "agency": "景德镇市人民政府",
+    "area": "景德镇",
+    "article": "景府发〔2020〕6号，就业服务机构求职补贴",
+    "published": "2020-06-04",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekReview323": {
+    "agency": "花山区人社局",
+    "area": "马鞍山",
+    "article": "指南第32项，网页发布日期非标准生效日",
+    "published": "2026-03-11",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekReview338": {
+    "agency": "六安市政府网站",
+    "area": "六安",
+    "article": "失业人员求职补贴第三项",
+    "published": "2020-10-21",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekReview46": {
+    "agency": "上海人社网转载",
+    "area": "宣城",
+    "article": "安徽绩溪县个案",
+    "published": "2021-09-02",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekReview329": {
+    "agency": "淮北市人社局",
+    "area": "淮北",
+    "article": "失业保险待遇介绍",
+    "published": "2023-09-18",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekReview333": {
+    "agency": "铜陵市统计局",
+    "area": "铜陵",
+    "article": "2017年度监测报告",
+    "published": "2018-07-25",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekReviewHN": {
+    "agency": "淮南市人社局",
+    "area": "淮南",
+    "article": "失业保险基金支出分析",
+    "published": "2025-04-28",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekReviewCB": {
+    "agency": "白山市政府网站",
+    "area": "白山",
+    "article": "事项名称及受理条件",
+    "published": "2020-06-27",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekReview542": {
+    "agency": "山南市人社局",
+    "area": "山南",
+    "article": "（四）求职补贴，藏人社发〔2020〕68号等",
+    "published": "2026-09-30",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekReview477": {
+    "agency": "岳阳市政府办公室",
+    "area": "岳阳",
+    "article": "岳政办发〔2023〕4号，提供求职交通补贴",
+    "published": "2023-04-14",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekReview556": {
+    "agency": "安康市人社局",
+    "area": "安康",
+    "article": "第8项脱贫劳动力一次性求职补贴",
+    "published": "2022-05-27",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekReview199": {
+    "agency": "鄂尔多斯市人社局",
+    "area": "鄂尔多斯",
+    "article": "第四项一次性求职补助",
+    "published": "2022-11-10",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekReview29": {
+    "agency": "辽宁省人社厅网站",
+    "area": "大连",
+    "article": "泉水街道汽车维修培训报道",
+    "published": "2017-05-02",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekReview448": {
+    "agency": "济源人社部门",
+    "area": "济源",
+    "article": "2018年度就业援助工作",
+    "published": "2019-03-04",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekWSReport": {
+    "agency": "万盛经开区管委会网站",
+    "area": "重庆·万盛",
+    "article": "再就业求职补贴受理统计",
+    "published": "2019-04-07",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekWSPolicy": {
+    "agency": "万盛经开区管委会网站",
+    "area": "重庆·万盛",
+    "article": "万盛经开发〔2018〕33号援引〔2016〕49号",
+    "published": "2018-07-03",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekWSNotice": {
+    "agency": "万盛经开区管委会网站",
+    "area": "重庆·万盛",
+    "article": "公示正文及附件标题，落款8月5日",
+    "published": "2020-08-04",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekAH230": {
+    "agency": "安徽省人社厅、省财政厅、省医保局",
+    "area": "安徽省",
+    "article": "皖人社秘〔2023〕230号第25、33、36、37项。发布日期为转载日，停止执行按文件印发日。",
+    "published": "2024-01-22",
+    "start": "2023-10-07",
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekAH230BB": {
+    "agency": "安徽省人社厅、省财政厅、省医保局",
+    "area": "安徽省",
+    "article": "皖人社秘〔2023〕230号第25、33、36、37项，停止执行、一般期限、新旧规定及解释部门",
+    "published": "2023-11-03",
+    "start": "2023-10-07",
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekRetry173": {
+    "agency": "石家庄市发改委等八部门转发",
+    "area": "石家庄",
+    "article": "贫困劳动力培训、就业补贴",
+    "published": "2020-12-30",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekRetry58": {
+    "agency": "永泰县人民政府网站",
+    "area": "福州",
+    "article": "第15项，闽人社函〔2025〕236号",
+    "published": "2026-07-31",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekRetry422": {
+    "agency": "河南省财政厅、省人社厅（安阳县转载）",
+    "area": "安阳",
+    "article": "第九条",
+    "published": "2025-05-07",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekLink268": {
+    "agency": "黑龙江省财政厅、省人社厅",
+    "area": "黑龙江省",
+    "article": "黑财规〔2026〕6号第7、9、24、39条。文件落款4月20日，自发布之日施行，页面日期不代替首次发布日。",
+    "published": "2026-10-21",
+    "start": null,
+    "end": "2030-12-31",
+    "verified": "2026-12-16"
+  },
+  "seekLink2681": {
+    "agency": "黑龙江省财政厅、省人社厅",
+    "area": "黑龙江省",
+    "article": "黑财规〔2024〕11号第8条，已由黑财规〔2026〕6号第39条废止",
+    "published": "2024-08-12",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekLink193": {
+    "agency": "奈曼旗政府网站",
+    "area": "通辽",
+    "article": "第一项，内财社〔2024〕373号",
+    "published": "2026-06-03",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekLink246": {
+    "agency": "朝阳市财政局、市人社局",
+    "area": "朝阳",
+    "article": "朝财社规〔2024〕2号第4、8条，页面为规范性文件栏目",
+    "published": "2024-12-30",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekLink248": {
+    "agency": "建平县财政局",
+    "area": "朝阳·建平县",
+    "article": "第15项，朝人社函〔2024〕232号",
+    "published": "2026-07-22",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekLink296": {
+    "agency": "泰州市人社局",
+    "area": "江苏泰州",
+    "article": "第一至五部分，2026届申报窗口已结束",
+    "published": "2025-09-05",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekLink585": {
+    "agency": "博州政府网站",
+    "area": "博尔塔拉蒙古自治州",
+    "article": "扶持大学生创新创业段落，仅作历史说明",
+    "published": "2017-02-15",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekRecords": {
+    "agency": "人社部（青岛市人社局转载）",
+    "area": "全国",
+    "article": "第十六条，记录异议可书面申请复核",
+    "published": "2018-02-01",
+    "start": "2011-07-01",
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekJS27": {
+    "agency": "江苏省人社厅",
+    "area": "江苏省",
+    "article": "一至三，适用2027届，两个申请窗口",
+    "published": "2026-08-26",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekHNGrad": {
+    "agency": "湖南省政府门户网站",
+    "area": "湖南省",
+    "article": "湘人社函〔2025〕59号政策口袋书，申请按当届通知",
+    "published": "2025-09-28",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekGZJX": {
+    "agency": "赣州市人社局",
+    "area": "赣州",
+    "article": "困难毕业生一次性求职创业补贴，申请条件、标准、材料和流程",
+    "published": "2025-09-12",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekCY23": {
+    "agency": "朝阳市人社局、教育局、财政局",
+    "area": "朝阳",
+    "article": "朝人社发〔2024〕23号第一部分（二）",
+    "published": "2024-09-05",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekZB": {
+    "agency": "淄博市财政局、市人社局",
+    "area": "淄博",
+    "article": "淄财社〔2025〕19号第八、三十九条",
+    "published": "2025-08-05",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekZBList": {
+    "agency": "淄博市人社局",
+    "area": "淄博",
+    "article": "第八项，仅一种身份申领一次",
+    "published": "2026-09-30",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekDQ": {
+    "agency": "迪庆州政府",
+    "area": "迪庆藏族自治州",
+    "article": "迪政发〔2015〕136号，任务21，历史文件",
+    "published": "2016-12-27",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekYX": {
+    "agency": "玉溪市政府网站",
+    "area": "云南省（玉溪市指南）",
+    "article": "云南省内学校、七类资格、终身一次及2026年6月25日截止；办理渠道按玉溪说明",
+    "published": "2026-06-05",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekAHProcess": {
+    "agency": "安徽省人社厅（宣城市政府转载）",
+    "area": "安徽省",
+    "article": "皖人社秘〔2025〕176号第16、75、86条，2025年12月29日印发",
+    "published": "2026-03-17",
+    "start": "2026-02-02",
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekNM26": {
+    "agency": "内蒙古自治区财政厅、人社厅",
+    "area": "内蒙古自治区",
+    "article": "内财社〔2026〕214号，求职帮扶补贴第1项及第五部分；3月25日落款，自发布日起施行",
+    "published": "2026-04-01",
+    "start": "2026-04-01",
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekNMGuide": {
+    "agency": "科左中旗政府转载",
+    "area": "内蒙古自治区",
+    "article": "第02项，申请对象和渠道",
+    "published": "2026-05-07",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekTL26": {
+    "agency": "通辽市政府网站",
+    "area": "通辽",
+    "article": "一次性求职补贴调标说明",
+    "published": "2026-05-25",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekCQ26": {
+    "agency": "重庆市财政局、市人社局",
+    "area": "重庆",
+    "article": "渝财规〔2026〕3号第十五条第（一）项",
+    "published": "2026-07-23",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekCQAmount": {
+    "agency": "重庆市人民政府网站",
+    "area": "重庆",
+    "article": "一次性求职补贴金额、次数",
+    "published": "2026-08-11",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekLS26": {
+    "agency": "乐山市财政局、市人社局",
+    "area": "乐山",
+    "article": "乐市财政社〔2026〕83号第八条及施行条款，印发起五年，上级新规优先",
+    "published": "2026-09-23",
+    "start": "2026-09-01",
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekZJGrad": {
+    "agency": "浙江省人社厅、教育厅、财政厅",
+    "area": "浙江省",
+    "article": "浙人社发〔2024〕49号第七项，省政府公报2024年第18期",
+    "published": "2024-09-30",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekJJ26": {
+    "agency": "九江市教育局",
+    "area": "九江",
+    "article": "对象范围、政策内容、申请流程。仅作本地指南，不外推全省",
+    "published": "2026-04-27",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekGX26": {
+    "agency": "赣县区南塘镇政府",
+    "area": "赣州·赣县区",
+    "article": "就业类补贴第（六）项。交通补贴与双一流求职补贴分列",
+    "published": "2026-07-28",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekRJ26": {
+    "agency": "赣州蓉江新区管委会网站",
+    "area": "赣州·蓉江新区",
+    "article": "第二、三、四项，2026届，赣人社字〔2023〕290号",
+    "published": "2026-05-29",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekGZ27": {
+    "agency": "贵州省人社厅等五部门（铜仁网转载贵州日报）",
+    "area": "贵州省",
+    "article": "第一至三部分，个人申请与资金拨付分开",
+    "published": "2026-10-06",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekSD27": {
+    "agency": "泰安市人社局",
+    "area": "山东省",
+    "article": "鲁人社函〔2026〕76号，发放对象和标准、申请拨付流程",
+    "published": "2026-09-16",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekFX27": {
+    "agency": "阜新市人社局",
+    "area": "阜新",
+    "article": "辽人社〔2026〕6号等，三校拟发放公示",
+    "published": "2026-09-29",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekJDZ24": {
+    "agency": "国家试验区管委会办公室",
+    "area": "景德镇",
+    "article": "一次性求职补贴条目，限2024年解读口径",
+    "published": "2024-07-31",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekQuery": {
+    "agency": "国务院",
+    "area": "全国",
+    "article": "国务院令第765号，第三十二、五十二、六十三条",
+    "published": "2023-08-16",
+    "start": "2023-12-01",
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekYNAccounts25": {
+    "agency": "云南省就业局（云南省人社厅网站）",
+    "area": "云南省",
+    "article": "部门工作情况，求职补贴申领等九项业务联办；不作个人待遇依据",
+    "published": "2026-09-03",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekFJ27": {
+    "agency": "福建省人社厅、教育厅、财政厅",
+    "area": "福建省",
+    "article": "闽人社函〔2026〕226号第一至三部分，个人申请、二轮审核、资金拨付",
+    "published": "2026-11-19",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekTJ27": {
+    "agency": "天津市人社局、市教委、市财政局",
+    "area": "天津",
+    "article": "津人社办发〔2026〕37号第一至三部分，9月29日成文",
+    "published": "2026-10-08",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekHB27": {
+    "agency": "淮北市人社局",
+    "area": "淮北",
+    "article": "第一、二部分，网上申请、人工审核和常态化发放",
+    "published": "2026-09-07",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekWH27": {
+    "agency": "芜湖市人社局",
+    "area": "芜湖",
+    "article": "集中与常态化申请时间及承办单位",
+    "published": "2026-11-24",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekHA27": {
+    "agency": "郑州市政府网站转载郑州日报（省人社厅等五部门通知解读）",
+    "area": "河南省",
+    "article": "毕业生范围、两阶段申领及校内公示时段、资金标准",
+    "published": "2026-07-16",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekFund": {
+    "agency": "国务院",
+    "area": "全国",
+    "article": "国务院令第258号第十条第四项、第三十三条",
+    "published": "1999-01-22",
+    "start": "1999-01-22",
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekGD65": {
+    "agency": "广东省人大常委会（汕头市医保局转载）",
+    "area": "广东省",
+    "article": "2016年3月31日修订，第六十五条，错误认定、审核及少发纠正",
+    "published": "2019-06-17",
+    "start": "2016-07-01",
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekHB19": {
+    "agency": "淮北市人社局（市政府公报）",
+    "area": "淮北",
+    "article": "淮人社〔2019〕8号第二部分（二）、第六部分（一），历史核账",
+    "published": "2019-02-13",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekGDCounty": {
+    "agency": "广德市人社局",
+    "area": "宣城·广德",
+    "article": "第124项引用皖人社秘〔2016〕79号第四条（二），只列上限",
+    "published": "2022-05-18",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekWS19": {
+    "agency": "万盛经开区编办",
+    "area": "重庆·万盛经开区",
+    "article": "关闭煤矿登记失业人员求职补贴年度执行数据，不是现行标准",
+    "published": "2021-02-22",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekFZAgency": {
+    "agency": "福州市人社局",
+    "area": "福州",
+    "article": "办理条件、申请材料、线上线下渠道，申领人为机构",
+    "published": "2023-09-27",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekSJ26": {
+    "agency": "上海市松江区人社局",
+    "area": "上海·松江区",
+    "article": "沪松人社规〔2025〕2号第一部分（一）及末段新旧衔接",
+    "published": "2025-12-25",
+    "start": "2026-01-01",
+    "end": "2027-12-31",
+    "verified": "2026-12-16"
+  },
+  "seekSJ22": {
+    "agency": "上海市松江区人社局",
+    "area": "上海·松江区",
+    "article": "沪松人社〔2022〕23号第十二项，已被沪松人社规〔2025〕2号提前废止",
+    "published": "2022-06-28",
+    "start": "2022-01-01",
+    "end": "2025-12-31",
+    "verified": "2026-12-16"
+  },
+  "seekGS26": {
+    "agency": "甘肃省财政厅、省人社厅（永靖县转载）",
+    "area": "甘肃省",
+    "article": "甘财社〔2026〕41号第五、二十条及附件求职帮扶补贴，8月10日落款，自发布日起实施",
+    "published": "2026-08-27",
+    "start": null,
+    "end": "2030-12-31",
+    "verified": "2026-12-16"
+  },
+  "seekGS27": {
+    "agency": "甘肃省人社厅（嘉峪关市转载）",
+    "area": "甘肃省",
+    "article": "第一至五项，集中申报起日列10月26日",
+    "published": "2026-10-28",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekHZ27": {
+    "agency": "和政县政府网站",
+    "area": "甘肃省",
+    "article": "第一至五项，集中申报起日列10月28日",
+    "published": "2026-11-25",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekXG26": {
+    "agency": "兴国县政府网站",
+    "area": "赣州·兴国县",
+    "article": "赣市府办发〔2026〕6号，第二至七项",
+    "published": "2026-11-05",
+    "start": "2026-04-20",
+    "end": "2027-12-31",
+    "verified": "2026-12-16"
+  },
+  "seekHBList19": {
+    "agency": "淮北市人社局",
+    "area": "淮北",
+    "article": "求职补贴行，2019年9月清单与2月公报金额不同，调整起点待核",
+    "published": "2019-09-03",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekLA16": {
+    "agency": "六安市政府",
+    "area": "六安",
+    "article": "六政〔2016〕38号第18项，印刷页14，文末落款日期",
+    "published": "2016-06-07",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekSteel16": {
+    "agency": "安徽省政府（淮北市人社局转载）",
+    "area": "安徽省",
+    "article": "就业新起点计划，适用钢铁煤炭去产能安置，期限暂定2016至2020年",
+    "published": "2016-06-23",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekNKGuide": {
+    "agency": "南康区政府网站",
+    "area": "赣州·南康区",
+    "article": "就业技能培训补贴第4项，培训合格、次数、咨询电话",
+    "published": "2026-02-09",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekNKBatch1": {
+    "agency": "南康区就业创业服务中心",
+    "area": "赣州·南康区",
+    "article": "第二项，拟补贴标准，公示期不等于申报期",
+    "published": "2026-09-07",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekNKBatch2": {
+    "agency": "南康区就业创业服务中心",
+    "area": "赣州·南康区",
+    "article": "第二项，不能用公示推断到账或同领",
+    "published": "2026-09-22",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekZGTrain": {
+    "agency": "章贡区政府网站",
+    "area": "赣州·章贡区",
+    "article": "一次性求职补贴（四），区籍条件、申请表、办理时限",
+    "published": "2025-10-24",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekQNTrain": {
+    "agency": "全南县政府网站",
+    "area": "赣州·全南县",
+    "article": "第六项一次性求职补贴，2024年办理口径",
+    "published": "2024-09-19",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekNC19": {
+    "agency": "南昌市政府",
+    "area": "南昌",
+    "article": "洪府发〔2019〕2号第十一项，市政府文件库标注有效，当前办理条件另核",
+    "published": "2019-01-17",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekCQ25": {
+    "agency": "重庆市人社局",
+    "area": "重庆",
+    "article": "渝人社规〔2025〕8号，行政给付裁量权基准第6项，文件落款日期",
+    "published": "2025-04-23",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekLSCounty": {
+    "agency": "卢氏县人社局",
+    "area": "三门峡·卢氏县",
+    "article": "第6.4.1项，援引人社部发〔2018〕46号，明确旧政策截止日",
+    "published": "2025-03-04",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekWSBanner": {
+    "agency": "乌审旗政府网站",
+    "area": "鄂尔多斯·乌审旗",
+    "article": "一次性求职补助，区分输出对象和政策对象栏",
+    "published": "2023-11-06",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekBJ23": {
+    "agency": "宝鸡市政府网站",
+    "area": "宝鸡",
+    "article": "第5项脱贫人口就业帮扶，转移就业条件、六个月申报期限与政策截止日",
+    "published": "2023-12-14",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekLN19": {
+    "agency": "辽宁省人社厅等四部门",
+    "area": "辽宁省",
+    "article": "辽人社发〔2019〕16号第五部分、执行期限及附件4第六项",
+    "published": "2019-10-17",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekZZ19": {
+    "agency": "株洲市政府（湖南省政府转载）",
+    "area": "株洲",
+    "article": "第15项，贫困劳动力有组织转移就业，日期为发文日",
+    "published": "2019-01-10",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekXT19": {
+    "agency": "湘潭市政府（湖南省政府转载）",
+    "area": "湘潭",
+    "article": "第19项，贫困劳动力有组织转移就业，日期为发文日",
+    "published": "2019-02-01",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekSY19": {
+    "agency": "邵阳市政府（湖南省政府转载）",
+    "area": "邵阳",
+    "article": "邵市政发〔2019〕3号第十三项，贫困劳动力有组织转移就业，日期为发文日",
+    "published": "2019-03-26",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekKY20": {
+    "agency": "开阳县人社局",
+    "area": "贵阳·开阳县",
+    "article": "第十四项（一）个人补贴、先输出后补贴",
+    "published": "2020-08-17",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekHH20": {
+    "agency": "泸西县政府办公室",
+    "area": "红河州·泸西县",
+    "article": "红人社发〔2020〕19号，答复日",
+    "published": "2020-04-11",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekLB21": {
+    "agency": "灵宝市政府网站",
+    "area": "三门峡·灵宝市",
+    "article": "第6.4.1项有组织劳务输出",
+    "published": "2023-11-16",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekXX1": {
+    "agency": "西乡县政府网站",
+    "area": "汉中·西乡县",
+    "article": "西人社发〔2024〕54号等，2026年7月6日至12日公示",
+    "published": "2026-07-06",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekXX2": {
+    "agency": "西乡县政府网站",
+    "area": "汉中·西乡县",
+    "article": "西人社发〔2024〕54号等，2026年7月6日至12日公示",
+    "published": "2026-07-06",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekSCGuide": {
+    "agency": "石城县政府网站",
+    "area": "赣州·石城县",
+    "article": "第5项帮扶对象职业技能培训补贴，日期为网页标注发布日期",
+    "published": "2025-12-08",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekSCRecord": {
+    "agency": "石城县就业创业服务中心",
+    "area": "赣州·石城县",
+    "article": "第三部分脱贫劳动力职业技能培训一次性求职补贴，仅证实该期执行",
+    "published": "2026-04-09",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekCH21": {
+    "agency": "中国就业网",
+    "area": "合肥·巢湖市",
+    "article": "促进就业困难人员就业段，历史执行情况",
+    "published": "2021-11-12",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekXT21": {
+    "agency": "中国就业网转载河北日报",
+    "area": "邢台",
+    "article": "就业援助段，历史项目清单",
+    "published": "2021-05-11",
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
+  },
+  "seekASOutput": {
+    "agency": "关岭县政府网站公开",
+    "area": "安顺",
+    "article": "第十四条（二）及第三十二条，印发日起施行，印发日期待核",
+    "published": null,
+    "start": null,
+    "end": null,
+    "verified": "2026-12-16"
   }
 }
